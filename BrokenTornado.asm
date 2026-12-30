@@ -81,9 +81,9 @@ BrokenTornado_Ending:
 	beq.s .badEnding
 
 .goodAndTrueEnding:
-	move.b #GameModeID_EndingSequence,(Game_mode)
+	move.b #GameModeID_EndingSequence,($FFFFF600).w
 	rts
 
 .badEnding:
-	move.b #GameModeID_TitleScreen,(Game_mode)
+	move.b #GameModeID_TitleScreen,($FFFFF600).w
 	rts
