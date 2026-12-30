@@ -2597,3 +2597,11 @@ ArtTile_ArtNem_BigRing_Flash          = $0462
 ArtTile_ArtNem_EndPoints              = $04B6
 ArtTile_ArtNem_BreakWall              = $0590
 ArtTile_ArtNem_GHZ_Purple_Rock        = $06C0
+; ===========================================================================
+; Broken Tornado Demake - Custom RAM Flags
+; ===========================================================================
+Story_Mode =        $FFFFFE60 ; 0 = Sonic Story, 1 = Tails Story
+Story_Step =        $FFFFFE61 ; 0..3 (vilket steg i banordningen vi är på)
+Got_Last_Emerald =  $FFFFFE62 ; 1 = Sonic tog Chaos Emerald i MTZ3
+Tails_50_Rings =    $FFFFFE63 ; 1 = Tails klarade CPZ1 med >= 50 ringar
+
