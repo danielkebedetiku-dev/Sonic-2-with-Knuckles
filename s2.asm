@@ -4434,7 +4434,7 @@ TitleScreen_Loop:
 	move.w	d0,(Two_player_mode_copy).w
 	move.w	d0,(Two_player_mode).w
     if emerald_hill_zone_act_1=0
-	jsr	BrokenTornado_StartStory
+	move.w	#emerald_hill_zone_act_1,(Current_ZoneAndAct).w
     else
 	clr.b	($FFFFF670).w
 	clr.b	($FFFFF671).w
@@ -4443,6 +4443,7 @@ TitleScreen_Loop:
 	move.w	#3,(Player_mode).w
 	move.w	#aquatic_ruin_zone_act_1,(Current_ZoneAndAct).w
     endif
+	jsr	BrokenTornado_StartStory
 	tst.b	(Level_select_flag).w	; has level select cheat been entered?
 	beq.s	+			; if not, branch
 	btst	#button_A,(Ctrl_1_Held).w ; is A held down?
@@ -88547,8 +88548,7 @@ paddingSoFar	:= paddingSoFar+1
 
 EndOfRom:
 	END
-		dc.b $8F,$06,$91,$82,$0C,$8F,$06,$91
-		dc.b $F7,$00,$04
+4
 		dc.w z80_ptr(-)
 		dc.b $81,$0C,$8F,$06,$91,$82,$0C,$8F,$06,$91,$8C,$06
 		dc.b $03,$03,$8D,$06,$8D,$8D,$8E,$8E,$8E,$81,$06,$0C
