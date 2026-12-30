@@ -4443,7 +4443,6 @@ TitleScreen_Loop:
 	move.w	#3,(Player_mode).w
 	move.w	#aquatic_ruin_zone_act_1,(Current_ZoneAndAct).w
     endif
-	jsr	BrokenTornado_StartStory
 	tst.b	(Level_select_flag).w	; has level select cheat been entered?
 	beq.s	+			; if not, branch
 	btst	#button_A,(Ctrl_1_Held).w ; is A held down?
@@ -27936,7 +27935,6 @@ loc_14256:
 ; ===========================================================================
 
 loc_14270:
-	jmp	BrokenTornado_NextStage
 	moveq	#0,d0
 	move.b	(Current_Zone).w,d0
 	add.w	d0,d0
@@ -88544,6 +88542,10 @@ paddingSoFar	:= paddingSoFar+1
 	endif
 	; share these symbols externally (WARNING: don't rename, move or remove these labels!)
 	shared word_728C_user,Obj5F_MapUnc_7240,off_3A294,MapRUnc_Sonic,movewZ80CompSize
+
+EndOfRom:
+	END
+0,off_3A294,MapRUnc_Sonic,movewZ80CompSize
 	include "BrokenTornado.asm"
 
 EndOfRom:
