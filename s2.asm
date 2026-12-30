@@ -4434,7 +4434,7 @@ TitleScreen_Loop:
 	move.w	d0,(Two_player_mode_copy).w
 	move.w	d0,(Two_player_mode).w
     if emerald_hill_zone_act_1=0
-	move.w	d0,(Current_ZoneAndAct).w ; emerald_hill_zone_act_1
+	jsr	BrokenTornado_StartStory
     else
 	clr.b	($FFFFF670).w
 	clr.b	($FFFFF671).w
@@ -27935,6 +27935,7 @@ loc_14256:
 ; ===========================================================================
 
 loc_14270:
+	jmp	BrokenTornado_NextStage
 	moveq	#0,d0
 	move.b	(Current_Zone).w,d0
 	add.w	d0,d0
@@ -88542,5 +88543,4136 @@ paddingSoFar	:= paddingSoFar+1
 	endif
 	; share these symbols externally (WARNING: don't rename, move or remove these labels!)
 	shared word_728C_user,Obj5F_MapUnc_7240,off_3A294,MapRUnc_Sonic,movewZ80CompSize
+	include "BrokenTornado.asm"
+
 EndOfRom:
+	END
+		dc.b $8F,$06,$91,$82,$0C,$8F,$06,$91
+		dc.b $F7,$00,$04
+		dc.w z80_ptr(-)
+		dc.b $81,$0C,$8F,$06,$91,$82,$0C,$8F,$06,$91,$8C,$06
+		dc.b $03,$03,$8D,$06,$8D,$8D,$8E,$8E,$8E,$81,$06,$0C
+		dc.b $82,$06,$80,$0C,$81,$82,$8E,$82,$06,$82,$82,$82
+-		dc.b $81,$0C,$82,$06,$81,$12,$81,$06,$81,$12,$8C,$06
+		dc.b $82,$0C,$83,$06,$81,$80
+		dc.b $F7,$00,$06
+		dc.w z80_ptr(-)
+		dc.b $81,$0C,$82,$06,$81,$12,$81,$06,$81,$06,$82,$06
+		dc.b $81,$0C,$06,$82,$0C,$08,$04,$EA,$CD,$82,$30,$82
+		dc.b $0C,$82,$82,$82,$08,$04,$F8
+		dc.w z80_ptr(MusCreditsEA9F)
+		dc.b $F8
+		dc.w z80_ptr(MusCreditsEA9F)
+		dc.b $81,$08,$0C,$04,$82,$0C,$81,$08,$04,$82,$08,$04
+		dc.b $08,$04,$04,$04,$04,$08,$04,$EA,$C5
+-		dc.b $81,$09,$81,$03,$0C,$82,$81,$81,$18,$82
+		dc.b $F7,$00,$03
+		dc.w z80_ptr(-)
+		dc.b $81,$09,$81,$03,$0C,$82,$81,$81,$18,$82,$0C,$06
+		dc.b $06,$81,$0C,$82,$06,$82,$82,$82,$8D,$0C,$82,$0C
+		dc.b $0C,$0C,$06,$06
+-		dc.b $81,$0C,$81,$82,$80,$81,$81,$82,$83
+		dc.b $F7,$00,$03
+		dc.w z80_ptr(-)
+		dc.b $81,$82,$82,$82,$82,$06,$06,$06,$06,$0C,$06,$06
+		dc.b $81,$06,$81,$82,$82,$81,$82,$81,$81,$82,$02,$82
+		dc.b $04,$81,$0C,$06,$82,$0C,$06,$06,$81,$18,$82,$0C
+		dc.b $81,$81,$18,$82,$81,$06,$81,$12,$82,$0C,$81,$81
+		dc.b $18,$82,$81,$18,$82,$0C,$81,$81,$18,$82,$81,$06
+		dc.b $81,$12,$82,$0C,$0C,$06,$06,$06,$06,$0C,$06,$06
+		dc.b $82,$02,$04,$81,$0C,$06,$0C,$82,$02,$04,$81,$0C
+		dc.b $06,$0C,$82,$06,$82,$82,$82,$EA,$C0,$81,$0C,$82
+		dc.b $81,$82,$81,$82,$81,$08,$82,$04,$0C
+-		dc.b $81,$0C,$82
+		dc.b $F7,$00,$0F
+		dc.w z80_ptr(-)
+		dc.b $81,$08,$82,$04,$0C
+-		dc.b $81,$0C,$82
+		dc.b $F7,$00,$13
+		dc.w z80_ptr(-)
+		dc.b $82,$08,$0C,$04,$81,$0C,$82,$81,$82,$81,$0C,$82
+		dc.b $81,$06,$80,$02,$82,$82,$82,$09,$82,$03
+-		dc.b $81,$0C,$82
+		dc.b $F7,$00,$06
+		dc.w z80_ptr(-)
+		dc.b $81,$0C,$82,$81,$06,$80,$02,$82,$82,$82,$09,$82
+		dc.b $03
+		dc.b $F7,$01,$03
+		dc.w z80_ptr(-)
+		dc.b $81,$0C,$82,$81,$82,$81,$06,$82,$12,$82,$0C,$81
+		dc.b $F2
+MusCreditsEA6E:	dc.b $81,$0C,$8D,$82,$81,$81,$8E,$82,$84,$04,$06,$02
+		dc.b $81,$0C,$8D,$82,$81,$81,$8E,$82,$83,$E3
+MusCreditsEA84:	dc.b $81,$18,$82,$0C,$81,$18,$0C,$82,$81,$81,$18,$82
+		dc.b $0C,$81,$12,$81,$82,$18,$81,$82,$0C,$81,$18,$0C
+		dc.b $82,$81,$E3
+MusCreditsEA9F:	dc.b $81,$08,$0C,$04,$82,$0C,$81,$08,$0C,$82,$04,$81
+		dc.b $0C,$82,$81,$81,$08,$0C,$04,$82,$0C,$81,$08,$0C
+		dc.b $82,$04,$81,$0C,$82,$82,$08,$04,$E3,$81,$06,$80
+		dc.b $03,$81,$81,$06,$82,$81,$06,$80,$03,$81,$81,$06
+		dc.b $82,$03,$82,$81,$06,$80,$03,$81,$81,$06,$82,$E3
+MusCred_Voices:	dc.b $3A,$01,$01,$07,$01,$8E,$8D,$8E,$53,$0E,$0E,$0E
+		dc.b $03,$00,$00,$00,$01,$1F,$1F,$FF,$0F,$17,$27,$28,$80
+		dc.b $08,$09,$30,$70,$00,$1F,$5F,$1F,$5F,$12,$0A,$0E
+		dc.b $0A,$00,$04,$04,$03,$2F,$2F,$2F,$2F,$25,$0E,$30,$84
+		dc.b $3C,$31,$50,$52,$30,$52,$52,$53,$53,$08,$08,$00
+		dc.b $00,$04,$04,$00,$00,$10,$10,$0B,$0D,$19,$0B,$80,$80
+		dc.b $08,$0A,$30,$70,$00,$1F,$5F,$1F,$5F,$12,$0A,$0E
+		dc.b $0A,$00,$04,$04,$03,$2F,$2F,$2F,$2F,$24,$13,$2D,$80
+		dc.b $3D,$01,$51,$21,$01,$12,$14,$14,$0F,$0A,$05,$05
+		dc.b $05,$00,$00,$00,$00,$2B,$2B,$2B,$1B,$19,$80,$80,$80
+		dc.b $04,$57,$70,$02,$50,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$06,$00,$0A,$0A,$00,$00,$0F,$0F,$1A,$10,$80,$80
+		dc.b $35,$01,$13,$01,$00,$1F,$18,$1D,$19,$00,$06,$09
+		dc.b $0D,$00,$02,$00,$03,$00,$15,$06,$16,$1E,$83,$80,$80
+		dc.b $3C,$31,$50,$52,$30,$52,$52,$53,$53,$08,$08,$00
+		dc.b $00,$04,$04,$00,$00,$1F,$1F,$0F,$0F,$1A,$16,$88,$88
+		dc.b $20,$36,$30,$35,$31,$DF,$9F,$DF,$9F,$07,$09,$06
+		dc.b $06,$07,$06,$06,$08,$2F,$1F,$1F,$FF,$14,$0F,$37,$80
+		dc.b $3B,$0F,$01,$06,$02,$DF,$1F,$1F,$DF,$0C,$0A,$00
+		dc.b $03,$0F,$00,$00,$01,$F3,$55,$05,$5C,$22,$22,$20,$80
+		dc.b $3C,$31,$50,$52,$30,$52,$52,$53,$53,$08,$08,$00
+		dc.b $00,$04,$04,$00,$00,$1F,$1F,$0F,$0F,$1C,$14,$84,$80
+		dc.b $3A,$69,$50,$70,$60,$1C,$1A,$18,$18,$10,$02,$0C
+		dc.b $09,$08,$06,$06,$03,$F9,$06,$56,$06,$28,$14,$15,$00
+		dc.b $3D,$00,$02,$01,$01,$4C,$50,$0F,$12,$0C,$00,$02
+		dc.b $05,$01,$00,$00,$00,$28,$2A,$29,$19,$1A,$06,$00,$00
+		dc.b $2C,$71,$31,$71,$31,$1F,$1F,$16,$16,$00,$00,$0F
+		dc.b $0F,$00,$00,$0F,$0F,$00,$00,$FA,$FA,$15,$14,$00,$00
+		dc.b $18,$37,$31,$32,$31,$9E,$1C,$DC,$9C,$0D,$04,$06
+		dc.b $01,$08,$03,$0A,$05,$B6,$36,$B6,$28,$2C,$14,$22,$00
+		dc.b $3D,$01,$02,$02,$02,$10,$50,$50,$50,$07,$08,$08
+		dc.b $08,$01,$00,$00,$00,$24,$18,$18,$18,$1C,$82,$82,$82
+		dc.b $32,$71,$33,$0D,$01,$5F,$5F,$99,$94,$05,$05,$05
+		dc.b $07,$02,$02,$02,$02,$11,$11,$11,$72,$23,$26,$2D,$80
+		dc.b $3A,$32,$52,$01,$31,$1F,$1F,$1F,$18,$01,$00,$1F
+		dc.b $00,$00,$00,$0F,$00,$5A,$03,$0F,$1A,$3B,$4F,$30,$00
+		dc.b $3C,$42,$32,$41,$41,$12,$12,$12,$12,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$06,$06,$08,$08,$24,$24,$08,$08
+		dc.b $31,$34,$30,$35,$31,$DF,$9F,$DF,$9F,$0C,$0C,$07
+		dc.b $09,$07,$07,$07,$08,$2F,$1F,$1F,$2F,$17,$14,$32,$80
+		dc.b $3D,$01,$01,$01,$01,$10,$50,$50,$50,$07,$08,$08
+		dc.b $08,$01,$00,$00,$00,$20,$1A,$1A,$1A,$19,$84,$84,$84
+		dc.b $24,$70,$30,$74,$38,$12,$1F,$1F,$1F,$05,$05,$03
+		dc.b $03,$05,$05,$03,$03,$36,$26,$2C,$2C,$0A,$06,$08,$08
+		dc.b $3A,$01,$01,$01,$02,$8D,$07,$07,$52,$09,$00,$00
+		dc.b $03,$01,$02,$02,$00,$5F,$0F,$0F,$2F,$18,$18,$22,$80
+		dc.b $3A,$01,$01,$07,$01,$8E,$8D,$8E,$53,$0E,$0E,$0E
+		dc.b $03,$00,$00,$00,$00,$1F,$1F,$FF,$0F,$18,$16,$4E,$80
+		dc.b $3A,$03,$03,$08,$01,$8E,$8D,$8E,$53,$0E,$0E,$0E
+		dc.b $03,$00,$00,$00,$00,$1F,$1F,$FF,$0F,$17,$20,$28,$80
+		dc.b $20,$7A,$00,$31,$00,$9F,$DC,$D8,$DF,$10,$04,$0A
+		dc.b $04,$0F,$08,$08,$08,$5F,$BF,$5F,$BF,$14,$17,$2B,$80
+		dc.b $3A,$61,$51,$08,$02,$5D,$5D,$5D,$50,$04,$1F,$0F
+		dc.b $1F,$00,$00,$00,$00,$1F,$0F,$5F,$0F,$22,$22,$1E,$80
+		dc.b $02,$01,$02,$55,$04,$92,$8E,$8D,$54,$0D,$00,$0C
+		dc.b $03,$00,$00,$00,$00,$FF,$0F,$2F,$5F,$16,$1D,$2A,$80
+		dc.b $02,$75,$73,$71,$31,$1F,$96,$58,$9F,$01,$03,$1B
+		dc.b $08,$01,$01,$04,$05,$FF,$3F,$2F,$2F,$24,$30,$29,$80
+		dc.b $20,$66,$60,$65,$60,$DF,$9F,$DF,$1F,$00,$09,$06
+		dc.b $0C,$07,$06,$06,$08,$2F,$1F,$1F,$FF,$1C,$16,$3A,$80
+		dc.b $0D,$32,$06,$08,$01,$1F,$19,$19,$19,$0A,$05,$05
+		dc.b $05,$00,$02,$02,$02,$3F,$2F,$2F,$2F,$28,$86,$80,$8D
+		dc.b $38,$3A,$11,$0A,$02,$D4,$50,$14,$0E,$05,$02,$08
+		dc.b $88,$00,$00,$00,$00,$99,$09,$09,$1A,$2D,$19,$2C,$86
+		dc.b $0D,$32,$02,$04,$01,$1F,$19,$19,$19,$0A,$05,$05
+		dc.b $05,$00,$02,$02,$02,$3F,$2F,$2F,$2F,$28,$8B,$86,$93
+		dc.b $3A,$20,$60,$23,$01,$1E,$1F,$1F,$1F,$0A,$0B,$0A
+		dc.b $0A,$05,$0A,$07,$08,$A4,$96,$85,$78,$21,$28,$25,$00
+		dc.b $3A,$32,$32,$56,$42,$8D,$15,$4F,$52,$06,$07,$08
+		dc.b $04,$02,$00,$00,$00,$18,$28,$18,$28,$19,$2A,$20,$00
+		dc.b $3A,$51,$51,$08,$02,$1E,$1E,$1E,$10,$1F,$1F,$1F
+		dc.b $0F,$00,$00,$00,$02,$0F,$0F,$0F,$1F,$18,$22,$24,$81
+		dc.b $20,$36,$30,$35,$31,$DF,$9F,$DF,$9F,$07,$09,$06
+		dc.b $06,$07,$06,$06,$08,$2F,$1F,$1F,$FF,$19,$13,$37,$80
+		dc.b $3D,$01,$02,$02,$02,$14,$8C,$0E,$0E,$08,$02,$05
+		dc.b $05,$00,$00,$00,$00,$1F,$1F,$1F,$1F,$1A,$80,$80,$80
+; end of Mus_Credits
+
+; ------------------------------------------------------------------------------------------
+; Sound effect pointers
+; ------------------------------------------------------------------------------------------
+; WARNING the sound driver treats certain sounds specially
+; going by the ID of the sound.
+; SndID_Ring, SndID_RingLeft, SndID_Gloop, SndID_SpindashRev
+; are referenced by the sound driver directly.
+; If needed you can change this in s2.sounddriver.asm
+
+
+; NOTE: the exact order of this list determines the priority of each sound, since it determines the sound's SndID.
+;       a sound can get dropped if a higher-priority sound is already playing.
+;	see zSFXPriority for the priority allocation itself.
+; loc_FEE91: SoundPoint:
+SoundIndex:
+SndPtr_Jump:		rom_ptr_z80	Sound20	; jumping sound
+SndPtr_Checkpoint:	rom_ptr_z80	Sound21	; checkpoint ding-dong sound
+SndPtr_SpikeSwitch:	rom_ptr_z80	Sound22	; spike switch sound
+SndPtr_Hurt:		rom_ptr_z80	Sound23	; hurt sound
+SndPtr_Skidding:	rom_ptr_z80	Sound24	; skidding sound
+SndPtr_BlockPush:	rom_ptr_z80	Sound25	; block push sound
+SndPtr_HurtBySpikes:	rom_ptr_z80	Sound26	; spiky impalement sound
+SndPtr_Sparkle:		rom_ptr_z80	Sound27	; sparkling sound
+SndPtr_Beep:		rom_ptr_z80	Sound28	; short beep
+SndPtr_Bwoop:		rom_ptr_z80	Sound29	; bwoop (unused)
+SndPtr_Splash:		rom_ptr_z80	Sound2A	; splash sound
+SndPtr_Swish:		rom_ptr_z80	Sound2B	; swish
+SndPtr_BossHit:		rom_ptr_z80	Sound2C	; boss hit
+SndPtr_InhalingBubble:	rom_ptr_z80	Sound2D	; inhaling a bubble
+SndPtr_ArrowFiring:
+SndPtr_LavaBall:	rom_ptr_z80	Sound2E	; arrow firing
+SndPtr_Shield:		rom_ptr_z80	Sound2F	; shield sound
+SndPtr_LaserBeam:	rom_ptr_z80	Sound30	; laser beam
+SndPtr_Zap:		rom_ptr_z80	Sound31	; zap (unused)
+SndPtr_Drown:		rom_ptr_z80	Sound32	; drownage
+SndPtr_FireBurn:	rom_ptr_z80	Sound33	; fire + burn
+SndPtr_Bumper:		rom_ptr_z80	Sound34	; bumper bing
+SndPtr_Ring:
+SndPtr_RingRight:	rom_ptr_z80	Sound35	; ring sound
+SndPtr_SpikesMove:	rom_ptr_z80	Sound36
+SndPtr_Rumbling:	rom_ptr_z80	Sound37	; rumbling
+			rom_ptr_z80	Sound38	; (unused)
+SndPtr_Smash:		rom_ptr_z80	Sound39	; smash/breaking
+			rom_ptr_z80	Sound3A	; nondescript ding (unused)
+SndPtr_DoorSlam:	rom_ptr_z80	Sound3B	; door slamming shut
+SndPtr_SpindashRelease:	rom_ptr_z80	Sound3C	; spindash unleashed
+SndPtr_Hammer:		rom_ptr_z80	Sound3D	; slide-thunk
+SndPtr_Roll:		rom_ptr_z80	Sound3E	; rolling sound
+SndPtr_ContinueJingle:	rom_ptr_z80	Sound3F	; got continue
+SndPtr_CasinoBonus:	rom_ptr_z80	Sound40	; short bonus ding
+SndPtr_Explosion:	rom_ptr_z80	Sound41	; badnik bust
+SndPtr_WaterWarning:	rom_ptr_z80	Sound42	; warning ding-ding
+SndPtr_EnterGiantRing:	rom_ptr_z80	Sound43	; special stage ring flash (mostly unused)
+SndPtr_BossExplosion:	rom_ptr_z80	Sound44	; thunk
+SndPtr_TallyEnd:	rom_ptr_z80	Sound45	; cha-ching
+SndPtr_RingSpill:	rom_ptr_z80	Sound46	; losing rings
+			rom_ptr_z80	Sound47	; chain pull chink-chink (unused)
+SndPtr_Flamethrower:	rom_ptr_z80	Sound48	; flamethrower
+SndPtr_Bonus:		rom_ptr_z80	Sound49	; bonus pwoieeew (mostly unused)
+SndPtr_SpecStageEntry:	rom_ptr_z80	Sound4A	; special stage entry
+SndPtr_SlowSmash:	rom_ptr_z80	Sound4B	; slower smash/crumble
+SndPtr_Spring:		rom_ptr_z80	Sound4C	; spring boing
+SndPtr_Blip:		rom_ptr_z80	Sound4D	; selection blip
+SndPtr_RingLeft:	rom_ptr_z80	Sound4E	; another ring sound (only plays in the left speaker?)
+SndPtr_Signpost:	rom_ptr_z80	Sound4F	; signpost spin sound
+SndPtr_CNZBossZap:	rom_ptr_z80	Sound50	; mosquito zapper
+			rom_ptr_z80	Sound51	; (unused)
+			rom_ptr_z80	Sound52	; (unused)
+SndPtr_Signpost2P:	rom_ptr_z80	Sound53
+SndPtr_OOZLidPop:	rom_ptr_z80	Sound54	; OOZ lid pop sound
+SndPtr_SlidingSpike:	rom_ptr_z80	Sound55
+SndPtr_CNZElevator:	rom_ptr_z80	Sound56
+SndPtr_PlatformKnock:	rom_ptr_z80	Sound57
+SndPtr_BonusBumper:	rom_ptr_z80	Sound58	; CNZ bonusy bumper sound
+SndPtr_LargeBumper:	rom_ptr_z80	Sound59	; CNZ baaang bumper sound
+SndPtr_Gloop:		rom_ptr_z80	Sound5A	; CNZ gloop / water droplet sound
+SndPtr_PreArrowFiring:	rom_ptr_z80	Sound5B
+SndPtr_Fire:		rom_ptr_z80	Sound5C
+SndPtr_ArrowStick:	rom_ptr_z80	Sound5D	; chain clink
+SndPtr_Helicopter:
+SndPtr_WingFortress:	rom_ptr_z80	Sound5E	; helicopter
+SndPtr_SuperTransform:	rom_ptr_z80	Sound5F
+SndPtr_SpindashRev:	rom_ptr_z80	Sound60	; spindash charge
+SndPtr_Rumbling2:	rom_ptr_z80	Sound61	; rumbling
+SndPtr_CNZLaunch:	rom_ptr_z80	Sound62
+SndPtr_Flipper:		rom_ptr_z80	Sound63	; CNZ blooing bumper
+SndPtr_HTZLiftClick:	rom_ptr_z80	Sound64	; HTZ track click sound
+SndPtr_Leaves:		rom_ptr_z80	Sound65	; kicking up leaves sound
+SndPtr_MegaMackDrop:	rom_ptr_z80	Sound66	; leaf splash?
+SndPtr_DrawbridgeMove:	rom_ptr_z80	Sound67
+SndPtr_QuickDoorSlam:	rom_ptr_z80	Sound68	; door slamming quickly (unused)
+SndPtr_DrawbridgeDown:	rom_ptr_z80	Sound69
+SndPtr_LaserBurst:	rom_ptr_z80	Sound6A	; robotic laser burst
+SndPtr_Scatter:
+SndPtr_LaserFloor:	rom_ptr_z80	Sound6B	; scatter
+SndPtr_Teleport:	rom_ptr_z80	Sound6C
+SndPtr_Error:		rom_ptr_z80	Sound6D	; error sound
+SndPtr_MechaSonicBuzz:	rom_ptr_z80	Sound6E	; silver sonic buzz saw
+SndPtr_LargeLaser:	rom_ptr_z80	Sound6F
+SndPtr_OilSlide:	rom_ptr_z80	Sound70
+SndPtr__End:
+
+	; There are many non-relative pointers in these sound effects,
+	; so the sounds shouldn't simply be BINCLUDE'd.
+	; They could be included as separate .asm files using "include" instead of "binclude",
+	; but I wanted to minimize the number of included asm files.
+
+	; some comments on what the various script commands do (after the header):
+	;  0x00-0x7F sets the note duration (of the previous note and following notes)
+	;  0x81-0xDF plays a note (the valid range may be smaller for PSG or DAC)
+	;  0x80 plays silence
+	;  0xE0-0xFF does special things. I won't list them here... search for "Coordination flags" sonic 2.
+
+	; the FM voices (poorly named "ssamp" or "samples" below)
+	; are 25 bytes each and go directly to YM2612 registers.
+	; they can be hard to edit (there's an art to it)
+	; but search for sonic "Voice editing" for more info if you want to try.
+
+; jumping sound
+Sound20:	dc.w $0000,$0101
+		dc.w $8080,z80_ptr(+),$F400
++		dc.b $F5,$00,$9E,$05,$F0,$02,$01,$F8,$65,$A3,$15,$F2
+
+; checkpoint ding-dong sound
+Sound21:	dc.w z80_ptr(ssamp21),$0101
+		dc.w $8005,z80_ptr(+),$0001
+ssamp21:	dc.b $3C,$05,$0A,$01,$01,$56,$5C,$5C,$5C,$0E,$11,$11
+		dc.b $11,$09,$06,$0A,$0A,$4F,$3F,$3F,$3F,$17,$20,$80,$80
++		dc.b $EF,$00,$BD,$06,$BA,$16,$F2
+
+; spike switch sound
+Sound22:	dc.w $0000,$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F0,$01,$01,$F0,$08,$F3,$E7,$C0,$04,$CA,$04
+-		dc.b $C0,$01,$EC
+		dc.w $01F7,$0006,z80_ptr(-)
+		dc.b $F2
+
+; hurt sound
+Sound23:	dc.w z80_ptr(ssamp23),$0101
+		dc.w $8005,z80_ptr(+),$F400
++		dc.b $EF,$00,$B0,$07,$E7,$AD
+-		dc.b $01,$E6
+		dc.w $01F7,$002F,z80_ptr(-)
+		dc.b $F2
+ssamp23:	dc.b $30,$30,$30,$30,$30,$9E,$DC,$D8,$DC,$0E,$04,$0A
+		dc.b $05,$08,$08,$08,$08,$BF,$BF,$BF,$BF,$14,$14,$3C,$80
+
+; skidding sound
+Sound24:	dc.w $0000,$0102 ; sound header... no sample and 2 script entries
+		dc.w $80A0,z80_ptr(+),$F400 ; entry 1 header
+		dc.w $80C0,z80_ptr(++),$F400 ; entry 2 header
++		dc.b $F5,$00,$AF,$01,$80,$AF,$80,$03 ; script entry 1
+-		dc.b $AF,$01,$80
+		dc.w $01F7,$000B,z80_ptr(-) ; loopback
+		dc.b $F2 ; script 1 end
++		dc.b $F5,$00,$80,$01,$AD,$80,$AD,$80,$03 ; script entry 2
+-		dc.b $AD,$01,$80
+		dc.w $01F7,$000B,z80_ptr(-) ; loopback
+		dc.b $F2 ; script 2 end
+
+; block push sound
+Sound25:	dc.w z80_ptr(ssamp25),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$80,$01,$8B,$0A,$80,$02,$F2
+ssamp25:	dc.b $FA,$21,$10,$30,$32,$2F,$2F,$1F,$2F,$05,$09,$08
+		dc.b $02,$06,$06,$0F,$02,$1F,$4F,$2F,$2F,$0F,$0E,$1A,$80
+
+; spiky impalement sound
+Sound26:	dc.w z80_ptr(ssamp26),$0101
+		dc.w $8005,z80_ptr(+),$F200
++		dc.b $EF,$00,$F0,$01,$01,$10,$FF,$CF,$05,$D7,$25,$F2
+ssamp26:	dc.b $3B,$3C,$30,$39,$31,$DF,$1F,$1F,$DF,$04,$04,$05
+		dc.b $01,$04,$04,$04,$02,$FF,$1F,$0F,$AF,$29,$0F,$20,$80
+
+; sparkling sound
+Sound27:	dc.w z80_ptr(ssamp27),$0101
+		dc.w $8004,z80_ptr(+),$0C1C
++		dc.b $EF,$00,$C1,$05,$C4,$05,$C9,$2B,$F2
+ssamp27:	dc.b $07,$73,$33,$33,$73,$0F,$19,$14,$1A,$0A,$0A,$0A
+		dc.b $0A,$0A,$0A,$0A,$0A,$57,$57,$57,$57,$00,$00,$00,$00
+
+; short beep
+Sound28:	dc.w $0000,$0101
+		dc.w $8080,z80_ptr(+),$E803
++		dc.b $F5,$04,$CB,$04,$F2
+
+; bwoop (unused)
+Sound29:	dc.w $0000,$0101
+		dc.w $80A0,z80_ptr(+),$0000
++		dc.b $F0,$01,$01,$E6,$35,$8E,$06,$F2
+
+; splash sound
+Sound2A:	dc.w z80_ptr(ssamp2A),$0102
+		dc.w $80C0,z80_ptr(+),$0000
+		dc.w $8005,z80_ptr(++),$0003
++		dc.b $F5,$00,$F3,$E7,$C2,$05,$C6,$05,$E7
+-		dc.b $07,$EC,$01
+		dc.w $E7F7,$000F,z80_ptr(-)
+		dc.b $F2
++		dc.b $EF,$00,$A6,$14,$F2
+ssamp2A:	dc.b $00,$00,$02,$03,$00,$D9,$1F,$DF,$1F,$12,$14,$11
+		dc.b $0F,$0A,$0A,$00,$0D,$FF,$FF,$FF,$FF,$22,$27,$07,$80
+
+; swish
+Sound2B:	dc.w $0000,$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F5,$00,$F3,$E7,$C6,$03,$80,$03,$C6,$01,$E7
+-		dc.b $01,$EC,$01
+		dc.w $E7F7,$0015,z80_ptr(-)
+		dc.b $F2
+
+; boss hit
+Sound2C:	dc.w z80_ptr(smashsamp),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$F0,$01,$01,$0C,$01
+-		dc.b $81,$0A,$E6
+		dc.w $10F7,$0004,z80_ptr(-)
+		dc.b $F2
+smashsamp:	dc.b $F9,$21,$10,$30,$32,$1F,$1F,$1F,$1F,$05,$09,$18
+		dc.b $02,$0B,$10,$1F,$05,$1F,$4F,$2F,$2F,$0E,$04,$07,$80
+
+; inhaling a bubble
+Sound2D:	dc.w z80_ptr(ssamp2D),$0101
+		dc.w $8005,z80_ptr(+),$0E00
++		dc.b $EF,$00,$F0,$01,$01,$21,$6E,$A6,$07
+		dc.b $80,$06,$F0,$01,$01,$44,$1E,$AD,$08,$F2
+ssamp2D:	dc.b $35,$05,$08,$09,$07,$1E,$0D,$0D,$0E,$0C,$03,$15
+		dc.b $06,$16,$09,$0E,$10,$2F,$1F,$2F,$1F,$15,$12,$12,$80
+
+; arrow firing
+Sound2E:	dc.w z80_ptr(ssamp2E),$0102
+		dc.w $8005,z80_ptr(+),$0000
+		dc.w $80C0,z80_ptr(++),$0000
++		dc.b $EF,$00,$80,$01,$F0,$01,$01,$40,$48,$83,$06,$85,$02,$F2
++		dc.b $F5,$00,$80,$0B,$F3,$E7,$C6,$01,$E7
+-		dc.b $02,$EC,$01
+		dc.w $E7F7,$0010,z80_ptr(-)
+		dc.b $F2
+ssamp2E:	dc.b $FA,$02,$00,$03,$05,$12,$0F,$11,$13,$05,$09,$18
+		dc.b $02,$06,$06,$0F,$02,$1F,$4F,$2F,$2F,$2F,$0E,$1A,$80
+
+; shield sound
+Sound2F:	dc.w z80_ptr(ssamp2F),$0101
+		dc.w $8005,z80_ptr(+),$0C00
++		dc.b $EF,$00,$80,$01,$A3,$05,$E7,$A4,$26,$F2
+ssamp2F:	dc.b $30,$30,$30,$30,$30,$9E,$AC,$A8,$DC,$0E,$04,$0A
+		dc.b $05,$08,$08,$08,$08,$BF,$BF,$BF,$BF,$04,$14,$2C,$80
+
+; laser beam
+Sound30:	dc.w z80_ptr(ssamp30),$0101 ; sound header... a voice and 1 script entry
+		dc.w $8005,z80_ptr(+),$FB05 ; script entry header
++		dc.b $EF,$00,$DF,$7F ; script start
+-		dc.b $DF,$02,$E6 ; script continued
+		dc.w $01F7,$001B,z80_ptr(-) ; loopback
+		dc.b $F2 ; script end
+ssamp30:	dc.b $83,$1F,$1F,$15,$1F,$1F,$1F,$1F,$1F,$00,$00,$00 ; voice
+		dc.b $00,$02,$02,$02,$02,$2F,$FF,$2F,$3F,$0B,$01,$16,$82 ; (fixed length)
+
+; zap (unused)
+Sound31:	dc.w z80_ptr(ssamp31),$0101
+		dc.w $8005,z80_ptr(+),$FB02
++		dc.b $EF,$00,$B3,$05,$80,$01,$B3,$09,$F2
+ssamp31:	dc.b $83,$12,$13,$10,$1E,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$02,$02,$02,$02,$2F,$FF,$2F,$3F,$05,$34,$10,$87
+
+; drownage
+Sound32:	dc.w z80_ptr(ssamp32),$0102
+		dc.w $8004,z80_ptr(++),$0C04
+		dc.w $8005,z80_ptr(+),$0E02
++		dc.b $EF,$00,$F0,$01,$01,$83,$0C
+-		dc.b $8A,$05,$05,$E6
+		dc.w $03F7,$000A,z80_ptr(-)
+		dc.b $F2
++		dc.b $80,$06,$EF,$00,$F0,$01,$01,$6F,$0E
+-		dc.b $8D,$04,$05,$E6
+		dc.w $03F7,$000A,z80_ptr(-)
+		dc.b $F2
+ssamp32:	dc.b $35,$14,$04,$1A,$09,$0E,$11,$10,$0E,$0C,$03,$15
+		dc.b $06,$16,$09,$0E,$10,$2F,$4F,$2F,$4F,$2F,$12,$12,$80
+
+; fire + burn
+Sound33:	dc.w z80_ptr(ssamp2E),$0102
+		dc.w $8005,z80_ptr(+),$0000
+		dc.w $80C0,z80_ptr(++),$0000
++		dc.b $EF,$00,$80,$01,$F0,$01,$01,$40,$48,$83,$06,$85,$02,$F2
++		dc.b $F5,$00,$80,$0B,$F3,$E7,$A7,$25,$E7
+-		dc.b $02,$EC,$01
+		dc.w $E7F7,$0010,z80_ptr(-)
+		dc.b $F2
+
+; bumper bing
+Sound34:	dc.w z80_ptr(ssamp34),$0103
+		dc.w $8005,z80_ptr(+),$0000
+		dc.w $8004,z80_ptr(++),$0000
+		dc.w $8002,z80_ptr(+++),$0002
++		dc.b $EF,$00,$F6
+		dc.w z80_ptr(Sound34_3)
++		dc.b $EF,$00,$E1,$07,$80,$01
+Sound34_3:
+		dc.b $BA,$20,$F2
++		dc.b $EF,$01,$9A,$03,$F2
+ssamp34:	dc.b $3C,$05,$0A,$01,$01,$56,$5C,$5C,$5C,$0E,$11,$11
+		dc.b $11,$09,$06,$0A,$0A,$4F,$3F,$3F,$3F,$1F,$2B,$80,$80
+		dc.b $05,$00,$00,$00,$00,$1F,$1F,$1F,$1F,$12,$0C,$0C
+		dc.b $0C,$12,$08,$08,$08,$1F,$5F,$5F,$5F,$07,$80,$80,$80
+
+; ring sound
+Sound35:	dc.w z80_ptr(ringsamp),$0101
+		dc.w $8005,z80_ptr(+),$0005
++		dc.b $EF,$00,$E0,$40,$C1,$05,$C4,$05,$C9,$1B,$F2
+
+
+Sound36:	dc.w $0000,$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F0,$01,$01,$F0,$08,$F3,$E7,$C1,$07
+-		dc.b $D0,$01,$EC
+		dc.w $01F7,$000C,z80_ptr(-)
+		dc.b $F2
+
+; rumbling
+Sound37:	dc.w z80_ptr(ssamp37),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$F0,$01,$01,$20,$08
+-		dc.b $8B
+		dc.w $0AF7,$0008,z80_ptr(-)
+-		dc.b $8B,$10,$E6
+		dc.w $03F7,$0009,z80_ptr(-)
+		dc.b $F2
+ssamp37:	dc.b $FA,$21,$10,$30,$32,$1F,$1F,$1F,$1F,$05,$09,$18
+		dc.b $02,$06,$06,$0F,$02,$1F,$4F,$2F,$2F,$0F,$0E,$1A,$80
+
+; (unused)
+Sound38:	dc.w $0000,$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F0,$01,$01,$F0,$08,$F3,$E7,$B4,$08
+-		dc.b $B0,$02,$EC
+		dc.w $01F7,$0003,z80_ptr(-)
+		dc.b $F2
+
+; smash/breaking
+Sound39:	dc.w z80_ptr(smashsamp),$0104
+		dc.w $8002,z80_ptr(+),$1000
+		dc.w $8004,z80_ptr(+++),$0000
+		dc.w $8005,z80_ptr(++),$1000
+		dc.w $80C0,z80_ptr(s39s4),$0000
++		dc.b $E0,$40,$80,$02,$F6
+		dc.w z80_ptr(++)
++		dc.b $E0,$80,$80,$01
++		dc.b $EF,$00,$F0,$03,$01,$20,$04
+-		dc.b $81,$18,$E6
+		dc.w $0AF7,$0006,z80_ptr(-)
+		dc.b $F2
+s39s4:		dc.b $F0,$01,$01,$0F,$05,$F3,$E7
+-		dc.b $B0,$18,$E7,$EC
+		dc.w $03F7,$0005,z80_ptr(-)
+		dc.b $F2
+
+; nondescript ding (unused)
+Sound3A:	dc.w z80_ptr(ssamp3A),$0101
+		dc.w $8005,z80_ptr(+),$0007
++		dc.b $EF,$00,$AE,$08,$F2
+ssamp3A:	dc.b $1C,$2E,$0F,$02,$02,$1F,$1F,$1F,$1F,$18,$14,$0F
+		dc.b $0E,$00,$00,$00,$00,$FF,$FF,$FF,$FF,$20,$1B,$80,$80
+
+; door slamming shut
+Sound3B:	dc.w z80_ptr(ssamp3B),$0101
+		dc.w $8005,z80_ptr(+),$F400
++		dc.b $EF,$00,$9B,$04,$80,$A0,$06,$F2
+ssamp3B:	dc.b $3C,$00,$00,$00,$00,$1F,$1F,$1F,$1F,$00,$0F,$16
+		dc.b $0F,$00,$00,$00,$00,$0F,$FF,$AF,$FF,$00,$0A,$80,$80
+
+; spindash unleashed
+Sound3C:	dc.w z80_ptr(ssamp3C),$0102
+		dc.w $8005,z80_ptr(+),$9000
+		dc.w $80C0,z80_ptr(++),$0000
++		dc.b $EF,$00,$F0,$01,$01,$C5,$1A,$CD,$07,$F2
++		dc.b $F5,$07,$80,$07,$F0,$01,$02,$05,$FF,$F3,$E7,$BB,$4F,$F2
+ssamp3C:	dc.b $FD,$09,$00,$03,$00,$1F,$1F,$1F,$1F,$10,$0C,$0C
+		dc.b $0C,$0B,$10,$1F,$05,$1F,$4F,$2F,$2F,$09,$92,$84,$8E
+
+; slide-thunk
+Sound3D:	dc.w z80_ptr(ssamp3D),$0102
+		dc.w $8005,z80_ptr(+),$100A
+		dc.w $8004,z80_ptr(++),$0000
++		dc.b $EF,$00,$F0,$01,$01,$60,$01,$A7,$08,$F2
++		dc.b $80,$08,$EF,$01,$84,$22,$F2
+ssamp3D:	dc.b $FA,$21,$19,$3A,$30,$1F,$1F,$1F,$1F,$05,$09,$18
+		dc.b $02,$0B,$10,$1F,$05,$1F,$4F,$2F,$2F,$0E,$04,$07,$80
+		dc.b $FA,$31,$10,$30,$32,$1F,$1F,$1F,$1F,$05,$05,$18
+		dc.b $10,$0B,$10,$1F,$10,$1F,$1F,$2F,$2F,$0D,$01,$00,$80
+
+; rolling sound
+Sound3E:	dc.w z80_ptr(ssamp3E),$0101
+		dc.w $8004,z80_ptr(+),$0C05
++		dc.b $EF,$00,$80,$01,$F0,$03,$01,$09,$FF,$CA,$25,$F4
+-		dc.b $E7,$E6,$01,$D0
+		dc.w $02F7,$002A,z80_ptr(-)
+		dc.b $F2
+ssamp3E:	dc.b $3C,$00,$02,$44,$02,$1F,$1F,$1F,$15,$00,$00,$1F
+		dc.b $00,$00,$00,$00,$00,$0F,$0F,$0F,$0F,$0D,$28,$00,$00
+
+; got continue
+Sound3F:	dc.w z80_ptr(ssamp3F),$0103
+		dc.w $8002,z80_ptr(+),$F406
+		dc.w $8004,z80_ptr(++),$F406
+		dc.w $8005,z80_ptr(+++),$F406
++		dc.b $EF,$00,$C9,$07,$CD,$D0,$CB,$CE,$D2,$CD,$D0,$D4,$CE,$D2,$D5
+-		dc.b $D0,$07,$D4,$D7,$E6
+		dc.w $05F7,$0008,z80_ptr(-)
+		dc.b $F2
++		dc.b $EF,$00,$E1,$01,$80,$07,$CD,$15,$CE,$D0,$D2
+-		dc.b $D4,$15,$E6
+		dc.w $05F7,$0008,z80_ptr(-)
+		dc.b $F2
++		dc.b $EF,$00,$E1,$01,$C9,$15,$CB,$CD,$CE
+-		dc.b $D0,$15,$E6
+		dc.w $05F7,$0008,z80_ptr(-)
+		dc.b $F2
+ssamp3F:	dc.b $14,$25,$36,$33,$11,$1F,$1F,$1F,$1F,$15,$1C,$18
+		dc.b $13,$0B,$0D,$08,$09,$0F,$8F,$9F,$0F,$24,$0A,$05,$80
+
+; short bonus ding
+Sound40:	dc.w z80_ptr(ssamp3F),$0102
+		dc.w $8005,z80_ptr(++),$0008
+		dc.w $8004,z80_ptr(+),$0008
++		dc.b $E1,$03,$80,$02
++		dc.b $EF,$00,$C4,$16,$F2
+
+; badnik bust
+Sound41:	dc.w z80_ptr(ssamp41),$0102
+		dc.w $8005,z80_ptr(+),$0000
+		dc.w $80C0,z80_ptr(++),$0002
++		dc.b $F0,$03,$01,$72,$0B,$EF,$00,$BA,$16,$F2
++		dc.b $F5,$01,$F3,$E7,$B0,$1B,$F2
+ssamp41:	dc.b $3C,$0F,$03,$01,$01,$1F,$1F,$1F,$1F,$19,$19,$12
+		dc.b $0E,$05,$00,$12,$0F,$0F,$FF,$7F,$FF,$00,$00,$80,$80
+
+; warning ding-ding
+Sound42:	dc.w z80_ptr(ssamp3F),$0101
+		dc.w $8005,z80_ptr(+),$0C08
++		dc.b $EF,$00,$BA,$08,$BA,$25,$F2
+
+; special stage ring flash (mostly unused)
+Sound43:	dc.w z80_ptr(ssamp43),$0102
+		dc.w $8004,z80_ptr(+),$0C00
+		dc.w $8005,z80_ptr(++),$0013
++		dc.b $EF,$01,$80,$01,$A2,$08,$EF,$00,$E7,$AD,$26,$F2
++		dc.b $EF,$02,$F0,$06,$01,$03,$FF,$80,$0A
+-		dc.b $C3
+		dc.w $06F7,$0005,z80_ptr(-)
+		dc.b $C3,$17,$F2
+ssamp43:	dc.b $30,$30,$34,$5C,$30,$9E,$AC,$A8,$DC,$0E,$04,$0A
+		dc.b $05,$08,$08,$08,$08,$BF,$BF,$BF,$BF,$24,$04,$1C,$80
+		dc.b $30,$30,$34,$5C,$30,$9E,$AC,$A8,$DC,$0E,$04,$0A
+		dc.b $05,$08,$08,$08,$08,$BF,$BF,$BF,$BF,$24,$04,$2C,$80
+		dc.b $04,$37,$77,$72,$49,$1F,$1F,$1F,$1F,$07,$07,$0A
+		dc.b $0D,$00,$00,$0B,$0B,$1F,$1F,$0F,$0F,$13,$13,$81,$88
+
+; thunk
+Sound44:	dc.w z80_ptr(ssamp44),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$8A,$22,$F2
+ssamp44:	dc.b $FA,$21,$10,$30,$32,$1F,$1F,$1F,$1F,$05,$05,$18
+		dc.b $10,$0B,$10,$1F,$10,$1F,$4F,$2F,$2F,$0D,$04,$07,$80
+
+; cha-ching
+Sound45:	dc.w z80_ptr(ssamp45),$0103
+		dc.w $8005,z80_ptr(+),$0000
+		dc.w $8004,z80_ptr(++),$0000
+		dc.w $80C0,z80_ptr(+++),$0000
++		dc.b $EF,$00,$8A,$08,$80,$02,$8A,$08,$F2
++		dc.b $EF,$01,$80,$12,$C6,$55,$F2
++		dc.b $F5,$02,$F3,$E7,$80,$02,$C2,$05,$C4,$04,$C2,$05,$C4,$04,$F2
+ssamp45:	dc.b $3B,$03,$02,$02,$06,$18,$1A,$1A,$96,$17,$0A,$0E
+		dc.b $10,$00,$00,$00,$00,$FF,$FF,$FF,$FF,$00,$39,$28,$80
+ringsamp:	dc.b $04,$37,$77,$72,$49,$1F,$1F,$1F,$1F,$07,$07,$0A
+		dc.b $0D,$00,$00,$0B,$0B,$1F,$1F,$0F,$0F,$23,$23,$80,$80
+
+; losing rings (scatter)
+Sound46:	dc.w z80_ptr(ringsamp),$0102
+		dc.w $8004,z80_ptr(+),$0005
+		dc.w $8005,z80_ptr(++),$0008
++		dc.b $EF,$00,$C6,$02,$05,$05,$05,$05,$05,$05,$3A,$F2
++		dc.b $EF,$00,$80,$02,$C4,$02,$05,$15,$02,$05,$32,$F2
+
+; chain pull chink-chink (unused)
+Sound47:	dc.w z80_ptr(ssamp47),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$BE,$05,$80,$04,$BE,$04,$80,$04,$F2
+ssamp47:	dc.b $28,$2F,$37,$5F,$2B,$1F,$1F,$1F,$1F,$15,$15,$15
+		dc.b $13,$13,$0D,$0C,$10,$2F,$3F,$2F,$2F,$00,$1F,$10,$80
+
+; flamethrower
+Sound48:	dc.w $0000,$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F5,$00,$F3,$E7,$A7,$25,$F2
+
+; bonus pwoieeew (mostly unused)
+Sound49:	dc.w z80_ptr(ssamp49),$0101
+		dc.w $8005,z80_ptr(+),$0E00
++		dc.b $EF,$00,$F0,$01,$01,$33,$18,$B9,$1A,$F2
+ssamp49:	dc.b $3B,$0A,$05,$31,$02,$5F,$5F,$5F,$5F,$04,$16,$14
+		dc.b $0C,$00,$00,$04,$00,$1F,$D8,$6F,$FF,$03,$00,$25,$80
+
+; special stage entry
+Sound4A:	dc.w z80_ptr(ssamp4A),$0101
+		dc.w $8005,z80_ptr(+),$0002
++		dc.b $EF,$00,$F0,$01,$01,$5B,$02,$CC,$65,$F2
+ssamp4A:	dc.b $20,$36,$30,$35,$31,$41,$3B,$49,$4B,$09,$09,$06
+		dc.b $08,$01,$02,$03,$A9,$0F,$0F,$0F,$0F,$29,$23,$27,$80
+
+; slower smash/crumble
+Sound4B:	dc.w z80_ptr(smashsamp),$0102
+		dc.w $8005,z80_ptr(+),$0000
+		dc.w $80C0,z80_ptr(++),$0000
++		dc.b $EF,$00,$F0,$03,$01,$20,$04
+-		dc.b $81,$18,$E6
+		dc.w $0AF7,$0006,z80_ptr(-)
+		dc.b $F2
++		dc.b $F0,$01,$01,$0F,$05,$F3,$E7
+-		dc.b $B0,$18,$E7,$EC
+		dc.w $03F7,$0005,z80_ptr(-)
+		dc.b $F2
+
+; spring boing
+Sound4C:	dc.w z80_ptr(ssamp4C),$0101
+		dc.w $8004,z80_ptr(+),$0002
++		dc.b $EF,$00,$80,$01,$F0,$03,$01,$5D,$0F,$B0,$0C,$F4
+-		dc.b $E7,$E6,$02,$BD
+		dc.w $02F7,$0019,z80_ptr(-)
+		dc.b $F2
+ssamp4C:	dc.b $20,$36,$30,$35,$31,$DF,$9F,$DF,$9F,$07,$09,$06
+		dc.b $06,$07,$06,$06,$08,$2F,$1F,$1F,$FF,$16,$13,$30,$80
+
+; selection blip
+Sound4D:	dc.w $0000,$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $BB,$02,$F2
+
+; another ring sound (only plays in the left speaker?)
+Sound4E:	dc.w z80_ptr(ringsamp),$0101
+		dc.w $8004,z80_ptr(+),$0005
++		dc.b $EF,$00,$E0,$80,$C1,$04,$C4,$05,$C9,$1B,$F2
+
+; signpost spin sound
+Sound4F:	dc.w z80_ptr(ssamp4F),$0102
+		dc.w $8004,z80_ptr(+),$2703
+		dc.w $8005,z80_ptr(++),$2700
++		dc.b $80,$04
++		dc.b $EF,$00
+-		dc.b $B4,$05,$E6
+		dc.w $02F7,$0015,z80_ptr(-)
+		dc.b $F2
+ssamp4F:	dc.b $F4,$06,$0F,$04,$0E,$1F,$1F,$1F,$1F,$00,$0B,$00
+		dc.b $0B,$00,$05,$00,$08,$0F,$FF,$0F,$FF,$0C,$03,$8B,$80
+
+; mosquito zapper
+Sound50:	dc.w z80_ptr(ssamp50),$0101
+		dc.w $8005,z80_ptr(+),$F400
++		dc.b $EF,$00,$B3,$04,$80,$01
+-		dc.b $B4,$04,$80
+		dc.w $01F7,$0004,z80_ptr(-)
+		dc.b $F2
+ssamp50:	dc.b $83,$12,$13,$10,$1E,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$02,$02,$02,$02,$2F,$FF,$2F,$3F,$06,$34,$10,$87
+
+; (unused)
+Sound51:	dc.w z80_ptr(ssamp51),$0102
+		dc.w $80C0,z80_ptr(+),$0001
+		dc.w $8005,z80_ptr(++),$000B
++		dc.b $F5,$02,$F3,$E4,$B0,$04,$85,$02,$F2
++		dc.b $EF,$00,$E8,$04,$A5,$06,$F2
+ssamp51:	dc.b $3C,$02,$01,$00,$01,$1F,$1F,$1F,$1F,$00,$19,$0E
+		dc.b $10,$00,$00,$0C,$0F,$0F,$FF,$EF,$FF,$05,$00,$80,$80
+
+; (unused)
+Sound52:	dc.w z80_ptr(ssamp52),$0101
+		dc.w $8005,z80_ptr(+),$0002
++		dc.b $F0,$01,$01,$2A,$07,$EF,$00
+-		dc.b $A5,$03
+		dc.w $E7F7,$0013,z80_ptr(-)
+-		dc.b $A5,$03,$E7,$E6
+		dc.w $02F7,$0013,z80_ptr(-)
+		dc.b $F2
+ssamp52:	dc.b $28,$21,$21,$21,$30,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$FF,$FF,$FF,$FF,$29,$20,$29,$80
+
+
+Sound53:	dc.w z80_ptr(ssamp53),$0101
+		dc.w $8005,z80_ptr(+),$F503
++		dc.b $EF,$00,$F0,$01,$01,$46,$09,$A7,$14,$E7,$14,$E7,$E6,$04
+		dc.b $14,$E7,$E6,$04,$14,$E7,$E6,$04,$0A,$E7,$E6,$04,$0A,$F2
+ssamp53:	dc.b $07,$0A,$0C,$0C,$0C,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$FF,$FF,$FF,$FF,$2A,$0F,$0F,$80
+
+; OOZ lid pop sound
+Sound54:	dc.w z80_ptr(ssamp54),$0102
+		dc.w $8005,z80_ptr(+),$0000
+		dc.w $80C0,z80_ptr(++),$0006
++		dc.b $EF,$00,$B6,$15,$F2
++		dc.b $F3,$E7,$F5,$04,$C6,$03,$E7,$C5,$E7
+		dc.b $C4,$E7,$C3,$E7,$C2,$E7,$C1,$E7,$C0,$F2
+ssamp54:	dc.b $07,$03,$02,$03,$00,$FF,$6F,$6F,$3F,$12,$14,$11
+		dc.b $0E,$1A,$0A,$03,$0D,$FF,$FF,$FF,$FF,$03,$07,$07,$80
+
+
+Sound55:	dc.w z80_ptr(ssamp55),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$AA,$07,$B6,$15,$F2
+ssamp55:	dc.b $42,$20,$0E,$0F,$0F,$1F,$1F,$1F,$1F,$1F,$1F,$1F
+		dc.b $1F,$0F,$0E,$0F,$0E,$0F,$0F,$0F,$0F,$2E,$80,$20,$80
+
+
+Sound56:	dc.w z80_ptr(ssamp56),$0101
+		dc.w $8005,z80_ptr(+),$100E
++		dc.b $EF,$00,$F0,$01,$01,$1E,$FF,$8F,$1C,$F4
+-		dc.b $E7,$9A
+		dc.w $05F7,$0009,z80_ptr(-)
+-		dc.b $E7,$9A,$04,$E6,$02,$E7,$9A,$04,$E6
+		dc.w $02F7,$0008,z80_ptr(-)
+		dc.b $F2
+ssamp56:	dc.b $0D,$06,$00,$00,$E5,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$0F,$0F,$0F,$0F,$27,$80,$80,$80
+
+
+Sound57:	dc.w z80_ptr(ssamp57),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$CA,$15,$F2
+ssamp57:	dc.b $04,$09,$70,$00,$30,$1C,$1F,$DF,$1F,$15,$12,$0B
+		dc.b $0F,$0C,$0D,$00,$0D,$07,$2F,$FA,$FA,$00,$29,$00,$00
+
+; CNZ bonusy bumper sound
+Sound58:	dc.w z80_ptr(ssamp58),$0101
+		dc.w $8005,z80_ptr(+),$0007
++		dc.b $EF,$00,$B3,$06,$B3,$15,$F2
+ssamp58:	dc.b $3C,$05,$0A,$01,$01,$56,$5C,$5C,$5C,$0E,$11,$11
+		dc.b $11,$09,$06,$0A,$0A,$4F,$3F,$3F,$3F,$17,$20,$80,$80
+
+; CNZ baaang bumper sound
+Sound59:	dc.w z80_ptr(ssamp59),$0103
+		dc.w $8004,z80_ptr(+),$0000
+		dc.w $8002,z80_ptr(++),$0002
+		dc.w $8005,z80_ptr(+++),$0000
++		dc.b $EF,$00,$E1,$0C,$B5,$14,$F2
++		dc.b $EF,$01,$9A,$03,$F2
++		dc.b $EF,$00,$B6,$14,$F2
+ssamp59:	dc.b $32,$30,$30,$40,$70,$1F,$1F,$1F,$1F,$12,$0A,$01
+		dc.b $0D,$00,$01,$01,$0C,$00,$23,$C3,$F6,$08,$07,$1C,$03
+		dc.b $05,$00,$00,$00,$00,$1F,$1F,$1F,$1F,$12,$0C,$0C
+		dc.b $0C,$12,$08,$08,$08,$1F,$5F,$5F,$5F,$07,$80,$80,$80
+
+; CNZ gloop / water droplet sound
+Sound5A:	dc.w z80_ptr(ssamp5A),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$F0,$01,$01,$7F,$F1,$AA,$0A,$F2
+ssamp5A:	dc.b $47,$03,$02,$02,$04,$5F,$5F,$5F,$5F,$0E,$1A,$11
+		dc.b $0A,$09,$0A,$0A,$0A,$4F,$3F,$3F,$3F,$7F,$80,$80,$A3
+
+
+Sound5B:	dc.w z80_ptr(ssamp5B),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$80,$02,$A5,$01,$E7
+-		dc.b $01,$E7,$E6
+		dc.w $02F7,$0005,z80_ptr(-)
+		dc.b $F2
+ssamp5B:	dc.b $38,$0F,$0F,$0F,$0F,$1F,$1F,$1F,$0E,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$0F,$0F,$0F,$1F,$00,$00,$00,$80
+
+
+Sound5C:	dc.w z80_ptr(ssamp5C),$0102
+		dc.w $8004,z80_ptr(+),$000E
+		dc.w $80C0,z80_ptr(++),$0000
++		dc.b $EF,$00,$85,$40
+-		dc.b $E7,$04,$E6
+		dc.w $04F7,$000A,z80_ptr(-)
+		dc.b $F2
++		dc.b $F5,$00,$F3,$E7,$A7,$40
+-		dc.b $E7,$08,$E6
+		dc.w $01F7,$0005,z80_ptr(-)
+		dc.b $F2
+ssamp5C:	dc.b $FA,$12,$01,$01,$01,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$0F,$0F,$0F,$0F,$81,$8E,$14,$80
+
+; chain clink
+Sound5D:	dc.w z80_ptr(ssamp5D),$0101
+		dc.w $8005,z80_ptr(+),$0000
++		dc.b $EF,$00,$C0,$04,$F2
+ssamp5D:	dc.b $28,$2F,$37,$5F,$2B,$1F,$1F,$1F,$1F,$15,$15,$15
+		dc.b $13,$13,$0D,$0C,$10,$2F,$3F,$2F,$2F,$00,$1F,$10,$80
+
+; helicopter
+Sound5E:	dc.w z80_ptr(ssamp5E),$0101
+		dc.w $8002,z80_ptr(+),$1405
++		dc.b $EF,$00
+-		dc.b $95,$02,$95
+		dc.w $01F7,$0013,z80_ptr(-)
+-		dc.b $95,$02,$95,$01,$E6
+		dc.w $01F7,$001B,z80_ptr(-)
+		dc.b $F2
+ssamp5E:	dc.b $35,$30,$44,$40,$51,$1F,$1F,$1F,$1F,$10,$00,$13
+		dc.b $15,$1F,$00,$1F,$1A,$7F,$0F,$7F,$5F,$02,$A8,$80,$80
+
+
+Sound5F:	dc.w z80_ptr(ssamp5F),$0103
+		dc.w $8005,z80_ptr(s5Fs1),$0000
+		dc.w $80C0,z80_ptr(s5Fs2),$0000
+		dc.w $80A0,z80_ptr(s5Fs3),$0000
+s5Fs1		dc.b $EF,$00,$F0,$01,$01,$C5,$1A,$CD,$07,$E6,$0A,$80
+		dc.b $06,$EF,$01,$F0,$01,$01,$11,$FF,$A2,$28
+-		dc.b $E7,$03,$E6
+		dc.w $03F7,$0005,z80_ptr(-)
+		dc.b $F2
+s5Fs2		dc.b $80,$07,$F0,$01,$02,$05,$FF,$F3,$E7,$BB,$1D
+-		dc.b $E7,$07,$EC
+		dc.w $01F7,$0010,z80_ptr(-)
+		dc.b $F2
+s5Fs3		dc.b $80,$16,$F5,$03
+-		dc.b $BF,$04,$C1,$C3,$EC,$01,$E9
+		dc.w $FFF7,$0005,z80_ptr(-)
+-		dc.b $BF,$04,$C1,$C3,$EC,$01,$E9
+		dc.w $01F7,$0007,z80_ptr(-)
+		dc.b $F2
+ssamp5F:	dc.b $FD,$09,$00,$03,$00,$1F,$1F,$1F,$1F,$10,$0C,$0C
+		dc.b $0C,$0B,$10,$1F,$05,$1F,$4F,$2F,$2F,$09,$92,$84,$8E
+		dc.b $3A,$70,$30,$04,$01,$0F,$14,$19,$16,$08,$0A,$0B
+		dc.b $05,$03,$03,$03,$05,$1F,$6F,$8F,$5F,$1F,$22,$1F,$80
+
+; spindash charge
+Sound60:	dc.w z80_ptr(ssamp60),$0101
+		dc.w $8005,z80_ptr(+),$FE00
++		dc.b $EF,$00,$F0,$00,$01,$20,$F6,$C4,$16,$E7,$F4,$D0,$18,$E7
+-		dc.b $04,$E7,$E6
+		dc.w $03F7,$0010,z80_ptr(-)
+		dc.b $F2
+ssamp60:	dc.b $34,$00,$03,$0C,$09,$9F,$8C,$8F,$95,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$0F,$0F,$0F,$0F,$00,$1D,$00,$00
+
+; rumbling
+Sound61:	dc.w z80_ptr(ssamp61),$0101
+		dc.w $8004,z80_ptr(+),$0004
++		dc.b $80,$01,$EF,$00,$F0,$00,$01,$70,$06,$82,$06,$85,$08,$83
+		dc.b $01,$82,$05,$86,$06,$89,$03,$82,$08,$88,$04,$82,$06,$E6
+		dc.b $02,$85,$08,$E6,$02,$83,$01,$E6,$02,$82,$05,$E6,$02,$86
+		dc.b $06,$E6,$02,$89,$03,$E6,$02,$82,$08,$E6,$02,$88,$04,$E6,$02,$F2
+ssamp61:	dc.b $32,$30,$30,$50,$30,$1F,$0E,$19,$0E,$07,$12,$15
+		dc.b $09,$0A,$09,$1D,$06,$E8,$03,$0A,$17,$07,$00,$00,$00
+
+
+Sound62:	dc.w z80_ptr(ssamp62),$0101
+		dc.w $8005,z80_ptr(+),$FF00
++		dc.b $EF,$00,$A6,$05,$F0,$01,$01,$E7,$40
+-		dc.b $C4,$02,$E7,$E6
+		dc.w $01F7,$0012,z80_ptr(-)
+		dc.b $F2
+ssamp62:	dc.b $34,$0C,$10,$73,$0C,$AF,$AC,$FF,$D5,$06,$00,$02
+		dc.b $01,$02,$0A,$04,$08,$BF,$BF,$BF,$BF,$00,$08,$80,$80
+
+; CNZ blooing bumper
+Sound63:	dc.w z80_ptr(ssamp63),$0101
+		dc.w $8005,z80_ptr(+),$0907
++		dc.b $EF,$00,$F0,$01,$01,$04,$56,$92,$03,$9A,$25,$F2
+ssamp63:	dc.b $3D,$12,$10,$77,$30,$5F,$5F,$5F,$5F,$0F,$0A,$00
+		dc.b $01,$0A,$0A,$0D,$0D,$4F,$0F,$0F,$0F,$13,$80,$80,$80
+
+; HTZ track click sound
+Sound64:	dc.w z80_ptr(ssamp64),$0101
+		dc.w $8005,z80_ptr(+),$1100
++		dc.b $EF,$00,$C7,$02,$F2
+ssamp64:	dc.b $24,$2A,$02,$05,$01,$1A,$1F,$10,$1F,$0F,$1F,$1F
+		dc.b $1F,$0C,$0D,$11,$11,$0C,$09,$09,$0F,$0E,$04,$80,$80
+
+; kicking up leaves sound
+Sound65:	dc.w z80_ptr(ssamp65),$0101
+		dc.w $80C0,z80_ptr(+),$F800
++		dc.b $F5,$03,$F3,$E7,$CE,$03,$F5,$06,$CE,$04,$EC
+		dc.b $02,$CE,$02,$F5,$03,$EC,$FE,$CE,$08,$CE,$18,$F2
+ssamp65:	; uhm... apparently they forgot to null out the pointer to here.
+		; luckily, sound 65 doesn't really use its sample
+
+; leaf splash?
+Sound66:	dc.w z80_ptr(ssamp66),$0102
+		dc.w $8005,z80_ptr(++),$EE08
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F3,$E7,$F5,$09,$C6,$36,$F2
++		dc.b $EF,$00,$80,$01,$92,$02,$02,$02,$30,$F2
+ssamp66:	dc.b $32,$33,$17,$34,$13,$0F,$0D,$1B,$17,$00,$04,$02
+		dc.b $0B,$08,$00,$08,$09,$6F,$5F,$4F,$6F,$05,$00,$00,$80
+
+
+Sound67:	dc.w z80_ptr(ssamp67),$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F5,$06,$F3,$E7,$90,$0A,$94,$0A,$98,$0A,$9C
+		dc.b $0A,$A0,$0A,$A4,$08,$A8,$08,$AC,$08,$B0,$08,$F2
+ssamp67:	; another not-really-used sample (like Sound65)
+
+; door slamming quickly (unused)
+Sound68:	dc.w z80_ptr(ssamp68),$0101
+		dc.w $8005,z80_ptr(+),$F400
++		dc.b $EF,$00,$9B,$04,$A5,$06,$F2
+ssamp68:	dc.b $3C,$00,$00,$00,$00,$1F,$1F,$1F,$1F,$00,$0F,$16
+		dc.b $0F,$00,$00,$00,$00,$0F,$FF,$AF,$FF,$00,$0A,$80,$80
+
+
+Sound69:	dc.w z80_ptr(ssamp69),$0102
+		dc.w $8005,z80_ptr(+),$F400
+		dc.w $80C0,z80_ptr(++),$0000
++		dc.b $EF,$00,$9B,$03,$A8,$06,$9E,$08,$F2
++		dc.b $F5,$04,$F3,$E7,$C6,$03,$C6,$06,$C6,$08,$F2
+ssamp69:	dc.b $3C,$00,$00,$00,$00,$1F,$1F,$1F,$1F,$00,$0F,$16
+		dc.b $0F,$00,$00,$00,$00,$0F,$FF,$AF,$FF,$00,$0A,$80,$80
+
+; robotic laser burst
+Sound6A:	dc.w z80_ptr(ssamp6A),$0101
+		dc.w $8005,z80_ptr(+),$0004
++		dc.b $EF,$00,$DF,$14,$E6,$18,$06,$F2
+ssamp6A:	dc.b $3D,$09,$34,$34,$28,$1F,$16,$16,$16,$00,$00,$00
+		dc.b $04,$00,$00,$00,$00,$0F,$0F,$0F,$0F,$15,$02,$02,$00
+
+; scatter
+Sound6B:	dc.w z80_ptr(ssamp6B),$0101
+		dc.w $8004,z80_ptr(+),$0002
++		dc.b $EF,$00,$81,$04,$80,$0C,$F2
+ssamp6B:	dc.b $3A,$30,$30,$40,$70,$1F,$1F,$1F,$1F,$12,$0A,$01
+		dc.b $07,$00,$01,$01,$03,$00,$23,$C3,$46,$08,$07,$1C,$03
+
+
+Sound6C:	dc.w z80_ptr(ssamp6C),$0104
+		dc.w $8005,z80_ptr(++),$0010
+		dc.w $8004,z80_ptr(+),$0010
+		dc.w $80C0,z80_ptr(s5Fs2),$0000
+		dc.w $80A0,z80_ptr(s5Fs3),$0000
++		dc.b $E1,$10
++		dc.b $EF,$01,$F0,$01,$01,$EC,$56,$C0,$24,$F4,$EF,$00,$E6,$F0
+-		dc.b $BB,$02,$E7,$E6,$02,$E9
+		dc.w $01F7,$0020,z80_ptr(-)
+		dc.b $F2
+ssamp6C:	dc.b $00,$53,$30,$03,$30,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$00,$00,$00,$0F,$0F,$06,$23,$80
+		dc.b $3C,$72,$32,$32,$72,$14,$14,$0F,$0F,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$02,$02,$08,$08,$35,$14,$00,$00
+
+; error sound
+Sound6D:	dc.w z80_ptr(ssamp6D),$0101
+		dc.w $8005,z80_ptr(+),$0004
++		dc.b $EF,$00,$B0,$06,$80,$06,$B0,$18,$F2
+ssamp6D:	dc.b $38,$00,$00,$00,$00,$1F,$1F,$1F,$1F,$00,$00,$00
+		dc.b $00,$00,$00,$00,$00,$0F,$0F,$0F,$0F,$1F,$0C,$17,$00
+
+; silver sonic buzz saw
+Sound6E:	dc.w z80_ptr(ssamp6E),$0102
+		dc.w $8005,z80_ptr(+),$0000
+		dc.w $80C0,z80_ptr(++),$0000
++		dc.b $EF,$00,$C6,$24,$E7
+-		dc.b $C6,$04,$E7,$E6
+		dc.w $04F7,$0008,z80_ptr(-)
+		dc.b $F2
++		dc.b $F3,$E7,$C7,$44,$F2
+ssamp6E:	dc.b $33,$00,$10,$00,$31,$1F,$1D,$1E,$0E,$00,$0C,$1D
+		dc.b $00,$00,$00,$01,$00,$0F,$0F,$0F,$0F,$08,$06,$07,$80
+
+
+Sound6F:	dc.w z80_ptr(ssamp6A),$0103
+		dc.w $8005,z80_ptr(++),$000B
+		dc.w $8004,z80_ptr(+),$0012
+		dc.w $80C0,z80_ptr(+++),$0000
++		dc.b $E1,$02,$80,$02
++		dc.b $EF,$00,$E6,$0C,$DF,$06,$E7,$E6,$F4,$06,$E7
+		dc.b $E6,$F4,$12,$E7,$E6,$0C,$06,$E7,$E6,$0C,$06,$F2
++		dc.b $F3,$E7,$C6,$04,$C0,$BA,$B4,$AE,$E6
+		dc.b $01,$AE,$E6,$01,$AE,$E6,$01,$AE,$F2
+
+
+Sound70:	dc.w $0000,$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F3,$E7,$C6,$18
+-		dc.b $E7,$03,$E6
+		dc.w $01F7,$0008,z80_ptr(-)
+		dc.b $F2
+
+
+	finishBank
+
+; end of 'ROM'
+	if padToPowerOfTwo && (*)&(*-1)
+		cnop	-1,2<<lastbit(*-1)
+		dc.b	0
+paddingSoFar	:= paddingSoFar+1
+	else
+		even
+	endif
+	if MOMPASS=2
+		; "About" because it will be off by the same amount that Size_of_Snd_driver_guess is incorrect (if you changed it), and because I may have missed a small amount of internal padding somewhere
+		message "ROM size is $\{*} bytes (\{*/1024.0} kb). About $\{paddingSoFar} bytes are padding. "
+	endif
+	; share these symbols externally (WARNING: don't rename, move or remove these labels!)
+	shared movewZ80CompSize
+EndOfRom:
+	END
+F3,$E7,$C7,$44,$F2
+ssamp6E:	dc.b $33,$00,$10,$00,$31,$1F,$1D,$1E,$0E,$00,$0C,$1D
+		dc.b $00,$00,$00,$01,$00,$0F,$0F,$0F,$0F,$08,$06,$07,$80
+
+
+Sound6F:	dc.w z80_ptr(ssamp6A),$0103
+		dc.w $8005,z80_ptr(++),$000B
+		dc.w $8004,z80_ptr(+),$0012
+		dc.w $80C0,z80_ptr(+++),$0000
++		dc.b $E1,$02,$80,$02
++		dc.b $EF,$00,$E6,$0C,$DF,$06,$E7,$E6,$F4,$06,$E7
+		dc.b $E6,$F4,$12,$E7,$E6,$0C,$06,$E7,$E6,$0C,$06,$F2
++		dc.b $F3,$E7,$C6,$04,$C0,$BA,$B4,$AE,$E6
+		dc.b $01,$AE,$E6,$01,$AE,$E6,$01,$AE,$F2
+
+
+Sound70:	dc.w $0000,$0101
+		dc.w $80C0,z80_ptr(+),$0000
++		dc.b $F3,$E7,$C6,$18
+-		dc.b $E7,$03,$E6
+		dc.w $01F7,$0008,z80_ptr(-)
+		dc.b $F2
+
+
+	finishBank
+
+; end of 'ROM'
+	if padToPowerOfTwo && (*)&(*-1)
+		cnop	-1,2<<lastbit(*-1)
+		dc.b	0
+paddingSoFar	:= paddingSoFar+1
+	else
+		even
+	endif
+	if MOMPASS=2
+		; "About" because it will be off by the same amount that Size_of_Snd_driver_guess is incorrect (if you changed it), and because I may have missed a small amount of internal padding somewhere
+		message "ROM size is $\{*} bytes (\{*/1024.0} kb). About $\{paddingSoFar} bytes are padding. "
+	endif
+	; share these symbols externally (WARNING: don't rename, move or remove these labels!)
+	shared movewZ80CompSize
+EndOfRom:
+	END
+or,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_Starpost,	Obj79_MapUnc_1F424,   1,   0, make_art_tile(ArtTile_ArtNem_Checkpoint,0,0)
+	dbglistobj ObjID_PlaneSwitcher,	Obj03_MapUnc_1FFB8,   9,   1, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_SteamSpring,	Obj42_MapUnc_2686C,   1,   7, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_MTZTwinStompers, Obj64_MapUnc_26A5C,   1,   0, make_art_tile(ArtTile_ArtKos_LevelArt,1,0)
+	dbglistobj ObjID_MTZTwinStompers, Obj64_MapUnc_26A5C, $11,   1, make_art_tile(ArtTile_ArtKos_LevelArt,1,0)
+	dbglistobj ObjID_MTZLongPlatform, Obj65_Obj6A_Obj6B_MapUnc_26EC8, $80,   0, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_MTZLongPlatform, Obj65_Obj6A_Obj6B_MapUnc_26EC8, $13,   1, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_Button,	Obj47_MapUnc_24D96,   0,   2, make_art_tile(ArtTile_ArtNem_Button,0,0)
+	dbglistobj ObjID_Barrier,	Obj2D_MapUnc_11822,   1,   1, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_MTZSpringWall,	Obj66_MapUnc_27120,   1,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_MTZSpringWall,	Obj66_MapUnc_27120, $11,   1, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_SpikyBlock,	Obj68_Obj6D_MapUnc_27750,   0,   4, make_art_tile(ArtTile_ArtNem_MtzSpikeBlock,3,0)
+	dbglistobj ObjID_Nut,		Obj69_MapUnc_27A26,   4,   0, make_art_tile(ArtTile_ArtNem_MtzAsstBlocks,1,0)
+	dbglistobj ObjID_MTZMovingPforms, Obj65_Obj6A_Obj6B_MapUnc_26EC8,   0,   1, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_MTZPlatform,	Obj65_Obj6A_Obj6B_MapUnc_26EC8,   7,   1, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_FloorSpike,	Obj68_Obj6D_MapUnc_27750,   0,   0, make_art_tile(ArtTile_ArtNem_MtzSpike,1,0)
+	dbglistobj ObjID_LargeRotPform,	Obj6E_MapUnc_2852C,   0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_LargeRotPform,	Obj6E_MapUnc_2852C, $10,   1, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_LargeRotPform,	Obj6E_MapUnc_2852C, $20,   2, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_Cog,		Obj70_MapUnc_28786, $10,   0, make_art_tile(ArtTile_ArtNem_MtzWheel,3,1)
+	dbglistobj ObjID_MTZLavaBubble,	Obj71_MapUnc_11576, $22,   5, make_art_tile(ArtTile_ArtNem_MtzLavaBubble,2,0)
+	dbglistobj ObjID_Scenery,	Obj1C_MapUnc_11552,   0,   0, make_art_tile(ArtTile_ArtNem_BoltEnd_Rope,2,0)
+	dbglistobj ObjID_Scenery,	Obj1C_MapUnc_11552,   1,   1, make_art_tile(ArtTile_ArtNem_BoltEnd_Rope,2,0)
+	dbglistobj ObjID_Scenery,	Obj1C_MapUnc_11552,   3,   2, make_art_tile(ArtTile_ArtNem_BoltEnd_Rope,1,0)
+	dbglistobj ObjID_MTZLongPlatform, Obj65_Obj6A_Obj6B_MapUnc_26EC8, $B0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,3,0)
+	dbglistobj ObjID_Shellcracker,	Obj9F_MapUnc_38314, $24,   0, make_art_tile(ArtTile_ArtNem_Shellcracker,0,0)
+	dbglistobj ObjID_Asteron,	ObjA4_Obj98_MapUnc_38A96, $2E,   0, make_art_tile(ArtTile_ArtNem_MtzSupernova,0,1)
+	dbglistobj ObjID_Slicer,	ObjA1_MapUnc_385E2, $28,   0, make_art_tile(ArtTile_ArtNem_MtzMantis,1,0)
+	dbglistobj ObjID_LavaMarker,	Obj31_MapUnc_20E74,   0,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_LavaMarker,	Obj31_MapUnc_20E74,   1,   1, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_LavaMarker,	Obj31_MapUnc_20E74,   2,   2, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_MTZ_End
+
+DbgObjList_WFZ: dbglistheader
+	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_WFZPalSwitcher, Obj03_MapUnc_1FFB8,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,0,0)
+	dbglistobj ObjID_Starpost,	Obj79_MapUnc_1F424,   1,   0, make_art_tile(ArtTile_ArtNem_Checkpoint,0,0)
+	dbglistobj ObjID_Cloud,		ObjB3_MapUnc_3B32C, $5E,   0, make_art_tile(ArtTile_ArtNem_Clouds,2,0)
+	dbglistobj ObjID_Cloud,		ObjB3_MapUnc_3B32C, $60,   1, make_art_tile(ArtTile_ArtNem_Clouds,2,0)
+	dbglistobj ObjID_Cloud,		ObjB3_MapUnc_3B32C, $62,   2, make_art_tile(ArtTile_ArtNem_Clouds,2,0)
+	dbglistobj ObjID_VPropeller,	ObjB4_MapUnc_3B3BE, $64,   0, make_art_tile(ArtTile_ArtNem_WfzVrtclPrpllr,1,1)
+	dbglistobj ObjID_HPropeller,	ObjB5_MapUnc_3B548, $66,   0, make_art_tile(ArtTile_ArtNem_WfzHrzntlPrpllr,1,1)
+	dbglistobj ObjID_HPropeller,	ObjB5_MapUnc_3B548, $68,   0, make_art_tile(ArtTile_ArtNem_WfzHrzntlPrpllr,1,1)
+	dbglistobj ObjID_CluckerBase,	ObjAD_Obj98_MapUnc_395B4, $42,  $C, make_art_tile(ArtTile_ArtNem_WfzScratch,0,0)
+	dbglistobj ObjID_Clucker,	ObjAD_Obj98_MapUnc_395B4, $44,  $B, make_art_tile(ArtTile_ArtNem_WfzScratch,0,0)
+	dbglistobj ObjID_TiltingPlatform, ObjB6_MapUnc_3B856, $6A,   0, make_art_tile(ArtTile_ArtNem_WfzTiltPlatforms,1,1)
+	dbglistobj ObjID_TiltingPlatform, ObjB6_MapUnc_3B856, $6C,   0, make_art_tile(ArtTile_ArtNem_WfzTiltPlatforms,1,1)
+	dbglistobj ObjID_TiltingPlatform, ObjB6_MapUnc_3B856, $6E,   0, make_art_tile(ArtTile_ArtNem_WfzTiltPlatforms,1,1)
+	dbglistobj ObjID_TiltingPlatform, ObjB6_MapUnc_3B856, $70,   0, make_art_tile(ArtTile_ArtNem_WfzTiltPlatforms,1,1)
+	dbglistobj ObjID_VerticalLaser,	ObjB7_MapUnc_3B8E4, $72,   0, make_art_tile(ArtTile_ArtNem_WfzVrtclLazer,2,1)
+	dbglistobj ObjID_WallTurret,	ObjB8_Obj98_MapUnc_3BA46, $74,   0, make_art_tile(ArtTile_ArtNem_WfzWallTurret,0,0)
+	dbglistobj ObjID_Laser,		ObjB9_MapUnc_3BB18, $76,   0, make_art_tile(ArtTile_ArtNem_WfzHrzntlLazer,2,1)
+	dbglistobj ObjID_WFZWheel,	ObjBA_MapUnc_3BB70, $78,   0, make_art_tile(ArtTile_ArtNem_WfzConveyorBeltWheel,2,1)
+	dbglistobj ObjID_WFZShipFire,	ObjBC_MapUnc_3BC08, $7C,   0, make_art_tile(ArtTile_ArtNem_WfzThrust,2,0)
+	dbglistobj ObjID_SmallMetalPform, ObjBD_MapUnc_3BD3E, $7E,   0, make_art_tile(ArtTile_ArtNem_WfzBeltPlatform,3,1)
+	dbglistobj ObjID_SmallMetalPform, ObjBD_MapUnc_3BD3E, $80,   0, make_art_tile(ArtTile_ArtNem_WfzBeltPlatform,3,1)
+	dbglistobj ObjID_LateralCannon,	ObjBE_MapUnc_3BE46, $82,   0, make_art_tile(ArtTile_ArtNem_WfzGunPlatform,3,1)
+	dbglistobj ObjID_WFZStick,	ObjBF_MapUnc_3BEE0, $84,   0, make_art_tile(ArtTile_ArtNem_WfzUnusedBadnik,3,1)
+	dbglistobj ObjID_SpeedLauncher,	ObjC0_MapUnc_3C098,   8,   0, make_art_tile(ArtTile_ArtNem_WfzLaunchCatapult,1,0)
+	dbglistobj ObjID_BreakablePlating, ObjC1_MapUnc_3C280, $88,   0, make_art_tile(ArtTile_ArtNem_BreakPanels,3,1)
+	dbglistobj ObjID_Rivet,		ObjC2_MapUnc_3C3C2, $8A,   0, make_art_tile(ArtTile_ArtNem_WfzSwitch,1,1)
+	dbglistobj ObjID_WFZPlatform,	Obj19_MapUnc_2222A, $38,   3, make_art_tile(ArtTile_ArtNem_WfzFloatingPlatform,1,1)
+	dbglistobj ObjID_Grab,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_MovingVine,	Obj80_MapUnc_29DD0,   0,   0, make_art_tile(ArtTile_ArtNem_WfzHook_Fudge,1,0)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_WFZ_End
+
+DbgObjList_HTZ: dbglistheader
+	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_Starpost,	Obj79_MapUnc_1F424,   1,   0, make_art_tile(ArtTile_ArtNem_Checkpoint,0,0)
+	dbglistobj ObjID_ForcedSpin,	Obj03_MapUnc_1FFB8,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,0,0)
+	dbglistobj ObjID_ForcedSpin,	Obj03_MapUnc_1FFB8,   4,   4, make_art_tile(ArtTile_ArtNem_Ring,0,0)
+	dbglistobj ObjID_PlaneSwitcher,	Obj03_MapUnc_1FFB8,   9,   1, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_EHZPlatform,	Obj18_MapUnc_107F6,   1,   0, make_art_tile(ArtTile_ArtKos_LevelArt,2,0)
+	dbglistobj ObjID_EHZPlatform,	Obj18_MapUnc_107F6, $9A,   1, make_art_tile(ArtTile_ArtKos_LevelArt,2,0)
+	dbglistobj ObjID_Spikes,	Obj36_MapUnc_15B68,   0,   0, make_art_tile(ArtTile_ArtNem_Spikes,1,0)
+	dbglistobj ObjID_Seesaw,	Obj14_MapUnc_21CF0,   0,   0, make_art_tile(ArtTile_ArtNem_HtzSeeSaw,0,0)
+	dbglistobj ObjID_Barrier,	Obj2D_MapUnc_11822,   0,   0, make_art_tile(ArtTile_ArtNem_HtzValveBarrier,1,0)
+	dbglistobj ObjID_SmashableGround, Obj2F_MapUnc_236FA,   0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,2,1)
+	dbglistobj ObjID_LavaBubble,	Obj20_MapUnc_23254, $44,   2, make_art_tile(ArtTile_ArtNem_HtzFireball2,0,1)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $81,   0, make_art_tile(ArtTile_ArtNem_VrtclSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $90,   3, make_art_tile(ArtTile_ArtNem_HrzntlSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $A0,   6, make_art_tile(ArtTile_ArtNem_VrtclSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $30,   7, make_art_tile(ArtTile_ArtNem_DignlSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $40,  $A, make_art_tile(ArtTile_ArtNem_DignlSprng,0,0)
+	dbglistobj ObjID_HTZLift,	Obj16_MapUnc_21F14,   0,   0, make_art_tile(ArtTile_ArtNem_HtzZipline,2,0)
+	dbglistobj ObjID_BridgeStake,	Obj16_MapUnc_21F14,   4,   3, make_art_tile(ArtTile_ArtNem_HtzZipline,2,0)
+	dbglistobj ObjID_BridgeStake,	Obj16_MapUnc_21F14,   5,   4, make_art_tile(ArtTile_ArtNem_HtzZipline,2,0)
+	dbglistobj ObjID_Scenery,	Obj1C_MapUnc_113D6,   7,   0, make_art_tile(ArtTile_ArtKos_LevelArt,2,0)
+	dbglistobj ObjID_Scenery,	Obj1C_MapUnc_113D6,   8,   1, make_art_tile(ArtTile_ArtKos_LevelArt,2,0)
+	dbglistobj ObjID_BreakableRock,	Obj32_MapUnc_23852,   0,   0, make_art_tile(ArtTile_ArtNem_HtzRock,2,0)
+	dbglistobj ObjID_LavaMarker,	Obj31_MapUnc_20E74,   0,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_LavaMarker,	Obj31_MapUnc_20E74,   1,   1, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_LavaMarker,	Obj31_MapUnc_20E74,   2,   2, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_Rexon2,	Obj94_Obj98_MapUnc_37678,  $E,   2, make_art_tile(ArtTile_ArtNem_Rexon,3,0)
+	dbglistobj ObjID_Spiker,	Obj92_Obj93_MapUnc_37092,  $A,   0, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_Sol,		Obj95_MapUnc_372E6,   0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_HTZ_End
+
+DbgObjList_HPZ:; dbglistheader
+;	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+;	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+;DbgObjList_HPZ_End
+
+DbgObjList_OOZ: dbglistheader
+	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_Starpost,	Obj79_MapUnc_1F424,   1,   0, make_art_tile(ArtTile_ArtNem_Checkpoint,0,0)
+	dbglistobj ObjID_OOZPoppingPform, Obj33_MapUnc_23DDC,   1,   0, make_art_tile(ArtTile_ArtNem_BurnerLid,3,0)
+	dbglistobj ObjID_SlidingSpike,	Obj43_MapUnc_23FE0,   0,   0, make_art_tile(ArtTile_ArtNem_SpikyThing,2,1)
+	dbglistobj ObjID_OOZMovingPform, Obj19_MapUnc_2222A, $23,   2, make_art_tile(ArtTile_ArtNem_OOZElevator,3,0)
+	dbglistobj ObjID_OOZSpring,	Obj45_MapUnc_2451A,   2,   0, make_art_tile(ArtTile_ArtNem_PushSpring,2,0)
+	dbglistobj ObjID_OOZSpring,	Obj45_MapUnc_2451A, $12,  $A, make_art_tile(ArtTile_ArtNem_PushSpring,2,0)
+	dbglistobj ObjID_OOZBall,	Obj46_MapUnc_24C52,   0,   1, make_art_tile(ArtTile_ArtNem_BallThing,3,0)
+	dbglistobj ObjID_Button,	Obj47_MapUnc_24D96,   0,   2, make_art_tile(ArtTile_ArtNem_Button,0,0)
+	dbglistobj ObjID_SwingingPlatform, Obj15_MapUnc_101E8, $88,   1, make_art_tile(ArtTile_ArtNem_OOZSwingPlat,2,0)
+	dbglistobj ObjID_OOZLauncher,	Obj3D_MapUnc_250BA,   0,   0, make_art_tile(ArtTile_ArtNem_StripedBlocksVert,3,0)
+	dbglistobj ObjID_LauncherBall,	Obj48_MapUnc_254FE, $80,   0, make_art_tile(ArtTile_ArtNem_LaunchBall,3,0)
+	dbglistobj ObjID_LauncherBall,	Obj48_MapUnc_254FE, $81,   1, make_art_tile(ArtTile_ArtNem_LaunchBall,3,0)
+	dbglistobj ObjID_LauncherBall,	Obj48_MapUnc_254FE, $82,   2, make_art_tile(ArtTile_ArtNem_LaunchBall,3,0)
+	dbglistobj ObjID_LauncherBall,	Obj48_MapUnc_254FE, $83,   3, make_art_tile(ArtTile_ArtNem_LaunchBall,3,0)
+	dbglistobj ObjID_CollapsPform,	Obj1F_MapUnc_110C6,   0,   0, make_art_tile(ArtTile_ArtNem_OOZPlatform,3,0)
+	dbglistobj ObjID_Fan,		Obj3F_MapUnc_2AA12,   0,   0, make_art_tile(ArtTile_ArtNem_OOZFanHoriz,3,0)
+	dbglistobj ObjID_Fan,		Obj3F_MapUnc_2AAC4, $80,   0, make_art_tile(ArtTile_ArtNem_OOZFanHoriz,3,0)
+	dbglistobj ObjID_Aquis,		Obj50_MapUnc_2CF94,   0,   0, make_art_tile(ArtTile_ArtNem_Aquis,1,0)
+	dbglistobj ObjID_Octus,		Obj4A_MapUnc_2CBFE,   0,   0, make_art_tile(ArtTile_ArtNem_Octus,1,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_11406,  $A,   0, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_11406,  $B,   1, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_11406,  $C,   2, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_11406,  $D,   3, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_11406,  $E,   4, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_11406,  $F,   5, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_114AE, $10,   0, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_114AE, $11,   1, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_114AE, $12,   2, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_114AE, $13,   3, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_FallingOil,	Obj1C_MapUnc_114AE, $14,   4, make_art_tile(ArtTile_ArtNem_Oilfall2,2,0)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_OOZ_End
+
+DbgObjList_MCZ: dbglistheader
+	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_Starpost,	Obj79_MapUnc_1F424,   1,   0, make_art_tile(ArtTile_ArtNem_Checkpoint,0,0)
+	dbglistobj ObjID_SwingingPlatform, Obj15_Obj7A_MapUnc_10256, $48,   2, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_CollapsPform,	Obj1F_MapUnc_11106,   0,   0, make_art_tile(ArtTile_ArtNem_MCZCollapsePlat,3,0)
+	dbglistobj ObjID_RotatingRings,	Obj73_MapUnc_28B9C, $F5,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_MCZRotPforms,	Obj6A_MapUnc_27D30, $18,   0, make_art_tile(ArtTile_ArtNem_Crate,3,0)
+	dbglistobj ObjID_Stomper,	Obj2A_MapUnc_11666,   0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,2,0)
+	dbglistobj ObjID_Spikes,	Obj36_MapUnc_15B68,   0,   0, make_art_tile(ArtTile_ArtNem_Spikes,1,0)
+	dbglistobj ObjID_Spikes,	Obj36_MapUnc_15B68, $40,   4, make_art_tile(ArtTile_ArtNem_HorizSpike,1,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $81,   0, make_art_tile(ArtTile_ArtNem_VrtclSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $90,   3, make_art_tile(ArtTile_ArtNem_HrzntlSprng,0,0)
+	dbglistobj ObjID_Springboard,	Obj40_MapUnc_265F4,   1,   0, make_art_tile(ArtTile_ArtNem_LeverSpring,0,0)
+	dbglistobj ObjID_InvisibleBlock, Obj74_MapUnc_20F66, $11,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_MCZBrick,	Obj75_MapUnc_28D8A, $18,   2, make_art_tile(ArtTile_ArtKos_LevelArt,1,0)
+	dbglistobj ObjID_SlidingSpikes,	Obj76_MapUnc_28F3A,   0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_MCZBridge,	Obj77_MapUnc_29064,   1,   0, make_art_tile(ArtTile_ArtNem_MCZGateLog,3,0)
+	dbglistobj ObjID_VineSwitch,	Obj7F_MapUnc_29938,   0,   0, make_art_tile(ArtTile_ArtNem_VineSwitch,3,0)
+	dbglistobj ObjID_MovingVine,	Obj80_MapUnc_29C64,   0,   0, make_art_tile(ArtTile_ArtNem_VinePulley,3,0)
+	dbglistobj ObjID_MCZDrawbridge,	Obj81_MapUnc_2A24E,   0,   1, make_art_tile(ArtTile_ArtNem_MCZGateLog,3,0)
+	dbglistobj ObjID_SidewaysPform,	Obj15_Obj7A_MapUnc_10256, $12,   0, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_Flasher,	ObjA3_MapUnc_388F0, $2C,   0, make_art_tile(ArtTile_ArtNem_Flasher,0,1)
+	dbglistobj ObjID_Crawlton,	Obj9E_MapUnc_37FF2, $22,   0, make_art_tile(ArtTile_ArtNem_Crawlton,1,0)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_MCZ_End
+
+DbgObjList_CNZ: dbglistheader
+	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_Starpost,	Obj79_MapUnc_1F424,   1,   0, make_art_tile(ArtTile_ArtNem_Checkpoint,0,0)
+	dbglistobj ObjID_PinballMode,	Obj03_MapUnc_1FFB8,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,0,0)
+	dbglistobj ObjID_PinballMode,	Obj03_MapUnc_1FFB8,   4,   4, make_art_tile(ArtTile_ArtNem_Ring,0,0)
+	dbglistobj ObjID_PlaneSwitcher,	Obj03_MapUnc_1FFB8,   9,   1, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_PlaneSwitcher,	Obj03_MapUnc_1FFB8,  $D,   5, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_RoundBumper,	Obj44_MapUnc_1F85A,   0,   0, make_art_tile(ArtTile_ArtNem_CNZRoundBumper,2,0)
+	dbglistobj ObjID_LauncherSpring, Obj85_MapUnc_2B07E,   0,   0, make_art_tile(ArtTile_ArtNem_CNZVertPlunger,0,0)
+	dbglistobj ObjID_LauncherSpring, Obj85_MapUnc_2B0EC, $81,   0, make_art_tile(ArtTile_ArtNem_CNZDiagPlunger,0,0)
+	dbglistobj ObjID_Flipper,	Obj86_MapUnc_2B45A,   0,   0, make_art_tile(ArtTile_ArtNem_CNZFlipper,2,0)
+	dbglistobj ObjID_Flipper,	Obj86_MapUnc_2B45A,   1,   4, make_art_tile(ArtTile_ArtNem_CNZFlipper,2,0)
+	dbglistobj ObjID_CNZRectBlocks,	ObjD2_MapUnc_2B694,   1,   0, make_art_tile(ArtTile_ArtNem_CNZSnake,2,0)
+    if ~~fixBugs
+	; The player can't even place this, since ObjD3 is dependent
+	; on ObjDC, making it worthless.
+	dbglistobj ObjID_BombPrize,	ObjD3_MapUnc_2B8D4,   0,   0, make_art_tile(ArtTile_ArtNem_CNZBonusSpike,0,0)
+    endif
+	dbglistobj ObjID_CNZBigBlock,	ObjD4_MapUnc_2B9CA,   0,   0, make_art_tile(ArtTile_ArtNem_BigMovingBlock,2,0)
+	dbglistobj ObjID_CNZBigBlock,	ObjD4_MapUnc_2B9CA,   2,   0, make_art_tile(ArtTile_ArtNem_BigMovingBlock,2,0)
+	dbglistobj ObjID_Elevator,	ObjD5_MapUnc_2BB40, $18,   0, make_art_tile(ArtTile_ArtNem_CNZElevator,2,0)
+	dbglistobj ObjID_PointPokey,	ObjD6_MapUnc_2BEBC,   1,   0, make_art_tile(ArtTile_ArtNem_CNZCage,0,0)
+	dbglistobj ObjID_Bumper,	ObjD7_MapUnc_2C626,   0,   0, make_art_tile(ArtTile_ArtNem_CNZHexBumper,2,0)
+	dbglistobj ObjID_BonusBlock,	ObjD8_MapUnc_2C8C4,   0,   0, make_art_tile(ArtTile_ArtNem_CNZMiniBumper,2,0)
+	dbglistobj ObjID_BonusBlock,	ObjD8_MapUnc_2C8C4, $40,   1, make_art_tile(ArtTile_ArtNem_CNZMiniBumper,2,0)
+	dbglistobj ObjID_BonusBlock,	ObjD8_MapUnc_2C8C4, $80,   2, make_art_tile(ArtTile_ArtNem_CNZMiniBumper,2,0)
+	dbglistobj ObjID_Crawl,		ObjC8_MapUnc_3D450, $AC,   0, make_art_tile(ArtTile_ArtNem_Crawl,0,1)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_CNZ_End
+
+DbgObjList_CPZ: dbglistheader
+	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_Starpost,	Obj79_MapUnc_1F424,   1,   0, make_art_tile(ArtTile_ArtNem_Checkpoint,0,0)
+	dbglistobj ObjID_TippingFloor,	Obj0B_MapUnc_201A0, $70,   0, make_art_tile(ArtTile_ArtNem_CPZAnimatedBits,3,1)
+	dbglistobj ObjID_SpeedBooster,	Obj1B_MapUnc_223E2,   0,   0, make_art_tile(ArtTile_ArtNem_CPZBooster,3,1)
+	dbglistobj ObjID_BlueBalls,	Obj1D_MapUnc_22576,   5,   0, make_art_tile(ArtTile_ArtNem_CPZDroplet,3,1)
+	dbglistobj ObjID_CPZPlatform,	Obj19_MapUnc_2222A,   6,   0, make_art_tile(ArtTile_ArtNem_CPZElevator,3,0)
+	dbglistobj ObjID_Barrier,	Obj2D_MapUnc_11822,   2,   2, make_art_tile(ArtTile_ArtNem_ConstructionStripes_2,1,0)
+	dbglistobj ObjID_BreakableBlock, Obj32_MapUnc_23886,   0,   0, make_art_tile(ArtTile_ArtNem_CPZMetalBlock,3,0)
+	dbglistobj ObjID_CPZSquarePform, Obj6B_MapUnc_2800E, $10,   0, make_art_tile(ArtTile_ArtNem_CPZStairBlock,3,0)
+	dbglistobj ObjID_CPZStaircase,	Obj6B_MapUnc_2800E,   0,   0, make_art_tile(ArtTile_ArtNem_CPZStairBlock,3,0)
+	dbglistobj ObjID_SidewaysPform,	Obj7A_MapUnc_29564,   0,   0, make_art_tile(ArtTile_ArtNem_CPZStairBlock,3,1)
+	dbglistobj ObjID_PipeExitSpring, Obj7B_MapUnc_29780,   2,   0, make_art_tile(ArtTile_ArtNem_CPZTubeSpring,0,0)
+	dbglistobj ObjID_PlaneSwitcher,	Obj03_MapUnc_1FFB8,   9,   1, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_PlaneSwitcher,	Obj03_MapUnc_1FFB8,  $D,   5, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Spikes,	Obj36_MapUnc_15B68,   0,   0, make_art_tile(ArtTile_ArtNem_Spikes,1,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $81,   0, make_art_tile(ArtTile_ArtNem_VrtclSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $90,   3, make_art_tile(ArtTile_ArtNem_HrzntlSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $A0,   6, make_art_tile(ArtTile_ArtNem_VrtclSprng,0,0)
+	dbglistobj ObjID_Springboard,	Obj40_MapUnc_265F4,   1,   0, make_art_tile(ArtTile_ArtNem_LeverSpring,0,0)
+	dbglistobj ObjID_Spiny,		ObjA5_ObjA6_Obj98_MapUnc_38CCA, $32,   0, make_art_tile(ArtTile_ArtNem_Spiny,1,0)
+	dbglistobj ObjID_SpinyOnWall,	ObjA5_ObjA6_Obj98_MapUnc_38CCA, $32,   3, make_art_tile(ArtTile_ArtNem_Spiny,1,0)
+	dbglistobj ObjID_Grabber,	ObjA7_ObjA8_ObjA9_Obj98_MapUnc_3921A, $36,   0, make_art_tile(ArtTile_ArtNem_Grabber,1,1)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_CPZ_End
+
+DbgObjList_ARZ: dbglistheader
+	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_Starpost,	Obj79_MapUnc_1F424,   1,   0, make_art_tile(ArtTile_ArtNem_Checkpoint,0,0)
+	dbglistobj ObjID_SwingingPlatform, Obj15_Obj83_MapUnc_1021E, $88,   2, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_ARZPlatform,	Obj18_MapUnc_1084E,   1,   0, make_art_tile(ArtTile_ArtKos_LevelArt,2,0)
+	dbglistobj ObjID_ARZPlatform,	Obj18_MapUnc_1084E, $9A,   1, make_art_tile(ArtTile_ArtKos_LevelArt,2,0)
+	dbglistobj ObjID_ArrowShooter,	Obj22_MapUnc_25804,   0,   1, make_art_tile(ArtTile_ArtNem_ArrowAndShooter,0,0)
+	dbglistobj ObjID_FallingPillar,	Obj23_MapUnc_259E6,   0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,1,0)
+	dbglistobj ObjID_RisingPillar,	Obj2B_MapUnc_25C6E,   0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,1,0)
+	dbglistobj ObjID_LeavesGenerator, Obj31_MapUnc_20E74,   0,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_LeavesGenerator, Obj31_MapUnc_20E74,   1,   1, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_LeavesGenerator, Obj31_MapUnc_20E74,   2,   2, make_art_tile(ArtTile_ArtNem_Powerups,0,1)
+	dbglistobj ObjID_Springboard,	Obj40_MapUnc_265F4,   1,   0, make_art_tile(ArtTile_ArtNem_LeverSpring,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $81,   0, make_art_tile(ArtTile_ArtNem_VrtclSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $90,   3, make_art_tile(ArtTile_ArtNem_HrzntlSprng,0,0)
+	dbglistobj ObjID_Spring,	Obj41_MapUnc_1901C, $A0,   6, make_art_tile(ArtTile_ArtNem_VrtclSprng,0,0)
+	dbglistobj ObjID_PlaneSwitcher,	Obj03_MapUnc_1FFB8,   9,   1, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Spikes,	Obj36_MapUnc_15B68,   0,   0, make_art_tile(ArtTile_ArtNem_Spikes,1,0)
+	dbglistobj ObjID_Barrier,	Obj2D_MapUnc_11822,   3,   3, make_art_tile(ArtTile_ArtNem_ARZBarrierThing,1,0)
+	dbglistobj ObjID_CollapsPform,	Obj1F_MapUnc_1115E,   0,   0, make_art_tile(ArtTile_ArtKos_LevelArt,2,0)
+	dbglistobj ObjID_SwingingPform,	Obj82_MapUnc_2A476,   3,   0, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_SwingingPform,	Obj82_MapUnc_2A476, $11,   1, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_ARZRotPforms,	Obj15_Obj83_MapUnc_1021E, $10,   1, make_art_tile(ArtTile_ArtKos_LevelArt,0,0)
+	dbglistobj ObjID_ARZBubbles,	Obj24_MapUnc_1FBF6, $81,  $E, make_art_tile(ArtTile_ArtNem_BigBubbles,0,1)
+	dbglistobj ObjID_ChopChop,	Obj91_MapUnc_36EF6,   8,   0, make_art_tile(ArtTile_ArtNem_ChopChop,1,0)
+	dbglistobj ObjID_Whisp,		Obj8C_MapUnc_36A4E,   0,   0, make_art_tile(ArtTile_ArtNem_Whisp,1,1)
+	dbglistobj ObjID_GrounderInWall, Obj8D_MapUnc_36CF0,   2,   0, make_art_tile(ArtTile_ArtNem_Grounder,1,1)
+	dbglistobj ObjID_GrounderInWall2, Obj8D_MapUnc_36CF0,   2,   0, make_art_tile(ArtTile_ArtNem_Grounder,1,1)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_ARZ_End
+
+DbgObjList_SCZ: dbglistheader
+	dbglistobj ObjID_Ring,		Obj25_MapUnc_12382,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,1,0)
+	dbglistobj ObjID_Monitor,	Obj26_MapUnc_12D36,   8,   0, make_art_tile(ArtTile_ArtNem_Powerups,0,0)
+	dbglistobj ObjID_WFZPalSwitcher, Obj03_MapUnc_1FFB8,   0,   0, make_art_tile(ArtTile_ArtNem_Ring,0,0)
+	dbglistobj ObjID_Cloud,		ObjB3_MapUnc_3B32C, $5E,   0, make_art_tile(ArtTile_ArtNem_Clouds,2,0)
+	dbglistobj ObjID_Cloud,		ObjB3_MapUnc_3B32C, $60,   1, make_art_tile(ArtTile_ArtNem_Clouds,2,0)
+	dbglistobj ObjID_Cloud,		ObjB3_MapUnc_3B32C, $62,   2, make_art_tile(ArtTile_ArtNem_Clouds,2,0)
+	dbglistobj ObjID_VPropeller,	ObjB4_MapUnc_3B3BE, $64,   0, make_art_tile(ArtTile_ArtNem_WfzVrtclPrpllr,1,1)
+	dbglistobj ObjID_HPropeller,	ObjB5_MapUnc_3B548, $66,   0, make_art_tile(ArtTile_ArtNem_WfzHrzntlPrpllr,1,1)
+	dbglistobj ObjID_HPropeller,	ObjB5_MapUnc_3B548, $68,   0, make_art_tile(ArtTile_ArtNem_WfzHrzntlPrpllr,1,1)
+	dbglistobj ObjID_Turtloid,	Obj9A_Obj98_MapUnc_37B62, $16,   0, make_art_tile(ArtTile_ArtNem_Turtloid,0,0)
+	dbglistobj ObjID_Balkiry,	ObjAC_MapUnc_393CC, $40,   0, make_art_tile(ArtTile_ArtNem_Balkrie,0,0)
+	dbglistobj ObjID_Nebula,	Obj99_Obj98_MapUnc_3789A, $12,   0, make_art_tile(ArtTile_ArtNem_Nebula,1,1)
+	dbglistobj ObjID_EggPrison,	Obj3E_MapUnc_3F436,   0,   0, make_art_tile(ArtTile_ArtNem_Capsule,1,0)
+DbgObjList_SCZ_End
+
+	jmpTos JmpTo66_Adjust2PArtPointer
+
+
+
+
+; ---------------------------------------------------------------------------
+; "MAIN LEVEL LOAD BLOCK" (after Nemesis)
+;
+; This struct array tells the engine where to find all the art associated with
+; a particular zone. Each zone gets three longwords, in which it stores three
+; pointers (in the lower 24 bits) and three jump table indeces (in the upper eight
+; bits). The assembled data looks something like this:
+;
+; aaBBBBBB
+; ccDDDDDD
+; eeFFFFFF
+;
+; aa = index for primary pattern load request list
+; BBBBBB = pointer to level art
+; cc = index for secondary pattern load request list
+; DDDDDD = pointer to 16x16 block mappings
+; ee = index for palette
+; FFFFFF = pointer to 128x128 block mappings
+;
+; Nemesis refers to this as the "main level load block". However, that name implies
+; that this is code (obviously, it isn't), or at least that it points to the level's
+; collision, object and ring placement arrays (it only points to art...
+; although the 128x128 mappings do affect the actual level layout and collision)
+; ---------------------------------------------------------------------------
+
+; declare some global variables to be used by the levartptrs macro
+cur_zone_id := 0
+cur_zone_str := "0"
+
+; macro for declaring a "main level load block" (MLLB)
+levartptrs macro plc1,plc2,palette,art,map16x16,map128x128
+	!org LevelArtPointers+zone_id_{cur_zone_str}*12
+	dc.l (plc1<<24)|art
+	dc.l (plc2<<24)|map16x16
+	dc.l (palette<<24)|map128x128
+cur_zone_id := cur_zone_id+1
+cur_zone_str := "\{cur_zone_id}"
+    endm
+
+; BEGIN SArt_Ptrs Art_Ptrs_Array[17]
+; dword_42594: MainLoadBlocks: saArtPtrs:
+LevelArtPointers:
+	levartptrs PLCID_Ehz1,        PLCID_Ehz2,      PalID_EHZ,  ArtKos_EHZ, BM16_EHZ, BM128_EHZ ; EHZ    ; EMERALD HILL ZONE
+	levartptrs PLCID_MilesLife2P, PLCID_MilesLife, PalID_EHZ2, ArtKos_EHZ, BM16_EHZ, BM128_EHZ ; Zone 1 ; LEVEL 1 (UNUSED)
+	levartptrs PLCID_TailsLife2P, PLCID_TailsLife, PalID_WZ,   ArtKos_EHZ, BM16_EHZ, BM128_EHZ ; WZ     ; WOOD ZONE (UNUSED)
+	levartptrs PLCID_Unused1,     PLCID_Unused2,   PalID_EHZ3, ArtKos_EHZ, BM16_EHZ, BM128_EHZ ; Zone 3 ; LEVEL 3 (UNUSED)
+	levartptrs PLCID_Mtz1,        PLCID_Mtz2,      PalID_MTZ,  ArtKos_MTZ, BM16_MTZ, BM128_MTZ ; MTZ1,2 ; METROPOLIS ZONE ACTS 1 & 2
+	levartptrs PLCID_Mtz1,        PLCID_Mtz2,      PalID_MTZ,  ArtKos_MTZ, BM16_MTZ, BM128_MTZ ; MTZ3   ; METROPOLIS ZONE ACT 3
+	levartptrs PLCID_Wfz1,        PLCID_Wfz2,      PalID_WFZ,  ArtKos_SCZ, BM16_WFZ, BM128_WFZ ; WFZ    ; WING FORTRESS ZONE
+	levartptrs PLCID_Htz1,        PLCID_Htz2,      PalID_HTZ,  ArtKos_EHZ, BM16_EHZ, BM128_EHZ ; HTZ    ; HILL TOP ZONE
+	levartptrs PLCID_Hpz1,        PLCID_Hpz2,      PalID_HPZ,  ArtKos_HPZ, BM16_HPZ, BM128_HPZ ; HPZ    ; HIDDEN PALACE ZONE (UNUSED)
+	levartptrs PLCID_Unused3,     PLCID_Unused4,   PalID_EHZ4, ArtKos_EHZ, BM16_EHZ, BM128_EHZ ; Zone 9 ; LEVEL 9 (UNUSED)
+	levartptrs PLCID_Ooz1,        PLCID_Ooz2,      PalID_OOZ,  ArtKos_OOZ, BM16_OOZ, BM128_OOZ ; OOZ    ; OIL OCEAN ZONE
+	levartptrs PLCID_Mcz1,        PLCID_Mcz2,      PalID_MCZ,  ArtKos_MCZ, BM16_MCZ, BM128_MCZ ; MCZ    ; MYSTIC CAVE ZONE
+	levartptrs PLCID_Cnz1,        PLCID_Cnz2,      PalID_CNZ,  ArtKos_CNZ, BM16_CNZ, BM128_CNZ ; CNZ    ; CASINO NIGHT ZONE
+	levartptrs PLCID_Cpz1,        PLCID_Cpz2,      PalID_CPZ,  ArtKos_CPZ, BM16_CPZ, BM128_CPZ ; CPZ    ; CHEMICAL PLANT ZONE
+	levartptrs PLCID_Dez1,        PLCID_Dez2,      PalID_DEZ,  ArtKos_CPZ, BM16_CPZ, BM128_CPZ ; DEZ    ; DEATH EGG ZONE
+	levartptrs PLCID_Arz1,        PLCID_Arz2,      PalID_ARZ,  ArtKos_ARZ, BM16_ARZ, BM128_ARZ ; ARZ    ; AQUATIC RUIN ZONE
+	levartptrs PLCID_Scz1,        PLCID_Scz2,      PalID_SCZ,  ArtKos_SCZ, BM16_WFZ, BM128_WFZ ; SCZ    ; SKY CHASE ZONE
+
+    if (cur_zone_id<>no_of_zones)&&(MOMPASS=1)
+	message "Warning: Table LevelArtPointers has \{cur_zone_id/1.0} entries, but it should have \{no_of_zones/1.0} entries"
+    endif
+	!org LevelArtPointers+cur_zone_id*12
+
+; ---------------------------------------------------------------------------
+; END Art_Ptrs_Array[17]
+
+
+
+
+; ---------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LISTS
+;
+; Pattern load request lists are simple structures used to load
+; Nemesis-compressed art for sprites.
+;
+; The decompressor predictably moves down the list, so request 0 is processed first, etc.
+; This only matters if your addresses are bad and you overwrite art loaded in a previous request.
+;
+
+; NOTICE: The load queue buffer can only hold $10 (16) load requests. None of the routines
+; that load PLRs into the queue do any bounds checking, so it's possible to create a buffer
+; overflow and completely screw up the variables stored directly after the queue buffer.
+; (in my experience this is a guaranteed crash or hang)
+;
+; Many levels queue more than 16 items overall,
+; but they don't exceed the limit because
+; their PLRs are split into multiple parts (like PlrList_Mtz1 and PlrList_Mtz2)
+; and they fully process the first part before requesting the rest.
+;
+; If you can find some extra RAM for it (which is easy in Sonic 2),
+; you can increase this limit by increasing the size of Plc_Buffer.
+; ---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------------------
+; Table of pattern load request lists. Remember to use word-length data when adding lists
+; otherwise you'll break the array.
+;---------------------------------------------------------------------------------------
+; word_42660 ; OffInd_PlrLists:
+ArtLoadCues:		offsetTable
+PLCptr_Std1:		offsetTableEntry.w PlrList_Std1			; 0
+PLCptr_Std2:		offsetTableEntry.w PlrList_Std2			; 1
+PLCptr_StdWtr:		offsetTableEntry.w PlrList_StdWtr		; 2
+PLCptr_GameOver:	offsetTableEntry.w PlrList_GameOver		; 3
+PLCptr_Ehz1:		offsetTableEntry.w PlrList_Ehz1			; 4
+PLCptr_Ehz2:		offsetTableEntry.w PlrList_Ehz2			; 5
+PLCptr_MilesLife2P:	offsetTableEntry.w PlrList_MilesLife2P		; 6
+PLCptr_MilesLife:	offsetTableEntry.w PlrList_MilesLife		; 7
+PLCptr_TailsLife2P:	offsetTableEntry.w PlrList_TailsLife2P		; 8
+PLCptr_TailsLife:	offsetTableEntry.w PlrList_TailsLife		; 9
+PLCptr_Unused1:		offsetTableEntry.w PlrList_Mtz1			; 10
+PLCptr_Unused2:		offsetTableEntry.w PlrList_Mtz1			; 11
+PLCptr_Mtz1:		offsetTableEntry.w PlrList_Mtz1			; 12
+PLCptr_Mtz2:		offsetTableEntry.w PlrList_Mtz2			; 13
+			offsetTableEntry.w PlrList_Wfz1			; 14
+			offsetTableEntry.w PlrList_Wfz1			; 15
+PLCptr_Wfz1:		offsetTableEntry.w PlrList_Wfz1			; 16
+PLCptr_Wfz2:		offsetTableEntry.w PlrList_Wfz2			; 17
+PLCptr_Htz1:		offsetTableEntry.w PlrList_Htz1			; 18
+PLCptr_Htz2:		offsetTableEntry.w PlrList_Htz2			; 19
+PLCptr_Hpz1:		offsetTableEntry.w PlrList_Hpz1			; 20
+PLCptr_Hpz2:		offsetTableEntry.w PlrList_Hpz2			; 21
+PLCptr_Unused3:		offsetTableEntry.w PlrList_Ooz1			; 22
+PLCptr_Unused4:		offsetTableEntry.w PlrList_Ooz1			; 23
+PLCptr_Ooz1:		offsetTableEntry.w PlrList_Ooz1			; 24
+PLCptr_Ooz2:		offsetTableEntry.w PlrList_Ooz2			; 25
+PLCptr_Mcz1:		offsetTableEntry.w PlrList_Mcz1			; 26
+PLCptr_Mcz2:		offsetTableEntry.w PlrList_Mcz2			; 27
+PLCptr_Cnz1:		offsetTableEntry.w PlrList_Cnz1			; 28
+PLCptr_Cnz2:		offsetTableEntry.w PlrList_Cnz2			; 29
+PLCptr_Cpz1:		offsetTableEntry.w PlrList_Cpz1			; 30
+PLCptr_Cpz2:		offsetTableEntry.w PlrList_Cpz2			; 31
+PLCptr_Dez1:		offsetTableEntry.w PlrList_Dez1			; 32
+PLCptr_Dez2:		offsetTableEntry.w PlrList_Dez2			; 33
+PLCptr_Arz1:		offsetTableEntry.w PlrList_Arz1			; 34
+PLCptr_Arz2:		offsetTableEntry.w PlrList_Arz2			; 35
+PLCptr_Scz1:		offsetTableEntry.w PlrList_Scz1			; 36
+PLCptr_Scz2:		offsetTableEntry.w PlrList_Scz2			; 37
+PLCptr_Results:		offsetTableEntry.w PlrList_Results		; 38
+PLCptr_Signpost:	offsetTableEntry.w PlrList_Signpost		; 39
+PLCptr_CpzBoss:		offsetTableEntry.w PlrList_CpzBoss		; 40
+PLCptr_EhzBoss:		offsetTableEntry.w PlrList_EhzBoss		; 41
+PLCptr_HtzBoss:		offsetTableEntry.w PlrList_HtzBoss		; 42
+PLCptr_ArzBoss:		offsetTableEntry.w PlrList_ArzBoss		; 43
+PLCptr_MczBoss:		offsetTableEntry.w PlrList_MczBoss		; 44
+PLCptr_CnzBoss:		offsetTableEntry.w PlrList_CnzBoss		; 45
+PLCptr_MtzBoss:		offsetTableEntry.w PlrList_MtzBoss		; 46
+PLCptr_OozBoss:		offsetTableEntry.w PlrList_OozBoss		; 47
+PLCptr_FieryExplosion:	offsetTableEntry.w PlrList_FieryExplosion	; 48
+PLCptr_DezBoss:		offsetTableEntry.w PlrList_DezBoss		; 49
+PLCptr_EhzAnimals:	offsetTableEntry.w PlrList_EhzAnimals		; 50
+PLCptr_MczAnimals:	offsetTableEntry.w PlrList_MczAnimals		; 51
+PLCptr_HtzAnimals:
+PLCptr_MtzAnimals:
+PLCptr_WfzAnimals:	offsetTableEntry.w PlrList_WfzAnimals		; 52
+PLCptr_DezAnimals:	offsetTableEntry.w PlrList_DezAnimals		; 53
+PLCptr_HpzAnimals:	offsetTableEntry.w PlrList_HpzAnimals		; 54
+PLCptr_OozAnimals:	offsetTableEntry.w PlrList_OozAnimals		; 55
+PLCptr_SczAnimals:	offsetTableEntry.w PlrList_SczAnimals		; 56
+PLCptr_CnzAnimals:	offsetTableEntry.w PlrList_CnzAnimals		; 57
+PLCptr_CpzAnimals:	offsetTableEntry.w PlrList_CpzAnimals		; 58
+PLCptr_ArzAnimals:	offsetTableEntry.w PlrList_ArzAnimals		; 59
+PLCptr_SpecialStage:	offsetTableEntry.w PlrList_SpecialStage		; 60
+PLCptr_SpecStageBombs:	offsetTableEntry.w PlrList_SpecStageBombs	; 61
+PLCptr_WfzBoss:		offsetTableEntry.w PlrList_WfzBoss		; 62
+PLCptr_Tornado:		offsetTableEntry.w PlrList_Tornado		; 63
+PLCptr_Capsule:		offsetTableEntry.w PlrList_Capsule		; 64
+PLCptr_Explosion:	offsetTableEntry.w PlrList_Explosion		; 65
+PLCptr_ResultsTails:	offsetTableEntry.w PlrList_ResultsTails		; 66
+
+; macro for a pattern load request list header
+; must be on the same line as a label that has a corresponding _End label later
+plrlistheader macro {INTLABEL}
+__LABEL__ label *
+	dc.w (((__LABEL___End - __LABEL__Plc) / 6) - 1)
+__LABEL__Plc:
+    endm
+
+; macro for a pattern load request
+plreq macro toVRAMaddr,fromROMaddr
+	dc.l	fromROMaddr
+	dc.w	tiles_to_bytes(toVRAMaddr)
+    endm
+
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Standard 1 - loaded for every level
+;---------------------------------------------------------------------------------------
+PlrList_Std1: plrlistheader
+	plreq ArtTile_ArtNem_HUD, ArtNem_HUD
+	plreq ArtTile_ArtNem_life_counter, ArtNem_Sonic_life_counter
+	plreq ArtTile_ArtNem_Ring, ArtNem_Ring
+	plreq ArtTile_ArtNem_Numbers, ArtNem_Numbers
+PlrList_Std1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Standard 2 - loaded for every level
+;---------------------------------------------------------------------------------------
+PlrList_Std2: plrlistheader
+	plreq ArtTile_ArtNem_Checkpoint, ArtNem_Checkpoint
+	plreq ArtTile_ArtNem_Powerups, ArtNem_Powerups
+	plreq ArtTile_ArtNem_Shield, ArtNem_Shield
+	plreq ArtTile_ArtNem_Invincible_stars, ArtNem_Invincible_stars
+PlrList_Std2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Aquatic level standard
+;---------------------------------------------------------------------------------------
+PlrList_StdWtr:	plrlistheader
+	plreq ArtTile_ArtNem_Explosion, ArtNem_Explosion
+	plreq ArtTile_ArtNem_SuperSonic_stars, ArtNem_SuperSonic_stars
+	plreq ArtTile_ArtNem_Bubbles, ArtNem_Bubbles
+PlrList_StdWtr_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Game/Time over
+;---------------------------------------------------------------------------------------
+PlrList_GameOver: plrlistheader
+	plreq ArtTile_ArtNem_Game_Over, ArtNem_Game_Over
+PlrList_GameOver_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Emerald Hill Zone primary
+;---------------------------------------------------------------------------------------
+PlrList_Ehz1: plrlistheader
+	plreq ArtTile_ArtNem_Waterfall, ArtNem_Waterfall
+	plreq ArtTile_ArtNem_EHZ_Bridge, ArtNem_EHZ_Bridge
+	plreq ArtTile_ArtNem_Buzzer_Fireball, ArtNem_HtzFireball1
+	plreq ArtTile_ArtNem_Buzzer, ArtNem_Buzzer
+	plreq ArtTile_ArtNem_Coconuts, ArtNem_Coconuts
+	plreq ArtTile_ArtNem_Masher, ArtNem_Masher
+PlrList_Ehz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Emerald Hill Zone secondary
+;---------------------------------------------------------------------------------------
+PlrList_Ehz2: plrlistheader
+	plreq ArtTile_ArtNem_Spikes, ArtNem_Spikes
+	plreq ArtTile_ArtNem_DignlSprng, ArtNem_DignlSprng
+	plreq ArtTile_ArtNem_VrtclSprng, ArtNem_VrtclSprng
+	plreq ArtTile_ArtNem_HrzntlSprng, ArtNem_HrzntlSprng
+PlrList_Ehz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Miles 1up patch
+;---------------------------------------------------------------------------------------
+PlrList_MilesLife2P: plrlistheader
+	plreq ArtTile_ArtNem_2p_life_counter, ArtNem_MilesLife
+PlrList_MilesLife2P_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Miles life counter
+;---------------------------------------------------------------------------------------
+PlrList_MilesLife: plrlistheader
+	plreq ArtTile_ArtNem_life_counter, ArtNem_MilesLife
+PlrList_MilesLife_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Tails 1up patch
+;---------------------------------------------------------------------------------------
+PlrList_TailsLife2P: plrlistheader
+	plreq ArtTile_ArtNem_2p_life_counter, ArtNem_TailsLife
+PlrList_TailsLife2P_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Tails life counter
+;---------------------------------------------------------------------------------------
+PlrList_TailsLife: plrlistheader
+	plreq ArtTile_ArtNem_life_counter, ArtNem_TailsLife
+PlrList_TailsLife_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Metropolis Zone primary
+;---------------------------------------------------------------------------------------
+PlrList_Mtz1: plrlistheader
+	plreq ArtTile_ArtNem_MtzWheel, ArtNem_MtzWheel
+	plreq ArtTile_ArtNem_MtzWheelIndent, ArtNem_MtzWheelIndent
+	plreq ArtTile_ArtNem_LavaCup, ArtNem_LavaCup
+	plreq ArtTile_ArtNem_BoltEnd_Rope, ArtNem_BoltEnd_Rope
+	plreq ArtTile_ArtNem_MtzSteam, ArtNem_MtzSteam
+	plreq ArtTile_ArtNem_MtzSpikeBlock, ArtNem_MtzSpikeBlock
+	plreq ArtTile_ArtNem_MtzSpike, ArtNem_MtzSpike
+	plreq ArtTile_ArtNem_Shellcracker, ArtNem_Shellcracker
+	plreq ArtTile_ArtNem_MtzSupernova, ArtNem_MtzSupernova
+PlrList_Mtz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Metropolis Zone secondary
+;---------------------------------------------------------------------------------------
+PlrList_Mtz2: plrlistheader
+	plreq ArtTile_ArtNem_Button, ArtNem_Button
+	plreq ArtTile_ArtNem_Spikes, ArtNem_Spikes
+	plreq ArtTile_ArtNem_MtzMantis, ArtNem_MtzMantis
+	plreq ArtTile_ArtNem_VrtclSprng, ArtNem_VrtclSprng
+	plreq ArtTile_ArtNem_HrzntlSprng, ArtNem_HrzntlSprng
+	plreq ArtTile_ArtNem_MtzAsstBlocks, ArtNem_MtzAsstBlocks
+	plreq ArtTile_ArtNem_MtzLavaBubble, ArtNem_MtzLavaBubble
+	plreq ArtTile_ArtNem_MtzCog, ArtNem_MtzCog
+	plreq ArtTile_ArtNem_MtzSpinTubeFlash, ArtNem_MtzSpinTubeFlash
+PlrList_Mtz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Wing Fortress Zone primary
+;---------------------------------------------------------------------------------------
+PlrList_Wfz1: plrlistheader
+	plreq ArtTile_ArtNem_Tornado, ArtNem_Tornado
+	plreq ArtTile_ArtNem_Clouds, ArtNem_Clouds
+	plreq ArtTile_ArtNem_WfzVrtclPrpllr, ArtNem_WfzVrtclPrpllr
+	plreq ArtTile_ArtNem_WfzHrzntlPrpllr, ArtNem_WfzHrzntlPrpllr
+	plreq ArtTile_ArtNem_Balkrie, ArtNem_Balkrie
+	plreq ArtTile_ArtNem_BreakPanels, ArtNem_BreakPanels
+	plreq ArtTile_ArtNem_WfzScratch, ArtNem_WfzScratch
+	plreq ArtTile_ArtNem_WfzTiltPlatforms, ArtNem_WfzTiltPlatforms
+	; These two are already in the list, so this is redundant
+	plreq ArtTile_ArtNem_Tornado, ArtNem_Tornado
+	plreq ArtTile_ArtNem_Clouds, ArtNem_Clouds
+PlrList_Wfz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Wing Fortress Zone secondary
+;---------------------------------------------------------------------------------------
+PlrList_Wfz2: plrlistheader
+	plreq ArtTile_ArtNem_WfzVrtclPrpllr, ArtNem_WfzVrtclPrpllr
+	plreq ArtTile_ArtNem_WfzHrzntlPrpllr, ArtNem_WfzHrzntlPrpllr
+	plreq ArtTile_ArtNem_WfzVrtclLazer, ArtNem_WfzVrtclLazer
+	plreq ArtTile_ArtNem_WfzWallTurret, ArtNem_WfzWallTurret
+	plreq ArtTile_ArtNem_WfzHrzntlLazer, ArtNem_WfzHrzntlLazer
+	plreq ArtTile_ArtNem_WfzConveyorBeltWheel, ArtNem_WfzConveyorBeltWheel
+	plreq ArtTile_ArtNem_WfzHook, ArtNem_WfzHook
+	plreq ArtTile_ArtNem_WfzThrust, ArtNem_WfzThrust
+	plreq ArtTile_ArtNem_WfzBeltPlatform, ArtNem_WfzBeltPlatform
+	plreq ArtTile_ArtNem_WfzGunPlatform, ArtNem_WfzGunPlatform
+	plreq ArtTile_ArtNem_WfzUnusedBadnik, ArtNem_WfzUnusedBadnik
+	plreq ArtTile_ArtNem_WfzLaunchCatapult, ArtNem_WfzLaunchCatapult
+	plreq ArtTile_ArtNem_WfzSwitch, ArtNem_WfzSwitch
+	plreq ArtTile_ArtNem_WfzFloatingPlatform, ArtNem_WfzFloatingPlatform
+PlrList_Wfz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Hill Top Zone primary
+;---------------------------------------------------------------------------------------
+PlrList_Htz1: plrlistheader
+	plreq ArtTile_ArtNem_HtzFireball1, ArtNem_HtzFireball1
+	plreq ArtTile_ArtNem_HtzRock, ArtNem_HtzRock
+	plreq ArtTile_ArtNem_HtzSeeSaw, ArtNem_HtzSeeSaw
+	plreq ArtTile_ArtNem_Sol, ArtNem_Sol
+	plreq ArtTile_ArtNem_Rexon, ArtNem_Rexon
+	plreq ArtTile_ArtNem_Spiker, ArtNem_Spiker
+	plreq ArtTile_ArtNem_Spikes, ArtNem_Spikes
+	plreq ArtTile_ArtNem_DignlSprng, ArtNem_DignlSprng
+	plreq ArtTile_ArtNem_VrtclSprng, ArtNem_VrtclSprng
+	plreq ArtTile_ArtNem_HrzntlSprng, ArtNem_HrzntlSprng
+PlrList_Htz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Hill Top Zone secondary
+;---------------------------------------------------------------------------------------
+PlrList_Htz2: plrlistheader
+	plreq ArtTile_ArtNem_HtzZipline, ArtNem_HtzZipline
+	plreq ArtTile_ArtNem_HtzFireball2, ArtNem_HtzFireball2
+	plreq ArtTile_ArtNem_HtzValveBarrier, ArtNem_HtzValveBarrier
+PlrList_Htz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; HPZ Primary
+;---------------------------------------------------------------------------------------
+PlrList_Hpz1: ;plrlistheader
+;	plreq ArtTile_ArtNem_WaterSurface, ArtNem_WaterSurface
+;PlrList_Hpz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; HPZ Secondary
+;---------------------------------------------------------------------------------------
+PlrList_Hpz2: ;plrlistheader
+;PlrList_Hpz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; OOZ Primary
+;---------------------------------------------------------------------------------------
+PlrList_Ooz1: plrlistheader
+	plreq ArtTile_ArtNem_OOZBurn, ArtNem_OOZBurn
+	plreq ArtTile_ArtNem_OOZElevator, ArtNem_OOZElevator
+	plreq ArtTile_ArtNem_SpikyThing, ArtNem_SpikyThing
+	plreq ArtTile_ArtNem_BurnerLid, ArtNem_BurnerLid
+	plreq ArtTile_ArtNem_StripedBlocksVert, ArtNem_StripedBlocksVert
+	plreq ArtTile_ArtNem_Oilfall, ArtNem_Oilfall
+	plreq ArtTile_ArtNem_Oilfall2, ArtNem_Oilfall2
+	plreq ArtTile_ArtNem_BallThing, ArtNem_BallThing
+	plreq ArtTile_ArtNem_LaunchBall, ArtNem_LaunchBall
+PlrList_Ooz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; OOZ Secondary
+;---------------------------------------------------------------------------------------
+PlrList_Ooz2: plrlistheader
+	plreq ArtTile_ArtNem_OOZPlatform, ArtNem_OOZPlatform
+	plreq ArtTile_ArtNem_PushSpring, ArtNem_PushSpring
+	plreq ArtTile_ArtNem_OOZSwingPlat, ArtNem_OOZSwingPlat
+	plreq ArtTile_ArtNem_StripedBlocksHoriz, ArtNem_StripedBlocksHoriz
+	plreq ArtTile_ArtNem_OOZFanHoriz, ArtNem_OOZFanHoriz
+	plreq ArtTile_ArtNem_Button, ArtNem_Button
+	plreq ArtTile_ArtNem_Spikes, ArtNem_Spikes
+	plreq ArtTile_ArtNem_DignlSprng, ArtNem_DignlSprng
+	plreq ArtTile_ArtNem_VrtclSprng, ArtNem_VrtclSprng
+	plreq ArtTile_ArtNem_HrzntlSprng, ArtNem_HrzntlSprng
+	plreq ArtTile_ArtNem_Aquis, ArtNem_Aquis
+	plreq ArtTile_ArtNem_Octus, ArtNem_Octus
+PlrList_Ooz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; MCZ Primary
+;---------------------------------------------------------------------------------------
+PlrList_Mcz1: plrlistheader
+	plreq ArtTile_ArtNem_Crate, ArtNem_Crate
+	plreq ArtTile_ArtNem_MCZCollapsePlat, ArtNem_MCZCollapsePlat
+	plreq ArtTile_ArtNem_VineSwitch, ArtNem_VineSwitch
+	plreq ArtTile_ArtNem_VinePulley, ArtNem_VinePulley
+	plreq ArtTile_ArtNem_Flasher, ArtNem_Flasher
+	plreq ArtTile_ArtNem_Crawlton, ArtNem_Crawlton
+PlrList_Mcz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; MCZ Secondary
+;---------------------------------------------------------------------------------------
+PlrList_Mcz2: plrlistheader
+	plreq ArtTile_ArtNem_HorizSpike, ArtNem_HorizSpike
+	plreq ArtTile_ArtNem_Spikes, ArtNem_Spikes
+	plreq ArtTile_ArtNem_MCZGateLog, ArtNem_MCZGateLog
+	plreq ArtTile_ArtNem_LeverSpring, ArtNem_LeverSpring
+	plreq ArtTile_ArtNem_VrtclSprng, ArtNem_VrtclSprng
+	plreq ArtTile_ArtNem_HrzntlSprng, ArtNem_HrzntlSprng
+PlrList_Mcz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; CNZ Primary
+;---------------------------------------------------------------------------------------
+PlrList_Cnz1: plrlistheader
+	plreq ArtTile_ArtNem_Crawl, ArtNem_Crawl
+	plreq ArtTile_ArtNem_BigMovingBlock, ArtNem_BigMovingBlock
+	plreq ArtTile_ArtNem_CNZSnake, ArtNem_CNZSnake
+	plreq ArtTile_ArtNem_CNZBonusSpike, ArtNem_CNZBonusSpike
+	plreq ArtTile_ArtNem_CNZElevator, ArtNem_CNZElevator
+	plreq ArtTile_ArtNem_CNZCage, ArtNem_CNZCage
+	plreq ArtTile_ArtNem_CNZHexBumper, ArtNem_CNZHexBumper
+	plreq ArtTile_ArtNem_CNZRoundBumper, ArtNem_CNZRoundBumper
+	plreq ArtTile_ArtNem_CNZFlipper, ArtNem_CNZFlipper
+	plreq ArtTile_ArtNem_CNZMiniBumper, ArtNem_CNZMiniBumper
+PlrList_Cnz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; CNZ Secondary
+;---------------------------------------------------------------------------------------
+PlrList_Cnz2: plrlistheader
+	plreq ArtTile_ArtNem_CNZDiagPlunger, ArtNem_CNZDiagPlunger
+	plreq ArtTile_ArtNem_CNZVertPlunger, ArtNem_CNZVertPlunger
+	plreq ArtTile_ArtNem_Spikes, ArtNem_Spikes
+	plreq ArtTile_ArtNem_DignlSprng, ArtNem_DignlSprng
+	plreq ArtTile_ArtNem_VrtclSprng, ArtNem_VrtclSprng
+	plreq ArtTile_ArtNem_HrzntlSprng, ArtNem_HrzntlSprng
+PlrList_Cnz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; CPZ Primary
+;---------------------------------------------------------------------------------------
+PlrList_Cpz1: plrlistheader
+	plreq ArtTile_ArtNem_CPZMetalThings, ArtNem_CPZMetalThings
+	plreq ArtTile_ArtNem_ConstructionStripes_2, ArtNem_ConstructionStripes
+	plreq ArtTile_ArtNem_CPZBooster, ArtNem_CPZBooster
+	plreq ArtTile_ArtNem_CPZElevator, ArtNem_CPZElevator
+	plreq ArtTile_ArtNem_CPZAnimatedBits, ArtNem_CPZAnimatedBits
+	plreq ArtTile_ArtNem_CPZTubeSpring, ArtNem_CPZTubeSpring
+	plreq ArtTile_ArtNem_WaterSurface, ArtNem_WaterSurface
+	plreq ArtTile_ArtNem_CPZStairBlock, ArtNem_CPZStairBlock
+	plreq ArtTile_ArtNem_CPZMetalBlock, ArtNem_CPZMetalBlock
+PlrList_Cpz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; CPZ Secondary
+;---------------------------------------------------------------------------------------
+PlrList_Cpz2: plrlistheader
+	plreq ArtTile_ArtNem_Grabber, ArtNem_Grabber
+	plreq ArtTile_ArtNem_Spiny, ArtNem_Spiny
+	plreq ArtTile_ArtNem_Spikes, ArtNem_Spikes
+	plreq ArtTile_ArtNem_DignlSprng, ArtNem_CPZDroplet
+	plreq ArtTile_ArtNem_LeverSpring, ArtNem_LeverSpring
+	plreq ArtTile_ArtNem_VrtclSprng, ArtNem_VrtclSprng
+	plreq ArtTile_ArtNem_HrzntlSprng, ArtNem_HrzntlSprng
+PlrList_Cpz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; DEZ Primary
+;---------------------------------------------------------------------------------------
+PlrList_Dez1: plrlistheader
+	plreq ArtTile_ArtNem_ConstructionStripes_1, ArtNem_ConstructionStripes
+PlrList_Dez1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; DEZ Secondary
+;---------------------------------------------------------------------------------------
+PlrList_Dez2: plrlistheader
+	plreq ArtTile_ArtNem_SilverSonic, ArtNem_SilverSonic
+	plreq ArtTile_ArtNem_DEZWindow, ArtNem_DEZWindow
+	plreq ArtTile_ArtNem_RobotnikRunning, ArtNem_RobotnikRunning
+	plreq ArtTile_ArtNem_RobotnikUpper, ArtNem_RobotnikUpper
+	plreq ArtTile_ArtNem_RobotnikLower, ArtNem_RobotnikLower
+PlrList_Dez2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; ARZ Primary
+;---------------------------------------------------------------------------------------
+PlrList_Arz1: plrlistheader
+	plreq ArtTile_ArtNem_ARZBarrierThing, ArtNem_ARZBarrierThing
+	plreq ArtTile_ArtNem_WaterSurface, ArtNem_WaterSurface2
+	plreq ArtTile_ArtNem_Leaves, ArtNem_Leaves
+	plreq ArtTile_ArtNem_ArrowAndShooter, ArtNem_ArrowAndShooter
+PlrList_Arz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; ARZ Secondary
+;---------------------------------------------------------------------------------------
+PlrList_Arz2: plrlistheader
+	plreq ArtTile_ArtNem_ChopChop, ArtNem_ChopChop
+	plreq ArtTile_ArtNem_Whisp, ArtNem_Whisp
+	plreq ArtTile_ArtNem_Grounder, ArtNem_Grounder
+	plreq ArtTile_ArtNem_BigBubbles, ArtNem_BigBubbles
+	plreq ArtTile_ArtNem_Spikes, ArtNem_Spikes
+	plreq ArtTile_ArtNem_LeverSpring, ArtNem_LeverSpring
+	plreq ArtTile_ArtNem_VrtclSprng, ArtNem_VrtclSprng
+	plreq ArtTile_ArtNem_HrzntlSprng, ArtNem_HrzntlSprng
+PlrList_Arz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; SCZ Primary
+;---------------------------------------------------------------------------------------
+PlrList_Scz1: plrlistheader
+	plreq ArtTile_ArtNem_Tornado, ArtNem_Tornado
+PlrList_Scz1_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; SCZ Secondary
+;---------------------------------------------------------------------------------------
+PlrList_Scz2: plrlistheader
+	plreq ArtTile_ArtNem_Clouds, ArtNem_Clouds
+	plreq ArtTile_ArtNem_WfzVrtclPrpllr, ArtNem_WfzVrtclPrpllr
+	plreq ArtTile_ArtNem_WfzHrzntlPrpllr, ArtNem_WfzHrzntlPrpllr
+	plreq ArtTile_ArtNem_Balkrie, ArtNem_Balkrie
+	plreq ArtTile_ArtNem_Turtloid, ArtNem_Turtloid
+	plreq ArtTile_ArtNem_Nebula, ArtNem_Nebula
+PlrList_Scz2_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Sonic end of level results screen
+;---------------------------------------------------------------------------------------
+PlrList_Results: plrlistheader
+	plreq ArtTile_ArtNem_TitleCard, ArtNem_TitleCard
+	plreq ArtTile_ArtNem_ResultsText, ArtNem_ResultsText
+	plreq ArtTile_ArtNem_MiniCharacter, ArtNem_MiniSonic
+	plreq ArtTile_ArtNem_Perfect, ArtNem_Perfect
+PlrList_Results_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; End of level signpost
+;---------------------------------------------------------------------------------------
+PlrList_Signpost: plrlistheader
+	plreq ArtTile_ArtNem_Signpost, ArtNem_Signpost
+PlrList_Signpost_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; CPZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_CpzBoss: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_3, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_CPZBoss, ArtNem_CPZBoss
+	plreq ArtTile_ArtNem_EggpodJets_1, ArtNem_EggpodJets
+	plreq ArtTile_ArtNem_BossSmoke_1, ArtNem_BossSmoke
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_CpzBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; EHZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_EhzBoss: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_1, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_EHZBoss, ArtNem_EHZBoss
+	plreq ArtTile_ArtNem_EggChoppers, ArtNem_EggChoppers
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_EhzBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; HTZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_HtzBoss: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_2, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_HTZBoss, ArtNem_HTZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+	plreq ArtTile_ArtNem_BossSmoke_2, ArtNem_BossSmoke
+PlrList_HtzBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; ARZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_ArzBoss: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_4, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_ARZBoss, ArtNem_ARZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_ArzBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; MCZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_MczBoss: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_4, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_MCZBoss, ArtNem_MCZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_MczBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; CNZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_CnzBoss: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_4, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_CNZBoss, ArtNem_CNZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_CnzBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; MTZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_MtzBoss: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_4, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_MTZBoss, ArtNem_MTZBoss
+	plreq ArtTile_ArtNem_EggpodJets_2, ArtNem_EggpodJets
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_MtzBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; OOZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_OozBoss: plrlistheader
+	plreq ArtTile_ArtNem_OOZBoss, ArtNem_OOZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_OozBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Fiery Explosion
+;---------------------------------------------------------------------------------------
+PlrList_FieryExplosion: plrlistheader
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_FieryExplosion_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Death Egg
+;---------------------------------------------------------------------------------------
+PlrList_DezBoss: plrlistheader
+	plreq ArtTile_ArtNem_DEZBoss, ArtNem_DEZBoss
+PlrList_DezBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; EHZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_EhzAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Squirrel
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Flicky
+PlrList_EhzAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; MCZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_MczAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Mouse
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Chicken
+PlrList_MczAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; HTZ/MTZ/WFZ animals
+;---------------------------------------------------------------------------------------
+PlrList_HtzAnimals:
+PlrList_MtzAnimals:
+PlrList_WfzAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Monkey
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Eagle
+PlrList_HtzAnimals_End
+PlrList_MtzAnimals_End
+PlrList_WfzAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; DEZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_DezAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Pig
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Chicken
+PlrList_DezAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; HPZ animals
+;---------------------------------------------------------------------------------------
+PlrList_HpzAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Mouse
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Seal
+PlrList_HpzAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; OOZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_OozAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Penguin
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Seal
+PlrList_OozAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; SCZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_SczAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Turtle
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Chicken
+PlrList_SczAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; CNZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_CnzAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Bear
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Flicky
+PlrList_CnzAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; CPZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_CpzAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Rabbit
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Eagle
+PlrList_CpzAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; ARZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_ArzAnimals: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Penguin
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Flicky
+PlrList_ArzAnimals_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Special Stage
+;---------------------------------------------------------------------------------------
+PlrList_SpecialStage: plrlistheader
+	plreq ArtTile_ArtNem_SpecialEmerald, ArtNem_SpecialEmerald
+	plreq ArtTile_ArtNem_SpecialMessages, ArtNem_SpecialMessages
+	plreq ArtTile_ArtNem_SpecialHUD, ArtNem_SpecialHUD
+	plreq ArtTile_ArtNem_SpecialFlatShadow, ArtNem_SpecialFlatShadow
+	plreq ArtTile_ArtNem_SpecialDiagShadow, ArtNem_SpecialDiagShadow
+	plreq ArtTile_ArtNem_SpecialSideShadow, ArtNem_SpecialSideShadow
+	plreq ArtTile_ArtNem_SpecialExplosion, ArtNem_SpecialExplosion
+	plreq ArtTile_ArtNem_SpecialRings, ArtNem_SpecialRings
+	plreq ArtTile_ArtNem_SpecialStart, ArtNem_SpecialStart
+	plreq ArtTile_ArtNem_SpecialPlayerVSPlayer, ArtNem_SpecialPlayerVSPlayer
+	plreq ArtTile_ArtNem_SpecialBack, ArtNem_SpecialBack
+	plreq ArtTile_ArtNem_SpecialStars, ArtNem_SpecialStars
+	plreq ArtTile_ArtNem_SpecialTailsText, ArtNem_SpecialTailsText
+PlrList_SpecialStage_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Special Stage Bombs
+;---------------------------------------------------------------------------------------
+PlrList_SpecStageBombs: plrlistheader
+	plreq ArtTile_ArtNem_SpecialBomb, ArtNem_SpecialBomb
+PlrList_SpecStageBombs_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; WFZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_WfzBoss: plrlistheader
+	plreq ArtTile_ArtNem_WFZBoss, ArtNem_WFZBoss
+	plreq ArtTile_ArtNem_RobotnikRunning, ArtNem_RobotnikRunning
+	plreq ArtTile_ArtNem_RobotnikUpper, ArtNem_RobotnikUpper
+	plreq ArtTile_ArtNem_RobotnikLower, ArtNem_RobotnikLower
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_WfzBoss_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Tornado
+;---------------------------------------------------------------------------------------
+PlrList_Tornado: plrlistheader
+	plreq ArtTile_ArtNem_Tornado, ArtNem_Tornado
+	plreq ArtTile_ArtNem_TornadoThruster, ArtNem_TornadoThruster
+	plreq ArtTile_ArtNem_Clouds, ArtNem_Clouds
+PlrList_Tornado_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Capsule/Egg Prison
+;---------------------------------------------------------------------------------------
+PlrList_Capsule: plrlistheader
+	plreq ArtTile_ArtNem_Capsule, ArtNem_Capsule
+PlrList_Capsule_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Normal explosion
+;---------------------------------------------------------------------------------------
+PlrList_Explosion: plrlistheader
+	plreq ArtTile_ArtNem_Explosion, ArtNem_Explosion
+PlrList_Explosion_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST
+; Tails end of level results screen
+;---------------------------------------------------------------------------------------
+PlrList_ResultsTails: plrlistheader
+	plreq ArtTile_ArtNem_TitleCard, ArtNem_TitleCard
+	plreq ArtTile_ArtNem_ResultsText, ArtNem_ResultsText
+	plreq ArtTile_ArtNem_MiniCharacter, ArtNem_MiniTails
+	plreq ArtTile_ArtNem_Perfect, ArtNem_Perfect
+PlrList_ResultsTails_End
+
+
+
+
+;---------------------------------------------------------------------------------------
+; Weird revision-specific duplicates of portions of the PLR lists (unused)
+;---------------------------------------------------------------------------------------
+    if gameRevision=0
+	; half of PlrList_ResultsTails
+	plreq ArtTile_ArtNem_MiniCharacter, ArtNem_MiniTails
+	plreq ArtTile_ArtNem_Perfect, ArtNem_Perfect
+PlrList_ResultsTails_Dup_End
+	dc.l	0
+    elseif gameRevision=2
+	; half of the EHZ boss PLR list
+	dc.w tiles_to_bytes(ArtTile_ArtNem_FieryExplosion)
+PlrList_EhzBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; HTZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_HtzBoss_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_2, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_HTZBoss, ArtNem_HTZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+	plreq ArtTile_ArtNem_BossSmoke_2, ArtNem_BossSmoke
+PlrList_HtzBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; ARZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_ArzBoss_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_4, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_ARZBoss, ArtNem_ARZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_ArzBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; MCZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_MczBoss_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_4, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_MCZBoss, ArtNem_MCZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_MczBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; CNZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_CnzBoss_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_4, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_CNZBoss, ArtNem_CNZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_CnzBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; MTZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_MtzBoss_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Eggpod_4, ArtNem_Eggpod
+	plreq ArtTile_ArtNem_MTZBoss, ArtNem_MTZBoss
+	plreq ArtTile_ArtNem_EggpodJets_2, ArtNem_EggpodJets
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_MtzBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; OOZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_OozBoss_Dup: plrlistheader
+	plreq ArtTile_ArtNem_OOZBoss, ArtNem_OOZBoss
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_OozBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; Fiery Explosion
+;---------------------------------------------------------------------------------------
+PlrList_FieryExplosion_Dup: plrlistheader
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_FieryExplosion_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; Death Egg
+;---------------------------------------------------------------------------------------
+PlrList_DezBoss_Dup: plrlistheader
+	plreq ArtTile_ArtNem_DEZBoss, ArtNem_DEZBoss
+PlrList_DezBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; EHZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_EhzAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Squirrel
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Flicky
+PlrList_EhzAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; MCZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_MczAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Mouse
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Chicken
+PlrList_MczAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; HTZ/MTZ/WFZ animals
+;---------------------------------------------------------------------------------------
+PlrList_HtzAnimals_Dup:
+PlrList_MtzAnimals_Dup:
+PlrList_WfzAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Monkey
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Eagle
+PlrList_HtzAnimals_Dup_End
+PlrList_MtzAnimals_Dup_End
+PlrList_WfzAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; DEZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_DezAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Pig
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Chicken
+PlrList_DezAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; HPZ animals
+;---------------------------------------------------------------------------------------
+PlrList_HpzAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Mouse
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Seal
+PlrList_HpzAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; OOZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_OozAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Penguin
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Seal
+PlrList_OozAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; SCZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_SczAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Turtle
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Chicken
+PlrList_SczAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; CNZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_CnzAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Bear
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Flicky
+PlrList_CnzAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; CPZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_CpzAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Rabbit
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Eagle
+PlrList_CpzAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; ARZ Animals
+;---------------------------------------------------------------------------------------
+PlrList_ArzAnimals_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Animal_1, ArtNem_Penguin
+	plreq ArtTile_ArtNem_Animal_2, ArtNem_Flicky
+PlrList_ArzAnimals_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; Special Stage
+;---------------------------------------------------------------------------------------
+PlrList_SpecialStage_Dup: plrlistheader
+	plreq ArtTile_ArtNem_SpecialEmerald, ArtNem_SpecialEmerald
+	plreq ArtTile_ArtNem_SpecialMessages, ArtNem_SpecialMessages
+	plreq ArtTile_ArtNem_SpecialHUD, ArtNem_SpecialHUD
+	plreq ArtTile_ArtNem_SpecialFlatShadow, ArtNem_SpecialFlatShadow
+	plreq ArtTile_ArtNem_SpecialDiagShadow, ArtNem_SpecialDiagShadow
+	plreq ArtTile_ArtNem_SpecialSideShadow, ArtNem_SpecialSideShadow
+	plreq ArtTile_ArtNem_SpecialExplosion, ArtNem_SpecialExplosion
+	plreq ArtTile_ArtNem_SpecialRings, ArtNem_SpecialRings
+	plreq ArtTile_ArtNem_SpecialStart, ArtNem_SpecialStart
+	plreq ArtTile_ArtNem_SpecialPlayerVSPlayer, ArtNem_SpecialPlayerVSPlayer
+	plreq ArtTile_ArtNem_SpecialBack, ArtNem_SpecialBack
+	plreq ArtTile_ArtNem_SpecialStars, ArtNem_SpecialStars
+	plreq ArtTile_ArtNem_SpecialTailsText, ArtNem_SpecialTailsText
+PlrList_SpecialStage_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; Special Stage Bombs
+;---------------------------------------------------------------------------------------
+PlrList_SpecStageBombs_Dup: plrlistheader
+	plreq ArtTile_ArtNem_SpecialBomb, ArtNem_SpecialBomb
+PlrList_SpecStageBombs_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; WFZ Boss
+;---------------------------------------------------------------------------------------
+PlrList_WfzBoss_Dup: plrlistheader
+	plreq ArtTile_ArtNem_WFZBoss, ArtNem_WFZBoss
+	plreq ArtTile_ArtNem_RobotnikRunning, ArtNem_RobotnikRunning
+	plreq ArtTile_ArtNem_RobotnikUpper, ArtNem_RobotnikUpper
+	plreq ArtTile_ArtNem_RobotnikLower, ArtNem_RobotnikLower
+	plreq ArtTile_ArtNem_FieryExplosion, ArtNem_FieryExplosion
+PlrList_WfzBoss_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; Tornado
+;---------------------------------------------------------------------------------------
+PlrList_Tornado_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Tornado, ArtNem_Tornado
+	plreq ArtTile_ArtNem_TornadoThruster, ArtNem_TornadoThruster
+	plreq ArtTile_ArtNem_Clouds, ArtNem_Clouds
+PlrList_Tornado_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; Capsule/Egg Prison
+;---------------------------------------------------------------------------------------
+PlrList_Capsule_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Capsule, ArtNem_Capsule
+PlrList_Capsule_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; Normal explosion
+;---------------------------------------------------------------------------------------
+PlrList_Explosion_Dup: plrlistheader
+	plreq ArtTile_ArtNem_Explosion, ArtNem_Explosion
+PlrList_Explosion_Dup_End
+;---------------------------------------------------------------------------------------
+; PATTERN LOAD REQUEST LIST (duplicate)
+; Tails end of level results screen
+;---------------------------------------------------------------------------------------
+PlrList_ResultsTails_Dup: plrlistheader
+	plreq ArtTile_ArtNem_TitleCard, ArtNem_TitleCard
+	plreq ArtTile_ArtNem_ResultsText, ArtNem_ResultsText
+	plreq ArtTile_ArtNem_MiniCharacter, ArtNem_MiniTails
+	plreq ArtTile_ArtNem_Perfect, ArtNem_Perfect
+PlrList_ResultsTails_Dup_End
+    endif
+; In an accurate ROM, this junk data ends at $42D50.
+; Though, REV00 has some 00 bytes, for some reason...
+
+
+
+;---------------------------------------------------------------------------------------
+; Collision Data
+;---------------------------------------------------------------------------------------
+ColCurveMap:		BINCLUDE	"collision/Curve and resistance mapping.bin"
+	even
+ColArrayVertical:	BINCLUDE	"collision/Collision array - Vertical.bin"
+ColArrayHorizontal:	BINCLUDE	"collision/Collision array - Horizontal.bin"
+	even
+
+; These are all compressed in the Kosinski format.
+ColP_EHZHTZ:	BINCLUDE	"collision/EHZ and HTZ primary 16x16 collision index.kos"
+	even
+ColS_EHZHTZ:	BINCLUDE	"collision/EHZ and HTZ secondary 16x16 collision index.kos"
+	even
+ColP_WZ:	;BINCLUDE	"collision/WZ primary 16x16 collision index.kos"
+	;even
+ColP_MTZ:	BINCLUDE	"collision/MTZ primary 16x16 collision index.kos"
+	even
+ColP_HPZ:	;BINCLUDE	"collision/HPZ primary 16x16 collision index.kos"
+	;even
+ColS_HPZ:	;BINCLUDE	"collision/HPZ secondary 16x16 collision index.kos"
+	;even
+ColP_OOZ:	BINCLUDE	"collision/OOZ primary 16x16 collision index.kos"
+	even
+ColP_MCZ:	BINCLUDE	"collision/MCZ primary 16x16 collision index.kos"
+	even
+ColP_CNZ:	BINCLUDE	"collision/CNZ primary 16x16 collision index.kos"
+	even
+ColS_CNZ:	BINCLUDE	"collision/CNZ secondary 16x16 collision index.kos"
+	even
+ColP_CPZDEZ:	BINCLUDE	"collision/CPZ and DEZ primary 16x16 collision index.kos"
+	even
+ColS_CPZDEZ:	BINCLUDE	"collision/CPZ and DEZ secondary 16x16 collision index.kos"
+	even
+ColP_ARZ:	BINCLUDE	"collision/ARZ primary 16x16 collision index.kos"
+	even
+ColS_ARZ:	BINCLUDE	"collision/ARZ secondary 16x16 collision index.kos"
+	even
+ColP_WFZSCZ:	BINCLUDE	"collision/WFZ and SCZ primary 16x16 collision index.kos"
+	even
+ColS_WFZSCZ:	BINCLUDE	"collision/WFZ and SCZ secondary 16x16 collision index.kos"
+	even
+ColP_Invalid:
+
+
+
+
+;---------------------------------------------------------------------------------------
+; Offset index of level layouts
+; Two entries per zone, pointing to the level layouts for acts 1 and 2 of each zone
+; respectively.
+;---------------------------------------------------------------------------------------
+Off_Level: zoneOrderedOffsetTable 2,2
+	; EHZ
+	zoneOffsetTableEntry.w Level_EHZ1	; Act 1
+	zoneOffsetTableEntry.w Level_EHZ2	; Act 2
+	; Zone 1
+	zoneOffsetTableEntry.w Level_Invalid	; Act 1
+	zoneOffsetTableEntry.w Level_Invalid	; Act 2
+	; WZ
+	zoneOffsetTableEntry.w Level_Invalid	; Act 1
+	zoneOffsetTableEntry.w Level_Invalid	; Act 2
+	; Zone 3
+	zoneOffsetTableEntry.w Level_Invalid	; Act 1
+	zoneOffsetTableEntry.w Level_Invalid	; Act 2
+	; MTZ
+	zoneOffsetTableEntry.w Level_MTZ1	; Act 1
+	zoneOffsetTableEntry.w Level_MTZ2	; Act 2
+	; MTZ
+	zoneOffsetTableEntry.w Level_MTZ3	; Act 3
+	zoneOffsetTableEntry.w Level_MTZ3	; Act 4
+	; WFZ
+	zoneOffsetTableEntry.w Level_WFZ	; Act 1
+	zoneOffsetTableEntry.w Level_WFZ	; Act 2
+	; HTZ
+	zoneOffsetTableEntry.w Level_HTZ1	; Act 1
+	zoneOffsetTableEntry.w Level_HTZ2	; Act 2
+	; HPZ
+	zoneOffsetTableEntry.w Level_HPZ1	; Act 1
+	zoneOffsetTableEntry.w Level_HPZ1	; Act 2
+	; Zone 9
+	zoneOffsetTableEntry.w Level_Invalid	; Act 1
+	zoneOffsetTableEntry.w Level_Invalid	; Act 2
+	; OOZ
+	zoneOffsetTableEntry.w Level_OOZ1	; Act 1
+	zoneOffsetTableEntry.w Level_OOZ2	; Act 2
+	; MCZ
+	zoneOffsetTableEntry.w Level_MCZ1	; Act 1
+	zoneOffsetTableEntry.w Level_MCZ2	; Act 2
+	; CNZ
+	zoneOffsetTableEntry.w Level_CNZ1	; Act 1
+	zoneOffsetTableEntry.w Level_CNZ2	; Act 2
+	; CPZ
+	zoneOffsetTableEntry.w Level_CPZ1	; Act 1
+	zoneOffsetTableEntry.w Level_CPZ2	; Act 2
+	; DEZ
+	zoneOffsetTableEntry.w Level_DEZ	; Act 1
+	zoneOffsetTableEntry.w Level_DEZ	; Act 2
+	; ARZ
+	zoneOffsetTableEntry.w Level_ARZ1	; Act 1
+	zoneOffsetTableEntry.w Level_ARZ2	; Act 2
+	; SCZ
+	zoneOffsetTableEntry.w Level_SCZ	; Act 1
+	zoneOffsetTableEntry.w Level_SCZ	; Act 2
+    zoneTableEnd
+
+; These are all compressed in the Kosinski format.
+Level_Invalid:
+Level_EHZ1:	BINCLUDE	"level/layout/EHZ_1.kos"
+	even
+Level_EHZ2:	BINCLUDE	"level/layout/EHZ_2.kos"
+	even
+Level_MTZ1:	BINCLUDE	"level/layout/MTZ_1.kos"
+	even
+Level_MTZ2:	BINCLUDE	"level/layout/MTZ_2.kos"
+	even
+Level_MTZ3:	BINCLUDE	"level/layout/MTZ_3.kos"
+	even
+Level_WFZ:	BINCLUDE	"level/layout/WFZ.kos"
+	even
+Level_HTZ1:	BINCLUDE	"level/layout/HTZ_1.kos"
+	even
+Level_HTZ2:	BINCLUDE	"level/layout/HTZ_2.kos"
+	even
+Level_HPZ1:	;BINCLUDE	"level/layout/HPZ_1.kos"
+	;even
+Level_OOZ1:	BINCLUDE	"level/layout/OOZ_1.kos"
+	even
+Level_OOZ2:	BINCLUDE	"level/layout/OOZ_2.kos"
+	even
+Level_MCZ1:	BINCLUDE	"level/layout/MCZ_1.kos"
+	even
+Level_MCZ2:	BINCLUDE	"level/layout/MCZ_2.kos"
+	even
+Level_CNZ1:	BINCLUDE	"level/layout/CNZ_1.kos"
+	even
+Level_CNZ2:	BINCLUDE	"level/layout/CNZ_2.kos"
+	even
+Level_CPZ1:	BINCLUDE	"level/layout/CPZ_1.kos"
+	even
+Level_CPZ2:	BINCLUDE	"level/layout/CPZ_2.kos"
+	even
+Level_DEZ:	BINCLUDE	"level/layout/DEZ.kos"
+	even
+Level_ARZ1:	BINCLUDE	"level/layout/ARZ_1.kos"
+	even
+Level_ARZ2:	BINCLUDE	"level/layout/ARZ_2.kos"
+	even
+Level_SCZ:	BINCLUDE	"level/layout/SCZ.kos"
+	even
+
+
+
+
+;---------------------------------------------------------------------------------------
+; Animated Level Art
+;---------------------------------------------------------------------------------------
+; EHZ and HTZ
+ArtUnc_Flowers1:	BINCLUDE	"art/uncompressed/EHZ and HTZ flowers - 1.bin"
+ArtUnc_Flowers2:	BINCLUDE	"art/uncompressed/EHZ and HTZ flowers - 2.bin"
+ArtUnc_Flowers3:	BINCLUDE	"art/uncompressed/EHZ and HTZ flowers - 3.bin"
+ArtUnc_Flowers4:	BINCLUDE	"art/uncompressed/EHZ and HTZ flowers - 4.bin"
+ArtUnc_EHZPulseBall:	BINCLUDE	"art/uncompressed/Pulsing ball against checkered background (EHZ).bin"
+ArtNem_HTZCliffs:	BINCLUDE	"art/nemesis/Dynamically reloaded cliffs in HTZ background.nem"
+	even
+ArtUnc_HTZClouds:	BINCLUDE	"art/uncompressed/Background clouds (HTZ).bin"
+
+; MTZ
+ArtUnc_MTZCylinder:	BINCLUDE	"art/uncompressed/Spinning metal cylinder (MTZ).bin"
+ArtUnc_Lava:		BINCLUDE	"art/uncompressed/Lava.bin"
+ArtUnc_MTZAnimBack:	BINCLUDE	"art/uncompressed/Animated section of MTZ background.bin"
+
+; HPZ
+ArtUnc_HPZPulseOrb:	;BINCLUDE	"art/uncompressed/Pulsing orb (HPZ).bin"
+
+; OOZ
+ArtUnc_OOZPulseBall:	BINCLUDE	"art/uncompressed/Pulsing ball (OOZ).bin"
+ArtUnc_OOZSquareBall1:	BINCLUDE	"art/uncompressed/Square rotating around ball in OOZ - 1.bin"
+ArtUnc_OOZSquareBall2:	BINCLUDE	"art/uncompressed/Square rotating around ball in OOZ - 2.bin"
+ArtUnc_Oil1:		BINCLUDE	"art/uncompressed/Oil - 1.bin"
+ArtUnc_Oil2:		BINCLUDE	"art/uncompressed/Oil - 2.bin"
+
+; CNZ
+ArtUnc_CNZFlipTiles:	BINCLUDE	"art/uncompressed/Flipping foreground section (CNZ).bin"
+ArtUnc_CNZSlotPics:	BINCLUDE	"art/uncompressed/Slot pictures.bin"
+ArtUnc_CPZAnimBack:	BINCLUDE	"art/uncompressed/Animated background section (CPZ and DEZ).bin"
+
+; ARZ
+ArtUnc_Waterfall1:	BINCLUDE	"art/uncompressed/ARZ waterfall patterns - 1.bin"
+ArtUnc_Waterfall2:	BINCLUDE	"art/uncompressed/ARZ waterfall patterns - 2.bin"
+ArtUnc_Waterfall3:	BINCLUDE	"art/uncompressed/ARZ waterfall patterns - 3.bin"
+
+;---------------------------------------------------------------------------------------
+; Player Assets
+;---------------------------------------------------------------------------------------
+	align tiles_to_bytes(1)
+ArtUnc_Sonic:			BINCLUDE	"art/uncompressed/Sonic's art.bin"
+	align tiles_to_bytes(1)
+ArtUnc_Tails:			BINCLUDE	"art/uncompressed/Tails's art.bin"
+
+MapUnc_Sonic:			include		"mappings/sprite/Sonic.asm"
+
+MapRUnc_Sonic:			include		"mappings/spriteDPLC/Sonic.asm"
+
+ArtNem_Shield:			BINCLUDE	"art/nemesis/Shield.nem"
+	even
+ArtNem_Invincible_stars:	BINCLUDE	"art/nemesis/Invincibility stars.nem"
+	even
+ArtUnc_SplashAndDust:		BINCLUDE	"art/uncompressed/Splash and skid dust.bin"
+
+ArtNem_SuperSonic_stars:	BINCLUDE	"art/nemesis/Super Sonic stars.nem"
+	even
+MapUnc_Tails:			include		"mappings/sprite/Tails.asm"
+
+MapRUnc_Tails:			include		"mappings/spriteDPLC/Tails.asm"
+
+;---------------------------------------------------------------------------------------
+; Sega Screen Assets
+;---------------------------------------------------------------------------------------
+ArtNem_SEGA:			BINCLUDE	"art/nemesis/SEGA.nem"
+	even
+ArtNem_IntroTrails:		BINCLUDE	"art/nemesis/Shaded blocks from intro.nem"
+	even
+MapEng_SEGA:			BINCLUDE	"mappings/misc/SEGA mappings.eni"
+	even
+
+;---------------------------------------------------------------------------------------
+; Title Screen Assets
+;---------------------------------------------------------------------------------------
+MapEng_TitleScreen:		BINCLUDE	"mappings/misc/Mappings for title screen background.eni"
+	even
+MapEng_TitleBack:		BINCLUDE	"mappings/misc/Mappings for title screen background 2.eni" ; title screen background (smaller part, water/horizon)
+	even
+MapEng_TitleLogo:		BINCLUDE	"mappings/misc/Sonic the Hedgehog 2 title screen logo mappings.eni"
+	even
+ArtNem_Title:			BINCLUDE	"art/nemesis/Main patterns from title screen.nem"
+	even
+ArtNem_TitleSprites:		BINCLUDE	"art/nemesis/Sonic and Tails from title screen.nem"
+	even
+ArtNem_MenuJunk:		BINCLUDE	"art/nemesis/A few menu blocks.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; General Level Assets
+;---------------------------------------------------------------------------------------
+ArtNem_Button:			BINCLUDE	"art/nemesis/Button.nem"
+	even
+ArtNem_VrtclSprng:		BINCLUDE	"art/nemesis/Vertical spring.nem"
+	even
+ArtNem_HrzntlSprng:		BINCLUDE	"art/nemesis/Horizontal spring.nem"
+	even
+ArtNem_DignlSprng:		BINCLUDE	"art/nemesis/Diagonal spring.nem"
+	even
+ArtNem_HUD:			BINCLUDE	"art/nemesis/HUD.nem" ; Score, Rings, Time
+	even
+ArtNem_Sonic_life_counter:	BINCLUDE	"art/nemesis/Sonic lives counter.nem"
+	even
+ArtNem_Ring:			BINCLUDE	"art/nemesis/Ring.nem"
+	even
+ArtNem_Powerups:		BINCLUDE	"art/nemesis/Monitor and contents.nem"
+	even
+ArtNem_Spikes:			BINCLUDE	"art/nemesis/Spikes.nem"
+	even
+ArtNem_Numbers:			BINCLUDE	"art/nemesis/Numbers.nem"
+	even
+ArtNem_Checkpoint:		BINCLUDE	"art/nemesis/Star pole.nem"
+	even
+ArtNem_Signpost:		BINCLUDE	"art/nemesis/Signpost.nem" ; For one-player mode.
+	even
+ArtUnc_Signpost:		BINCLUDE	"art/uncompressed/Signpost.bin" ; For two-player mode.
+	even
+ArtNem_LeverSpring:		BINCLUDE	"art/nemesis/Lever spring.nem"
+	even
+ArtNem_HorizSpike:		BINCLUDE	"art/nemesis/Long horizontal spike.nem"
+	even
+ArtNem_BigBubbles:		BINCLUDE	"art/nemesis/Bubble generator.nem" ; Bubble from underwater
+	even
+ArtNem_Bubbles:			BINCLUDE	"art/nemesis/Bubbles.nem" ; Bubbles from character
+	even
+ArtUnc_Countdown:		BINCLUDE	"art/uncompressed/Numbers for drowning countdown.bin"
+	even
+ArtNem_Game_Over:		BINCLUDE	"art/nemesis/Game and Time Over text.nem"
+	even
+ArtNem_Explosion:		BINCLUDE	"art/nemesis/Explosion.nem"
+	even
+ArtNem_MilesLife:		BINCLUDE	"art/nemesis/Miles life counter.nem"
+	even
+ArtNem_Capsule:			BINCLUDE	"art/nemesis/Egg Prison.nem"
+	even
+ArtNem_ContinueTails:		BINCLUDE	"art/nemesis/Tails on continue screen.nem"
+	even
+ArtNem_MiniSonic:		BINCLUDE	"art/nemesis/Sonic continue.nem"
+	even
+ArtNem_TailsLife:		BINCLUDE	"art/nemesis/Tails life counter.nem"
+	even
+ArtNem_MiniTails:		BINCLUDE	"art/nemesis/Tails continue.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; Menu Assets
+;---------------------------------------------------------------------------------------
+ArtNem_FontStuff:		BINCLUDE	"art/nemesis/Standard font.nem"
+	even
+ArtNem_1P2PWins:		BINCLUDE	"art/nemesis/1P and 2P wins text from 2P mode.nem"
+	even
+MapEng_MenuBack:		BINCLUDE	"mappings/misc/Sonic and Miles animated background.eni"
+	even
+ArtUnc_MenuBack:		BINCLUDE	"art/uncompressed/Sonic and Miles animated background.bin"
+	even
+ArtNem_TitleCard:		BINCLUDE	"art/nemesis/Title card.nem"
+	even
+ArtNem_TitleCard2:		BINCLUDE	"art/nemesis/Font using large broken letters.nem"
+	even
+ArtNem_MenuBox:			BINCLUDE	"art/nemesis/A menu box with a shadow.nem"
+	even
+ArtNem_LevelSelectPics:		BINCLUDE	"art/nemesis/Pictures in level preview box from level select.nem"
+	even
+ArtNem_ResultsText:		BINCLUDE	"art/nemesis/End of level results text.nem" ; Text for Sonic or Tails Got Through Act and Bonus/Perfect
+	even
+ArtNem_SpecialStageResults:	BINCLUDE	"art/nemesis/Special stage results screen art and some emeralds.nem"
+	even
+ArtNem_Perfect:			BINCLUDE	"art/nemesis/Perfect text.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; Small Animal Assets
+;---------------------------------------------------------------------------------------
+ArtNem_Flicky:			BINCLUDE	"art/nemesis/Flicky.nem"
+	even
+ArtNem_Squirrel:		BINCLUDE	"art/nemesis/Squirrel.nem" ; Ricky
+	even
+ArtNem_Mouse:			BINCLUDE	"art/nemesis/Mouse.nem"    ; Micky
+	even
+ArtNem_Chicken:			BINCLUDE	"art/nemesis/Chicken.nem"  ; Cucky
+	even
+ArtNem_Monkey:			BINCLUDE	"art/nemesis/Monkey.nem"   ; Wocky
+	even
+ArtNem_Eagle:			BINCLUDE	"art/nemesis/Eagle.nem"    ; Locky
+	even
+ArtNem_Pig:			BINCLUDE	"art/nemesis/Pig.nem"      ; Picky
+	even
+ArtNem_Seal:			BINCLUDE	"art/nemesis/Seal.nem"     ; Rocky
+	even
+ArtNem_Penguin:			BINCLUDE	"art/nemesis/Penguin.nem"  ; Pecky
+	even
+ArtNem_Turtle:			BINCLUDE	"art/nemesis/Turtle.nem"   ; Tocky
+	even
+ArtNem_Bear:			BINCLUDE	"art/nemesis/Bear.nem"     ; Becky
+	even
+ArtNem_Rabbit:			BINCLUDE	"art/nemesis/Rabbit.nem"   ; Pocky
+	even
+
+;---------------------------------------------------------------------------------------
+; WFZ Assets
+;---------------------------------------------------------------------------------------
+ArtNem_WfzSwitch:		BINCLUDE	"art/nemesis/WFZ boss chamber switch.nem" ; Rivet thing that you bust to get inside the ship
+	even
+ArtNem_BreakPanels:		BINCLUDE	"art/nemesis/Breakaway panels from WFZ.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; OOZ Assets
+;---------------------------------------------------------------------------------------
+ArtNem_SpikyThing:		BINCLUDE	"art/nemesis/Spiked ball from OOZ.nem"
+	even
+ArtNem_BurnerLid:		BINCLUDE	"art/nemesis/Burner Platform from OOZ.nem"
+	even
+ArtNem_StripedBlocksVert:	BINCLUDE	"art/nemesis/Striped blocks from CPZ.nem"
+	even
+ArtNem_Oilfall:			BINCLUDE	"art/nemesis/Cascading oil hitting oil from OOZ.nem"
+	even
+ArtNem_Oilfall2:		BINCLUDE	"art/nemesis/Cascading oil from OOZ.nem"
+	even
+ArtNem_BallThing:		BINCLUDE	"art/nemesis/Ball on spring from OOZ (beta holdovers).nem"
+	even
+ArtNem_LaunchBall:		BINCLUDE	"art/nemesis/Transporter ball from OOZ.nem"
+	even
+ArtNem_OOZPlatform:		BINCLUDE	"art/nemesis/OOZ collapsing platform.nem"
+	even
+ArtNem_PushSpring:		BINCLUDE	"art/nemesis/Push spring from OOZ.nem"
+	even
+ArtNem_OOZSwingPlat:		BINCLUDE	"art/nemesis/Swinging platform from OOZ.nem"
+	even
+ArtNem_StripedBlocksHoriz:	BINCLUDE	"art/nemesis/4 stripy blocks from OOZ.nem"
+	even
+ArtNem_OOZElevator:		BINCLUDE	"art/nemesis/Rising platform from OOZ.nem"
+	even
+ArtNem_OOZFanHoriz:		BINCLUDE	"art/nemesis/Fan from OOZ.nem"
+	even
+ArtNem_OOZBurn:			BINCLUDE	"art/nemesis/Green flame from OOZ burners.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; CNZ Assets
+;---------------------------------------------------------------------------------------
+ArtNem_CNZSnake:		BINCLUDE	"art/nemesis/Caterpiller platforms from CNZ.nem" ; Patterns for appearing and disappearing string of platforms
+	even
+ArtNem_CNZBonusSpike:		BINCLUDE	"art/nemesis/Spikey ball from CNZ slots.nem"
+	even
+ArtNem_BigMovingBlock:		BINCLUDE	"art/nemesis/Moving block from CNZ and CPZ.nem"
+	even
+ArtNem_CNZElevator:		BINCLUDE	"art/nemesis/CNZ elevator.nem"
+	even
+ArtNem_CNZCage:			BINCLUDE	"art/nemesis/CNZ slot machine bars.nem"
+	even
+ArtNem_CNZHexBumper:		BINCLUDE	"art/nemesis/Hexagonal bumper from CNZ.nem"
+	even
+ArtNem_CNZRoundBumper:		BINCLUDE	"art/nemesis/Round bumper from CNZ.nem"
+	even
+ArtNem_CNZDiagPlunger:		BINCLUDE	"art/nemesis/Diagonal impulse spring from CNZ.nem"
+	even
+ArtNem_CNZVertPlunger:		BINCLUDE	"art/nemesis/Vertical impulse spring.nem"
+	even
+ArtNem_CNZMiniBumper:		BINCLUDE	"art/nemesis/Drop target from CNZ.nem" ; Weird blocks that you hit 3 times to get rid of
+	even
+ArtNem_CNZFlipper:		BINCLUDE	"art/nemesis/Flippers.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; CPZ Assets
+;---------------------------------------------------------------------------------------
+ArtNem_CPZElevator:		BINCLUDE	"art/nemesis/Large moving platform from CPZ.nem"
+	even
+ArtNem_WaterSurface:		BINCLUDE	"art/nemesis/Top of water in HPZ and CNZ.nem"
+	even
+ArtNem_CPZBooster:		BINCLUDE	"art/nemesis/Speed booster from CPZ.nem"
+	even
+ArtNem_CPZDroplet:		BINCLUDE	"art/nemesis/CPZ worm enemy.nem"
+	even
+ArtNem_CPZMetalThings:		BINCLUDE	"art/nemesis/CPZ metal things.nem" ; Girder, cylinders
+	even
+ArtNem_CPZMetalBlock:		BINCLUDE	"art/nemesis/CPZ large moving platform blocks.nem"
+	even
+ArtNem_ConstructionStripes:	BINCLUDE	"art/nemesis/Stripy blocks from CPZ.nem"
+	even
+ArtNem_CPZAnimatedBits:		BINCLUDE	"art/nemesis/Small yellow moving platform from CPZ.nem"
+	even
+ArtNem_CPZStairBlock:		BINCLUDE	"art/nemesis/Moving block from CPZ.nem"
+	even
+ArtNem_CPZTubeSpring:		BINCLUDE	"art/nemesis/CPZ spintube exit cover.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; ARZ Assets
+;---------------------------------------------------------------------------------------
+ArtNem_WaterSurface2:		BINCLUDE	"art/nemesis/Top of water in ARZ.nem"
+	even
+ArtNem_Leaves:			BINCLUDE	"art/nemesis/Leaves in ARZ.nem"
+	even
+ArtNem_ArrowAndShooter:		BINCLUDE	"art/nemesis/Arrow shooter and arrow from ARZ.nem"
+	even
+ArtNem_ARZBarrierThing:		BINCLUDE	"art/nemesis/One way barrier from ARZ.nem" ; Unused
+	even
+
+;---------------------------------------------------------------------------------------
+; EHZ/OOZ Badnik Assets
+;---------------------------------------------------------------------------------------
+; These Badniks being grouped together here is unusual, but can be explained by two things:
+; 1. This is where all Badnik tiles were kept in the earliest prototypes.
+; 2. These are the only Badniks left from those prototypes.
+ArtNem_Buzzer:			BINCLUDE	"art/nemesis/Buzzer enemy.nem"
+	even
+ArtNem_Octus:			BINCLUDE	"art/nemesis/Octopus badnik from OOZ.nem"
+	even
+ArtNem_Aquis:			BINCLUDE	"art/nemesis/Seahorse from OOZ.nem"
+	even
+ArtNem_Masher:			BINCLUDE	"art/nemesis/EHZ Pirahna badnik.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; Boss Assets
+;---------------------------------------------------------------------------------------
+ArtNem_Eggpod:			BINCLUDE	"art/nemesis/Eggpod.nem" ; Robotnik's main ship
+	even
+ArtNem_CPZBoss:			BINCLUDE	"art/nemesis/CPZ boss.nem"
+	even
+ArtNem_FieryExplosion:		BINCLUDE	"art/nemesis/Large explosion.nem"
+	even
+ArtNem_EggpodJets:		BINCLUDE	"art/nemesis/Horizontal jet.nem"
+	even
+ArtNem_BossSmoke:		BINCLUDE	"art/nemesis/Smoke trail from CPZ and HTZ bosses.nem"
+	even
+ArtNem_EHZBoss:			BINCLUDE	"art/nemesis/EHZ boss.nem"
+	even
+ArtNem_EggChoppers:		BINCLUDE	"art/nemesis/Chopper blades for EHZ boss.nem"
+	even
+ArtNem_HTZBoss:			BINCLUDE	"art/nemesis/HTZ boss.nem"
+	even
+ArtNem_ARZBoss:			BINCLUDE	"art/nemesis/ARZ boss.nem"
+	even
+ArtNem_MCZBoss:			BINCLUDE	"art/nemesis/MCZ boss.nem"
+	even
+ArtNem_CNZBoss:			BINCLUDE	"art/nemesis/CNZ boss.nem"
+	even
+ArtNem_OOZBoss:			BINCLUDE	"art/nemesis/OOZ boss.nem"
+	even
+ArtNem_MTZBoss:			BINCLUDE	"art/nemesis/MTZ boss.nem"
+	even
+ArtUnc_FallingRocks:		BINCLUDE	"art/uncompressed/Falling rocks and stalactites from MCZ.bin"
+	even
+
+;---------------------------------------------------------------------------------------
+; ARZ Badnik Assets
+;---------------------------------------------------------------------------------------
+ArtNem_Whisp:			BINCLUDE	"art/nemesis/Blowfly from ARZ.nem"
+	even
+ArtNem_Grounder:		BINCLUDE	"art/nemesis/Grounder from ARZ.nem"
+	even
+ArtNem_ChopChop:		BINCLUDE	"art/nemesis/Shark from ARZ.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; HTZ Badnik Assets
+;---------------------------------------------------------------------------------------
+ArtNem_Rexon:			BINCLUDE	"art/nemesis/Rexxon (lava snake) from HTZ.nem"
+	even
+ArtNem_Spiker:			BINCLUDE	"art/nemesis/Driller badnik from HTZ.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; SCZ Badnik Assets
+;---------------------------------------------------------------------------------------
+ArtNem_Nebula:			BINCLUDE	"art/nemesis/Bomber badnik from SCZ.nem"
+	even
+ArtNem_Turtloid:		BINCLUDE	"art/nemesis/Turtle badnik from SCZ.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; EHZ Badnik Assets (again)
+;---------------------------------------------------------------------------------------
+ArtNem_Coconuts:		BINCLUDE	"art/nemesis/Coconuts badnik from EHZ.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; MCZ Badnik Assets
+;---------------------------------------------------------------------------------------
+ArtNem_Crawlton:		BINCLUDE	"art/nemesis/Snake badnik from MCZ.nem"
+	even
+ArtNem_Flasher:			BINCLUDE	"art/nemesis/Firefly from MCZ.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; MTZ Badnik Assets
+;---------------------------------------------------------------------------------------
+ArtNem_MtzMantis:		BINCLUDE	"art/nemesis/Praying mantis badnik from MTZ.nem"
+	even
+ArtNem_Shellcracker:		BINCLUDE	"art/nemesis/Shellcracker badnik from MTZ.nem"
+	even
+ArtNem_MtzSupernova:		BINCLUDE	"art/nemesis/Exploding star badnik from MTZ.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; CPZ Badnik Assets
+;---------------------------------------------------------------------------------------
+ArtNem_Spiny:			BINCLUDE	"art/nemesis/Weird crawling badnik from CPZ.nem"
+	even
+ArtNem_Grabber:			BINCLUDE	"art/nemesis/Spider badnik from CPZ.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; WFZ Badnik Assets
+;---------------------------------------------------------------------------------------
+ArtNem_WfzScratch:		BINCLUDE	"art/nemesis/Scratch from WFZ.nem" ; Chicken badnik
+	even
+ArtNem_Balkrie:			BINCLUDE	"art/nemesis/Balkrie (jet badnik) from SCZ.nem" ; This SCZ badnik is here for some reason.
+	even
+
+;---------------------------------------------------------------------------------------
+; WFZ/DEZ Assets
+; It seems that these were haphazardly thrown together instead of neatly-split like the
+; other zones' assets.
+;---------------------------------------------------------------------------------------
+ArtNem_SilverSonic:		BINCLUDE	"art/nemesis/Silver Sonic.nem"
+	even
+ArtNem_Tornado:			BINCLUDE	"art/nemesis/The Tornado.nem" ; Sonic's plane.
+	even
+ArtNem_WfzWallTurret:		BINCLUDE	"art/nemesis/Wall turret from WFZ.nem"
+	even
+ArtNem_WfzHook:			BINCLUDE	"art/nemesis/Hook on chain from WFZ.nem"
+	even
+ArtNem_WfzGunPlatform:		BINCLUDE	"art/nemesis/Retracting platform from WFZ.nem"
+	even
+ArtNem_WfzConveyorBeltWheel:	BINCLUDE	"art/nemesis/Wheel for belt in WFZ.nem"
+	even
+ArtNem_WfzFloatingPlatform:	BINCLUDE	"art/nemesis/Moving platform from WFZ.nem"
+	even
+ArtNem_WfzVrtclLazer:		BINCLUDE	"art/nemesis/Unused vertical laser in WFZ.nem"
+	even
+ArtNem_Clouds:			BINCLUDE	"art/nemesis/Clouds.nem"
+	even
+ArtNem_WfzHrzntlLazer:		BINCLUDE	"art/nemesis/Red horizontal laser from WFZ.nem"
+	even
+ArtNem_WfzLaunchCatapult:	BINCLUDE	"art/nemesis/Catapult that shoots Sonic to the side from WFZ.nem"
+	even
+ArtNem_WfzBeltPlatform:		BINCLUDE	"art/nemesis/Platform on belt in WFZ.nem"
+	even
+ArtNem_WfzUnusedBadnik:		BINCLUDE	"art/nemesis/Unused badnik from WFZ.nem" ; This is not grouped with the zone's badniks, suggesting that it's not a badnik at all.
+	even
+ArtNem_WfzVrtclPrpllr:		BINCLUDE	"art/nemesis/Vertical spinning blades in WFZ.nem"
+	even
+ArtNem_WfzHrzntlPrpllr:		BINCLUDE	"art/nemesis/Horizontal spinning blades in WFZ.nem"
+	even
+ArtNem_WfzTiltPlatforms:	BINCLUDE	"art/nemesis/Tilting plaforms in WFZ.nem"
+	even
+ArtNem_WfzThrust:		BINCLUDE	"art/nemesis/Thrust from Robotnik's getaway ship in WFZ.nem"
+	even
+ArtNem_WFZBoss:			BINCLUDE	"art/nemesis/WFZ boss.nem"
+	even
+ArtNem_RobotnikUpper:		BINCLUDE	"art/nemesis/Robotnik's head.nem"
+	even
+ArtNem_RobotnikRunning:		BINCLUDE	"art/nemesis/Robotnik.nem"
+	even
+ArtNem_RobotnikLower:		BINCLUDE	"art/nemesis/Robotnik's lower half.nem"
+	even
+ArtNem_DEZWindow:		BINCLUDE	"art/nemesis/Window in back that Robotnik looks through in DEZ.nem"
+	even
+ArtNem_DEZBoss:			BINCLUDE	"art/nemesis/Eggrobo.nem"
+	even
+; This last-minute badnik addition was mistakenly included with the WFZ/DEZ assets instead of in its own 'CNZ Badnik Assets' section.
+ArtNem_Crawl:			BINCLUDE	"art/nemesis/Bouncer badnik from CNZ.nem"
+	even
+ArtNem_TornadoThruster:		BINCLUDE	"art/nemesis/Rocket thruster for Tornado.nem"
+	even
+
+;---------------------------------------------------------------------------------------
+; Ending Assets
+;---------------------------------------------------------------------------------------
+MapEng_Ending1:			BINCLUDE	"mappings/misc/End of game sequence frame 1.eni"
+	even
+MapEng_Ending2:			BINCLUDE	"mappings/misc/End of game sequence frame 2.eni"
+	even
+MapEng_Ending3:			BINCLUDE	"mappings/misc/End of game sequence frame 3.eni"
+	even
+MapEng_Ending4:			BINCLUDE	"mappings/misc/End of game sequence frame 4.eni"
+	even
+MapEng_EndingTailsPlane:	BINCLUDE	"mappings/misc/Closeup of Tails flying plane in ending sequence.eni"
+	even
+MapEng_EndingSonicPlane:	BINCLUDE	"mappings/misc/Closeup of Sonic flying plane in ending sequence.eni"
+	even
+
+; Strange unused mappings (duplicates of MapEng_EndGameLogo)
+    rept 9
+				BINCLUDE	"mappings/misc/Sonic 2 end of game logo.eni"
+	even
+    endm
+
+ArtNem_EndingPics:		BINCLUDE	"art/nemesis/Movie sequence at end of game.nem"
+	even
+ArtNem_EndingFinalTornado:	BINCLUDE	"art/nemesis/Final image of Tornado with it and Sonic facing screen.nem"
+	even
+ArtNem_EndingMiniTornado:	BINCLUDE	"art/nemesis/Small pictures of Tornado in final ending sequence.nem"
+	even
+ArtNem_EndingSonic:		BINCLUDE	"art/nemesis/Small pictures of Sonic and final image of Sonic.nem"
+	even
+ArtNem_EndingSuperSonic:	BINCLUDE	"art/nemesis/Small pictures of Sonic and final image of Sonic in Super Sonic mode.nem"
+	even
+ArtNem_EndingTails:		BINCLUDE	"art/nemesis/Final image of Tails.nem"
+	even
+ArtNem_EndingTitle:		BINCLUDE	"art/nemesis/Sonic the Hedgehog 2 image at end of credits.nem"
+	even
+
+
+; >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+; LEVEL ART AND BLOCK MAPPINGS (16x16 and 128x128)
+;
+; #define BLOCK_TBL_LEN  // table length unknown
+; #define BIGBLOCK_TBL_LEN // table length unknown
+; typedef uint16_t uword
+;
+; struct blockMapElement {
+;  uword unk : 5;    // u
+;  uword patternIndex : 11; };  // i
+; // uuuu uiii iiii iiii
+;
+; blockMapElement (*blockMapTable)[BLOCK_TBL_LEN][4] = 0xFFFF9000
+;
+; struct bigBlockMapElement {
+;  uword : 4
+;  uword blockMapIndex : 12; };  //I
+; // 0000 IIII IIII IIII
+;
+; bigBlockMapElement (*bigBlockMapTable)[BIGBLOCK_TBL_LEN][64] = 0xFFFF0000
+;
+; /*
+; This data determines how the level blocks will be constructed graphically. There are
+; two kinds of block mappings: 16x16 and 128x128.
+;
+; 16x16 blocks are made up of four cells arranged in a square (thus, 16x16 pixels).
+; Two bytes are used to define each cell, so the block is 8 bytes long. It can be
+; represented by the bitmap blockMapElement, of which the members are:
+;
+; unk
+;  These bits have to do with pattern orientation. I do not know their exact
+;  meaning.
+; patternIndex
+;  The pattern's address divided by $20. Otherwise said: an index into the
+;  pattern array.
+;
+; Each mapping can be expressed as an array of four blockMapElements, while the
+; whole table is expressed as a two-dimensional array of blockMapElements (blockMapTable).
+; The maps are read in left-to-right, top-to-bottom order.
+;
+; 128x128 maps are basically lists of indices into blockMapTable. The levels are built
+; out of these "big blocks", rather than the "small" 16x16 blocks. bigBlockMapTable is,
+; predictably, the table of big block mappings.
+; Each big block is 8 16x16 blocks, or 16 cells, square. This produces a total of 16
+; blocks or 64 cells.
+; As noted earlier, each element of the table provides 'i' for blockMapTable[i][j].
+; */
+
+; All of these are compressed in the Kosinski format.
+
+BM16_EHZ:	BINCLUDE	"mappings/16x16/EHZ.kos"
+ArtKos_EHZ:	BINCLUDE	"art/kosinski/EHZ_HTZ.kos"
+BM16_HTZ:	BINCLUDE	"mappings/16x16/HTZ.kos"
+ArtKos_HTZ:	BINCLUDE	"art/kosinski/HTZ_Supp.kos" ; HTZ pattern suppliment to EHZ level patterns
+BM128_EHZ:	BINCLUDE	"mappings/128x128/EHZ_HTZ.kos"
+
+BM16_MTZ:	BINCLUDE	"mappings/16x16/MTZ.kos"
+ArtKos_MTZ:	BINCLUDE	"art/kosinski/MTZ.kos"
+BM128_MTZ:	BINCLUDE	"mappings/128x128/MTZ.kos"
+
+BM16_HPZ:	;BINCLUDE	"mappings/16x16/HPZ.kos"
+ArtKos_HPZ:	;BINCLUDE	"art/kosinski/HPZ.kos"
+BM128_HPZ:	;BINCLUDE	"mappings/128x128/HPZ.kos"
+
+BM16_OOZ:	BINCLUDE	"mappings/16x16/OOZ.kos"
+ArtKos_OOZ:	BINCLUDE	"art/kosinski/OOZ.kos"
+BM128_OOZ:	BINCLUDE	"mappings/128x128/OOZ.kos"
+
+BM16_MCZ:	BINCLUDE	"mappings/16x16/MCZ.kos"
+ArtKos_MCZ:	BINCLUDE	"art/kosinski/MCZ.kos"
+BM128_MCZ:	BINCLUDE	"mappings/128x128/MCZ.kos"
+
+BM16_CNZ:	BINCLUDE	"mappings/16x16/CNZ.kos"
+ArtKos_CNZ:	BINCLUDE	"art/kosinski/CNZ.kos"
+BM128_CNZ:	BINCLUDE	"mappings/128x128/CNZ.kos"
+
+BM16_CPZ:	BINCLUDE	"mappings/16x16/CPZ_DEZ.kos"
+ArtKos_CPZ:	BINCLUDE	"art/kosinski/CPZ_DEZ.kos"
+BM128_CPZ:	BINCLUDE	"mappings/128x128/CPZ_DEZ.kos"
+
+; This file contains $320 blocks, overflowing the 'Block_table' buffer. This causes
+; 'TempArray_LayerDef' to be overwritten with (empty) block data.
+; If only 'fixBugs' could fix this...
+BM16_ARZ:	BINCLUDE	"mappings/16x16/ARZ.kos"
+ArtKos_ARZ:	BINCLUDE	"art/kosinski/ARZ.kos"
+BM128_ARZ:	BINCLUDE	"mappings/128x128/ARZ.kos"
+
+BM16_WFZ:	BINCLUDE	"mappings/16x16/WFZ_SCZ.kos"
+ArtKos_SCZ:	BINCLUDE	"art/kosinski/WFZ_SCZ.kos"
+ArtKos_WFZ:	BINCLUDE	"art/kosinski/WFZ_Supp.kos" ; WFZ pattern suppliment to SCZ tiles
+BM128_WFZ:	BINCLUDE	"mappings/128x128/WFZ_SCZ.kos"
+
+; >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+;-----------------------------------------------------------------------------------
+; Special Stage Assets
+;-----------------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------------------
+; Exit curve + slope up
+;-----------------------------------------------------------------------------------
+MapSpec_Rise1:		BINCLUDE	"mappings/special stage/Slope up - Frame 1.bin"
+MapSpec_Rise2:		BINCLUDE	"mappings/special stage/Slope up - Frame 2.bin"
+MapSpec_Rise3:		BINCLUDE	"mappings/special stage/Slope up - Frame 3.bin"
+MapSpec_Rise4:		BINCLUDE	"mappings/special stage/Slope up - Frame 4.bin"
+MapSpec_Rise5:		BINCLUDE	"mappings/special stage/Slope up - Frame 5.bin"
+MapSpec_Rise6:		BINCLUDE	"mappings/special stage/Slope up - Frame 6.bin"
+MapSpec_Rise7:		BINCLUDE	"mappings/special stage/Slope up - Frame 7.bin"
+MapSpec_Rise8:		BINCLUDE	"mappings/special stage/Slope up - Frame 8.bin"
+MapSpec_Rise9:		BINCLUDE	"mappings/special stage/Slope up - Frame 9.bin"
+MapSpec_Rise10:		BINCLUDE	"mappings/special stage/Slope up - Frame 10.bin"
+MapSpec_Rise11:		BINCLUDE	"mappings/special stage/Slope up - Frame 11.bin"
+MapSpec_Rise12:		BINCLUDE	"mappings/special stage/Slope up - Frame 12.bin"
+MapSpec_Rise13:		BINCLUDE	"mappings/special stage/Slope up - Frame 13.bin"
+MapSpec_Rise14:		BINCLUDE	"mappings/special stage/Slope up - Frame 14.bin"
+MapSpec_Rise15:		BINCLUDE	"mappings/special stage/Slope up - Frame 15.bin"
+MapSpec_Rise16:		BINCLUDE	"mappings/special stage/Slope up - Frame 16.bin"
+MapSpec_Rise17:		BINCLUDE	"mappings/special stage/Slope up - Frame 17.bin"
+
+;-----------------------------------------------------------------------------------
+; Straight path
+;-----------------------------------------------------------------------------------
+MapSpec_Straight1:	BINCLUDE	"mappings/special stage/Straight path - Frame 1.bin"
+MapSpec_Straight2:	BINCLUDE	"mappings/special stage/Straight path - Frame 2.bin"
+MapSpec_Straight3:	BINCLUDE	"mappings/special stage/Straight path - Frame 3.bin"
+MapSpec_Straight4:	BINCLUDE	"mappings/special stage/Straight path - Frame 4.bin"
+
+;-----------------------------------------------------------------------------------
+; Exit curve + slope down
+;-----------------------------------------------------------------------------------
+MapSpec_Drop1:		BINCLUDE	"mappings/special stage/Slope down - Frame 1.bin"
+MapSpec_Drop2:		BINCLUDE	"mappings/special stage/Slope down - Frame 2.bin"
+MapSpec_Drop3:		BINCLUDE	"mappings/special stage/Slope down - Frame 3.bin"
+MapSpec_Drop4:		BINCLUDE	"mappings/special stage/Slope down - Frame 4.bin"
+MapSpec_Drop5:		BINCLUDE	"mappings/special stage/Slope down - Frame 5.bin"
+MapSpec_Drop6:		BINCLUDE	"mappings/special stage/Slope down - Frame 6.bin"
+MapSpec_Drop7:		BINCLUDE	"mappings/special stage/Slope down - Frame 7.bin"
+MapSpec_Drop8:		BINCLUDE	"mappings/special stage/Slope down - Frame 8.bin"
+MapSpec_Drop9:		BINCLUDE	"mappings/special stage/Slope down - Frame 9.bin"
+MapSpec_Drop10:		BINCLUDE	"mappings/special stage/Slope down - Frame 10.bin"
+MapSpec_Drop11:		BINCLUDE	"mappings/special stage/Slope down - Frame 11.bin"
+MapSpec_Drop12:		BINCLUDE	"mappings/special stage/Slope down - Frame 12.bin"
+MapSpec_Drop13:		BINCLUDE	"mappings/special stage/Slope down - Frame 13.bin"
+MapSpec_Drop14:		BINCLUDE	"mappings/special stage/Slope down - Frame 14.bin"
+MapSpec_Drop15:		BINCLUDE	"mappings/special stage/Slope down - Frame 15.bin"
+MapSpec_Drop16:		BINCLUDE	"mappings/special stage/Slope down - Frame 16.bin"
+MapSpec_Drop17:		BINCLUDE	"mappings/special stage/Slope down - Frame 17.bin"
+
+;-----------------------------------------------------------------------------------
+; Curved path
+;-----------------------------------------------------------------------------------
+MapSpec_Turning1:	BINCLUDE	"mappings/special stage/Curve right - Frame 1.bin"
+MapSpec_Turning2:	BINCLUDE	"mappings/special stage/Curve right - Frame 2.bin"
+MapSpec_Turning3:	BINCLUDE	"mappings/special stage/Curve right - Frame 3.bin"
+MapSpec_Turning4:	BINCLUDE	"mappings/special stage/Curve right - Frame 4.bin"
+MapSpec_Turning5:	BINCLUDE	"mappings/special stage/Curve right - Frame 5.bin"
+MapSpec_Turning6:	BINCLUDE	"mappings/special stage/Curve right - Frame 6.bin"
+
+;-----------------------------------------------------------------------------------
+; Exit curve
+;-----------------------------------------------------------------------------------
+MapSpec_Unturn1:	BINCLUDE	"mappings/special stage/Curve right - Frame 7.bin"
+MapSpec_Unturn2:	BINCLUDE	"mappings/special stage/Curve right - Frame 8.bin"
+MapSpec_Unturn3:	BINCLUDE	"mappings/special stage/Curve right - Frame 9.bin"
+MapSpec_Unturn4:	BINCLUDE	"mappings/special stage/Curve right - Frame 10.bin"
+MapSpec_Unturn5:	BINCLUDE	"mappings/special stage/Curve right - Frame 11.bin"
+
+;-----------------------------------------------------------------------------------
+; Enter curve
+;-----------------------------------------------------------------------------------
+MapSpec_Turn1:		BINCLUDE	"mappings/special stage/Begin curve right - Frame 1.bin"
+MapSpec_Turn2:		BINCLUDE	"mappings/special stage/Begin curve right - Frame 2.bin"
+MapSpec_Turn3:		BINCLUDE	"mappings/special stage/Begin curve right - Frame 3.bin"
+MapSpec_Turn4:		BINCLUDE	"mappings/special stage/Begin curve right - Frame 4.bin"
+MapSpec_Turn5:		BINCLUDE	"mappings/special stage/Begin curve right - Frame 5.bin"
+MapSpec_Turn6:		BINCLUDE	"mappings/special stage/Begin curve right - Frame 6.bin"
+MapSpec_Turn7:		BINCLUDE	"mappings/special stage/Begin curve right - Frame 7.bin"
+
+;--------------------------------------------------------------------------------------
+; Special stage level patterns
+; Note: Only one line of each tile is stored in this archive. The other 7 lines are
+;  the same as this one line, so to get the full tiles, each line needs to be
+;  duplicated 7 times over.					; ArtKoz_DCA38:
+;--------------------------------------------------------------------------------------
+ArtKos_Special:			BINCLUDE	"art/kosinski/SpecStag.kos"
+	even
+
+ArtNem_SpecialBack:		BINCLUDE	"art/nemesis/Background art for special stage.nem"
+	even
+MapEng_SpecialBack:		BINCLUDE	"mappings/misc/Main background mappings for special stage.eni"
+	even
+MapEng_SpecialBackBottom:	BINCLUDE	"mappings/misc/Lower background mappings for special stage.eni"
+	even
+ArtNem_SpecialHUD:		BINCLUDE	"art/nemesis/Sonic and Miles number text from special stage.nem"
+	even
+ArtNem_SpecialStart:		BINCLUDE	"art/nemesis/Start text from special stage.nem" ; Also includes checkered flag
+	even
+ArtNem_SpecialStars:		BINCLUDE	"art/nemesis/Stars in special stage.nem"
+	even
+ArtNem_SpecialPlayerVSPlayer:	BINCLUDE	"art/nemesis/Special stage Player VS Player text.nem"
+	even
+ArtNem_SpecialRings:		BINCLUDE	"art/nemesis/Special stage ring art.nem"
+	even
+ArtNem_SpecialFlatShadow:	BINCLUDE	"art/nemesis/Horizontal shadow from special stage.nem"
+	even
+ArtNem_SpecialDiagShadow:	BINCLUDE	"art/nemesis/Diagonal shadow from special stage.nem"
+	even
+ArtNem_SpecialSideShadow:	BINCLUDE	"art/nemesis/Vertical shadow from special stage.nem"
+	even
+ArtNem_SpecialExplosion:	BINCLUDE	"art/nemesis/Explosion from special stage.nem"
+	even
+ArtNem_SpecialBomb:		BINCLUDE	"art/nemesis/Bomb from special stage.nem"
+	even
+ArtNem_SpecialEmerald:		BINCLUDE	"art/nemesis/Emerald from special stage.nem"
+	even
+ArtNem_SpecialMessages:		BINCLUDE	"art/nemesis/Special stage messages and icons.nem"
+	even
+ArtNem_SpecialSonicAndTails:	BINCLUDE	"art/nemesis/Sonic and Tails animation frames in special stage.nem" ; [fixBugs] In this file, Tails' arms are tan instead of orange.
+	even
+ArtNem_SpecialTailsText:	BINCLUDE	"art/nemesis/Tails text patterns from special stage.nem"
+	even
+MiscKoz_SpecialPerspective:	BINCLUDE	"misc/Special stage object perspective data.kos"
+	even
+MiscNem_SpecialLevelLayout:	BINCLUDE	"misc/Special stage level layouts.nem"
+	even
+MiscKoz_SpecialObjectLocations:	BINCLUDE	"misc/Special stage object location lists.kos"
+	even
+
+;--------------------------------------------------------------------------------------
+; Filler (free space) (unnecessary; could be replaced with "even")
+;--------------------------------------------------------------------------------------
+	align $100
+
+
+
+
+;--------------------------------------------------------------------------------------
+; Offset index of ring locations
+;  The first commented number on each line is an array index; the second is the
+;  associated zone.
+;--------------------------------------------------------------------------------------
+Off_Rings: zoneOrderedOffsetTable 2,2
+	; EHZ
+	zoneOffsetTableEntry.w  Rings_EHZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_EHZ_2	; Act 2
+	; Zone 1
+	zoneOffsetTableEntry.w  Rings_Lev1_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_Lev1_2	; Act 2
+	; WZ
+	zoneOffsetTableEntry.w  Rings_WZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_WZ_2	; Act 2
+	; Zone 3
+	zoneOffsetTableEntry.w  Rings_Lev3_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_Lev3_2	; Act 2
+	; MTZ
+	zoneOffsetTableEntry.w  Rings_MTZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_MTZ_2	; Act 2
+	; MTZ
+	zoneOffsetTableEntry.w  Rings_MTZ_3	; Act 3
+	zoneOffsetTableEntry.w  Rings_MTZ_4	; Act 4
+	; WFZ
+	zoneOffsetTableEntry.w  Rings_WFZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_WFZ_2	; Act 2
+	; HTZ
+	zoneOffsetTableEntry.w  Rings_HTZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_HTZ_2	; Act 2
+	; HPZ
+	zoneOffsetTableEntry.w  Rings_HPZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_HPZ_2	; Act 2
+	; Zone 9
+	zoneOffsetTableEntry.w  Rings_Lev9_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_Lev9_2	; Act 2
+	; OOZ
+	zoneOffsetTableEntry.w  Rings_OOZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_OOZ_2	; Act 2
+	; MCZ
+	zoneOffsetTableEntry.w  Rings_MCZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_MCZ_2	; Act 2
+	; CNZ
+	zoneOffsetTableEntry.w  Rings_CNZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_CNZ_2	; Act 2
+	; CPZ
+	zoneOffsetTableEntry.w  Rings_CPZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_CPZ_2	; Act 2
+	; DEZ
+	zoneOffsetTableEntry.w  Rings_DEZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_DEZ_2	; Act 2
+	; ARZ
+	zoneOffsetTableEntry.w  Rings_ARZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_ARZ_2	; Act 2
+	; SCZ
+	zoneOffsetTableEntry.w  Rings_SCZ_1	; Act 1
+	zoneOffsetTableEntry.w  Rings_SCZ_2	; Act 2
+    zoneTableEnd
+
+Rings_EHZ_1:	BINCLUDE	"level/rings/EHZ_1.bin"
+Rings_EHZ_2:	BINCLUDE	"level/rings/EHZ_2.bin"
+Rings_Lev1_1:	BINCLUDE	"level/rings/01_1.bin"
+Rings_Lev1_2:	BINCLUDE	"level/rings/01_2.bin"
+Rings_WZ_1:	BINCLUDE	"level/rings/WZ_1.bin"
+Rings_WZ_2:	BINCLUDE	"level/rings/WZ_2.bin"
+Rings_Lev3_1:	BINCLUDE	"level/rings/03_1.bin"
+Rings_Lev3_2:	BINCLUDE	"level/rings/03_2.bin"
+Rings_MTZ_1:	BINCLUDE	"level/rings/MTZ_1.bin"
+Rings_MTZ_2:	BINCLUDE	"level/rings/MTZ_2.bin"
+Rings_MTZ_3:	BINCLUDE	"level/rings/MTZ_3.bin"
+Rings_MTZ_4:	BINCLUDE	"level/rings/MTZ_4.bin"
+Rings_HTZ_1:	BINCLUDE	"level/rings/HTZ_1.bin"
+Rings_HTZ_2:	BINCLUDE	"level/rings/HTZ_2.bin"
+Rings_HPZ_1:	BINCLUDE	"level/rings/HPZ_1.bin"
+Rings_HPZ_2:	BINCLUDE	"level/rings/HPZ_2.bin"
+Rings_Lev9_1:	BINCLUDE	"level/rings/09_1.bin"
+Rings_Lev9_2:	BINCLUDE	"level/rings/09_2.bin"
+Rings_OOZ_1:	BINCLUDE	"level/rings/OOZ_1.bin"
+Rings_OOZ_2:	BINCLUDE	"level/rings/OOZ_2.bin"
+Rings_MCZ_1:	BINCLUDE	"level/rings/MCZ_1.bin"
+Rings_MCZ_2:	BINCLUDE	"level/rings/MCZ_2.bin"
+Rings_CNZ_1:	BINCLUDE	"level/rings/CNZ_1.bin"
+Rings_CNZ_2:	BINCLUDE	"level/rings/CNZ_2.bin"
+Rings_CPZ_1:	BINCLUDE	"level/rings/CPZ_1.bin"
+Rings_CPZ_2:	BINCLUDE	"level/rings/CPZ_2.bin"
+Rings_DEZ_1:	BINCLUDE	"level/rings/DEZ_1.bin"
+Rings_DEZ_2:	BINCLUDE	"level/rings/DEZ_2.bin"
+Rings_WFZ_1:	BINCLUDE	"level/rings/WFZ_1.bin"
+Rings_WFZ_2:	BINCLUDE	"level/rings/WFZ_2.bin"
+Rings_ARZ_1:	BINCLUDE	"level/rings/ARZ_1.bin"
+Rings_ARZ_2:	BINCLUDE	"level/rings/ARZ_2.bin"
+Rings_SCZ_1:	BINCLUDE	"level/rings/SCZ_1.bin"
+Rings_SCZ_2:	BINCLUDE	"level/rings/SCZ_2.bin"
+
+; --------------------------------------------------------------------------------------
+; Filler (free space) (unnecessary; could be replaced with "even")
+; --------------------------------------------------------------------------------------
+	align $200
+
+; --------------------------------------------------------------------------------------
+; Offset index of object locations
+; --------------------------------------------------------------------------------------
+Off_Objects: zoneOrderedOffsetTable 2,2
+	; EHZ
+	zoneOffsetTableEntry.w  Objects_EHZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_EHZ_2	; Act 2
+	; Zone 1
+	zoneOffsetTableEntry.w  Objects_Null	; Act 1
+	zoneOffsetTableEntry.w  Objects_Null	; Act 2
+	; WZ
+	zoneOffsetTableEntry.w  Objects_Null	; Act 1
+	zoneOffsetTableEntry.w  Objects_Null	; Act 2
+	; Zone 3
+	zoneOffsetTableEntry.w  Objects_Null	; Act 1
+	zoneOffsetTableEntry.w  Objects_Null	; Act 2
+	; MTZ
+	zoneOffsetTableEntry.w  Objects_MTZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_MTZ_2	; Act 2
+	; MTZ
+	zoneOffsetTableEntry.w  Objects_MTZ_3	; Act 3
+	zoneOffsetTableEntry.w  Objects_MTZ_3	; Act 4
+	; WFZ
+	zoneOffsetTableEntry.w  Objects_WFZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_WFZ_2	; Act 2
+	; HTZ
+	zoneOffsetTableEntry.w  Objects_HTZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_HTZ_2	; Act 2
+	; HPZ
+	zoneOffsetTableEntry.w  Objects_HPZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_HPZ_2	; Act 2
+	; Zone 9
+	zoneOffsetTableEntry.w  Objects_Null	; Act 1
+	zoneOffsetTableEntry.w  Objects_Null	; Act 2
+	; OOZ
+	zoneOffsetTableEntry.w  Objects_OOZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_OOZ_2	; Act 2
+	; MCZ
+	zoneOffsetTableEntry.w  Objects_MCZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_MCZ_2	; Act 2
+	; CNZ
+	zoneOffsetTableEntry.w  Objects_CNZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_CNZ_2	; Act 2
+	; CPZ
+	zoneOffsetTableEntry.w  Objects_CPZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_CPZ_2	; Act 2
+	; DEZ
+	zoneOffsetTableEntry.w  Objects_DEZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_DEZ_2	; Act 2
+	; ARZ
+	zoneOffsetTableEntry.w  Objects_ARZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_ARZ_2	; Act 2
+	; SCZ
+	zoneOffsetTableEntry.w  Objects_SCZ_1	; Act 1
+	zoneOffsetTableEntry.w  Objects_SCZ_2	; Act 2
+    zoneTableEnd
+
+	; These things act as boundaries for the object layout parser, so it doesn't read past the end/beginning of the file
+	ObjectLayoutBoundary
+Objects_EHZ_1:	BINCLUDE	"level/objects/EHZ_1.bin"
+	ObjectLayoutBoundary
+
+    if gameRevision=0
+; A collision switcher was improperly placed
+Objects_EHZ_2:	BINCLUDE	"level/objects/EHZ_2 (REV00).bin"
+    else
+Objects_EHZ_2:	BINCLUDE	"level/objects/EHZ_2.bin"
+    endif
+
+	ObjectLayoutBoundary
+Objects_MTZ_1:	BINCLUDE	"level/objects/MTZ_1.bin"
+	ObjectLayoutBoundary
+Objects_MTZ_2:	BINCLUDE	"level/objects/MTZ_2.bin"
+	ObjectLayoutBoundary
+Objects_MTZ_3:	BINCLUDE	"level/objects/MTZ_3.bin"
+	ObjectLayoutBoundary
+
+    if gameRevision=0
+; The lampposts were bugged: their 'remember state' flags weren't set
+Objects_WFZ_1:	BINCLUDE	"level/objects/WFZ_1 (REV00).bin"
+    else
+Objects_WFZ_1:	BINCLUDE	"level/objects/WFZ_1.bin"
+    endif
+
+	ObjectLayoutBoundary
+Objects_WFZ_2:	BINCLUDE	"level/objects/WFZ_2.bin"
+	ObjectLayoutBoundary
+Objects_HTZ_1:	BINCLUDE	"level/objects/HTZ_1.bin"
+	ObjectLayoutBoundary
+Objects_HTZ_2:	BINCLUDE	"level/objects/HTZ_2.bin"
+	ObjectLayoutBoundary
+Objects_HPZ_1:	BINCLUDE	"level/objects/HPZ_1.bin"
+	ObjectLayoutBoundary
+Objects_HPZ_2:	BINCLUDE	"level/objects/HPZ_2.bin"
+	ObjectLayoutBoundary
+	; Oddly, there's a gap for another layout here
+	ObjectLayoutBoundary
+Objects_OOZ_1:	BINCLUDE	"level/objects/OOZ_1.bin"
+	ObjectLayoutBoundary
+Objects_OOZ_2:	BINCLUDE	"level/objects/OOZ_2.bin"
+	ObjectLayoutBoundary
+Objects_MCZ_1:	BINCLUDE	"level/objects/MCZ_1.bin"
+	ObjectLayoutBoundary
+Objects_MCZ_2:	BINCLUDE	"level/objects/MCZ_2.bin"
+	ObjectLayoutBoundary
+
+    if gameRevision=0
+; The signposts are too low, causing them to poke out the bottom of the ground
+Objects_CNZ_1:	BINCLUDE	"level/objects/CNZ_1 (REV00).bin"
+	ObjectLayoutBoundary
+Objects_CNZ_2:	BINCLUDE	"level/objects/CNZ_2 (REV00).bin"
+    else
+Objects_CNZ_1:	BINCLUDE	"level/objects/CNZ_1.bin"
+	ObjectLayoutBoundary
+Objects_CNZ_2:	BINCLUDE	"level/objects/CNZ_2.bin"
+    endif
+
+	ObjectLayoutBoundary
+Objects_CPZ_1:	BINCLUDE	"level/objects/CPZ_1.bin"
+	ObjectLayoutBoundary
+Objects_CPZ_2:	BINCLUDE	"level/objects/CPZ_2.bin"
+	ObjectLayoutBoundary
+Objects_DEZ_1:	BINCLUDE	"level/objects/DEZ_1.bin"
+	ObjectLayoutBoundary
+Objects_DEZ_2:	BINCLUDE	"level/objects/DEZ_2.bin"
+	ObjectLayoutBoundary
+Objects_ARZ_1:	BINCLUDE	"level/objects/ARZ_1.bin"
+	ObjectLayoutBoundary
+Objects_ARZ_2:	BINCLUDE	"level/objects/ARZ_2.bin"
+	ObjectLayoutBoundary
+Objects_SCZ_1:	BINCLUDE	"level/objects/SCZ_1.bin"
+	ObjectLayoutBoundary
+Objects_SCZ_2:	BINCLUDE	"level/objects/SCZ_2.bin"
+	ObjectLayoutBoundary
+Objects_Null:
+	ObjectLayoutBoundary
+	; Another strange space for a layout
+	ObjectLayoutBoundary
+	; And another
+	ObjectLayoutBoundary
+	; And another
+	ObjectLayoutBoundary
+
+; --------------------------------------------------------------------------------------
+; Filler (free space) (unnecessary; could be replaced with "even")
+; --------------------------------------------------------------------------------------
+	align $1000
+
+
+
+
+; ---------------------------------------------------------------------------
+; Subroutine to load the sound driver
+; ---------------------------------------------------------------------------
+; sub_EC000:
+SoundDriverLoad:
+	move	sr,-(sp)
+	movem.l	d0-a6,-(sp)
+	move	#$2700,sr
+	lea	(Z80_Bus_Request).l,a3
+	lea	(Z80_Reset).l,a2
+	moveq	#0,d2
+	move.w	#$100,d1
+	move.w	d1,(a3)	; get Z80 bus
+	move.w	d1,(a2)	; release Z80 reset (was held high by console on startup)
+-	btst	d2,(a3)
+	bne.s	-	; wait until the 68000 has the bus
+	jsr	DecompressSoundDriver(pc)
+	btst	#0,(VDP_control_port+1).l	; check video mode
+	sne	(Z80_RAM+zPalModeByte).l	; set if PAL
+	move.w	d2,(a2)	; hold Z80 reset
+	move.w	d2,(a3)	; release Z80 bus
+	moveq	#signextendB($E6),d0
+-	dbf	d0,-	; wait for 2,314 cycles
+	move.w	d1,(a2)	; release Z80 reset
+	movem.l	(sp)+,d0-a6
+	move	(sp)+,sr
+	rts
+
+; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
+; Handles the decompression of the sound driver (Saxman compression, an LZSS variant)
+; https://segaretro.org/Saxman_compression
+
+; a4 == start of decompressed data (used for dictionary match offsets)
+; a5 == current address of end of decompressed data
+; a6 == current address in compressed sound driver
+; d3 == length of match minus 1
+; d4 == offset into decompressed data of dictionary match
+; d5 == number of bytes decompressed so far
+; d6 == descriptor field
+; d7 == bytes left to decompress
+
+; Interestingly, this appears to be a direct translation of the Z80 version in the sound driver
+; (or maybe the Z80 version is a direct translation of this...)
+
+; loc_EC04A:
+DecompressSoundDriver:
+	lea	Snd_Driver(pc),a6
+; WARNING: the build script needs editing if you rename this label
+movewZ80CompSize:	move.w	#Snd_Driver_End-Snd_Driver,d7 ; patched (by build.lua) after compression since the exact size can't be known beforehand
+	moveq	#0,d6	; The decompressor knows it's run out of descriptor bits when it starts reading 0's in bit 8
+	lea	(Z80_RAM).l,a5
+	moveq	#0,d5
+	lea	(Z80_RAM).l,a4
+; loc_EC062:
+SaxDec_Loop:
+	lsr.w	#1,d6	; Next descriptor bit
+	btst	#8,d6	; Check if we've run out of bits
+	bne.s	+	; (lsr 'shifts in' 0's)
+	jsr	SaxDec_GetByte(pc)
+	move.b	d0,d6
+	ori.w	#$FF00,d6	; These set bits will disappear from the high byte as the register is shifted
++
+	btst	#0,d6
+	beq.s	SaxDec_ReadCompressed
+
+; SaxDec_ReadUncompressed:
+	jsr	SaxDec_GetByte(pc)
+	move.b	d0,(a5)+
+	addq.w	#1,d5
+	bra.w	SaxDec_Loop
+; ---------------------------------------------------------------------------
+; loc_EC086:
+SaxDec_ReadCompressed:
+	jsr	SaxDec_GetByte(pc)
+	moveq	#0,d4
+	move.b	d0,d4
+	jsr	SaxDec_GetByte(pc)
+	move.b	d0,d3
+	andi.w	#$F,d3
+	addq.w	#2,d3	; d3 is the length of the match minus 1
+	andi.w	#$F0,d0
+	lsl.w	#4,d0
+	add.w	d0,d4
+	addi.w	#$12,d4
+	andi.w	#$FFF,d4	; d4 is the offset into the current $1000-byte window
+	; This part is a little tricky. You see, d4 currently contains the low three nibbles of an offset into the decompressed data,
+	; where the dictionary match lies. The way the high nibble is decided is first by taking it from d5 - the offset of the end
+	; of the decompressed data so far. Then, we see if the resulting offset in d4 is somehow higher than d5.
+	; If it is, then it's invalid... *unless* you subtract $1000 from it, in which case it refers to data in the previous $1000 block of bytes.
+	; This is all just a really gimmicky way of having an offset with a range of $1000 bytes from the end of the decompressed data.
+	; If, however, we cannot subtract $1000 because that would put the pointer before the start of the decompressed data, then
+	; this is actually a 'zero-fill' match, which encodes a series of zeroes.
+	move.w	d5,d0
+	andi.w	#$F000,d0
+	add.w	d0,d4
+	cmp.w	d4,d5
+	bhs.s	SaxDec_IsDictionaryReference
+	subi.w	#$1000,d4
+	bcc.s	SaxDec_IsDictionaryReference
+
+; SaxDec_IsSequenceOfZeroes:
+	add.w	d3,d5
+	addq.w	#1,d5
+
+-	move.b	#0,(a5)+
+	dbf	d3,-
+
+	bra.w	SaxDec_Loop
+; ---------------------------------------------------------------------------
+; loc_EC0CC:
+SaxDec_IsDictionaryReference:
+	add.w	d3,d5
+	addq.w	#1,d5
+
+-	move.b	(a4,d4.w),(a5)+
+	addq.w	#1,d4
+	dbf	d3,-
+
+	bra.w	SaxDec_Loop
+; End of function DecompressSoundDriver
+
+
+; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
+
+; sub_EC0DE:
+SaxDec_GetByte:
+	move.b	(a6)+,d0
+	subq.w	#1,d7	; Decrement remaining number of bytes
+	bne.s	+
+	addq.w	#4,sp	; Exit the decompressor by meddling with the stack
++
+	rts
+; End of function SaxDec_GetByte
+
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; S2 sound driver (Sound driver compression (slightly modified Saxman))
+; ---------------------------------------------------------------------------
+; loc_EC0E8:
+Snd_Driver:
+	save
+	include "s2.sounddriver.asm" ; CPU Z80
+	restore
+	padding off
+	!org (Snd_Driver+Size_of_Snd_driver_guess) ; don't worry; I know what I'm doing
+
+
+; loc_ED04C:
+Snd_Driver_End:
+
+
+
+
+; ---------------------------------------------------------------------------
+; Filler (free space)
+; ---------------------------------------------------------------------------
+	; the DAC data has to line up with the end of the bank.
+
+	; actually it only has to fit within one bank, but we'll line it up to the end anyway
+	; because the padding gives the sound driver some room to grow
+	cnop -Size_of_DAC_samples, $8000
+
+; ---------------------------------------------------------------------------
+; DAC samples
+; ---------------------------------------------------------------------------
+
+; loc_ED100:
+SndDAC_Start:
+
+SndDAC_Kick:	include	"sound/DAC/generated/Kick.inc"
+SndDAC_Snare:	include	"sound/DAC/generated/Snare.inc"
+SndDAC_Timpani:	include	"sound/DAC/generated/Timpani.inc"
+SndDAC_Tom:	include	"sound/DAC/generated/Tom.inc"
+SndDAC_Clap:	include	"sound/DAC/generated/Clap.inc"
+SndDAC_Scratch:	include	"sound/DAC/generated/Scratch.inc"
+SndDAC_Bongo:	include	"sound/DAC/generated/Bongo.inc"
+
+SndDAC_End
+
+	if SndDAC_End - SndDAC_Start > $8000
+		fatal "DAC samples must fit within $8000 bytes, but you have $\{SndDAC_End-SndDAC_Start } bytes of DAC samples."
+	endif
+	if SndDAC_End - SndDAC_Start > Size_of_DAC_samples
+		fatal "Size_of_DAC_samples = $\{Size_of_DAC_samples}, but you have $\{SndDAC_End-SndDAC_Start} bytes of DAC samples."
+	endif
+
+; ---------------------------------------------------------------------------
+; Music pointers
+; ---------------------------------------------------------------------------
+
+music_ptr macro DATA
+DATA.pointer label *
+	rom_ptr_z80	DATA
+    endm
+
+; loc_F0000:
+MusicPoint1:	startBank
+		music_ptr	Mus_Continue
+
+Mus_Continue:	include	"sound/music/generated/9C - Continue.inc"
+
+	finishBank
+
+	align $20
+
+; --------------------------------------------------------------------------------------
+; EHZ/HTZ Assets
+; --------------------------------------------------------------------------------------
+ArtNem_HtzFireball1:		BINCLUDE	"art/nemesis/Fireball 1.nem"
+	even
+ArtNem_Waterfall:		BINCLUDE	"art/nemesis/Waterfall tiles.nem"
+	even
+ArtNem_HtzFireball2:		BINCLUDE	"art/nemesis/Fireball 2.nem"
+	even
+ArtNem_EHZ_Bridge:		BINCLUDE	"art/nemesis/EHZ bridge.nem"
+	even
+ArtNem_HtzZipline:		BINCLUDE	"art/nemesis/HTZ zip-line platform.nem"
+	even
+ArtNem_HtzValveBarrier:		BINCLUDE	"art/nemesis/One way barrier from HTZ.nem"
+	even
+ArtNem_HtzSeeSaw:		BINCLUDE	"art/nemesis/See-saw in HTZ.nem"
+	even
+				BINCLUDE	"art/nemesis/Fireball 3.nem" ; Unused
+	even
+ArtNem_HtzRock:			BINCLUDE	"art/nemesis/Rock from HTZ.nem"
+	even
+ArtNem_Sol:			BINCLUDE	"art/nemesis/Sol badnik from HTZ.nem" ; Not grouped with the other badniks for some reason...
+	even
+
+; --------------------------------------------------------------------------------------
+; MTZ Assets
+; --------------------------------------------------------------------------------------
+ArtNem_MtzWheel:		BINCLUDE	"art/nemesis/Large spinning wheel from MTZ.nem"
+	even
+ArtNem_MtzWheelIndent:		BINCLUDE	"art/nemesis/Large spinning wheel from MTZ - indent.nem"
+	even
+ArtNem_MtzSpikeBlock:		BINCLUDE	"art/nemesis/MTZ spike block.nem"
+	even
+ArtNem_MtzSteam:		BINCLUDE	"art/nemesis/Steam from MTZ.nem"
+	even
+ArtNem_MtzSpike:		BINCLUDE	"art/nemesis/Spike from MTZ.nem"
+	even
+ArtNem_MtzAsstBlocks:		BINCLUDE	"art/nemesis/Similarly shaded blocks from MTZ.nem"
+	even
+ArtNem_MtzLavaBubble:		BINCLUDE	"art/nemesis/Lava bubble from MTZ.nem"
+	even
+ArtNem_LavaCup:			BINCLUDE	"art/nemesis/Lava cup from MTZ.nem"
+	even
+ArtNem_BoltEnd_Rope:		BINCLUDE	"art/nemesis/Bolt end and rope from MTZ.nem"
+	even
+ArtNem_MtzCog:			BINCLUDE	"art/nemesis/Small cog from MTZ.nem"
+	even
+ArtNem_MtzSpinTubeFlash:	BINCLUDE	"art/nemesis/Spin tube flash from MTZ.nem"
+	even
+
+; --------------------------------------------------------------------------------------
+; MCZ Assets
+; --------------------------------------------------------------------------------------
+ArtNem_Crate:			BINCLUDE	"art/nemesis/Large wooden box from MCZ.nem"
+	even
+ArtNem_MCZCollapsePlat:		BINCLUDE	"art/nemesis/Collapsing platform from MCZ.nem"
+	even
+ArtNem_VineSwitch:		BINCLUDE	"art/nemesis/Pull switch from MCZ.nem"
+	even
+ArtNem_VinePulley:		BINCLUDE	"art/nemesis/Vine that lowers from MCZ.nem"
+	even
+ArtNem_MCZGateLog:		BINCLUDE	"art/nemesis/Drawbridge logs from MCZ.nem"
+	even
+
+; ----------------------------------------------------------------------------------
+; Filler (free space)
+; ----------------------------------------------------------------------------------
+	; the PCM data has to line up with the end of the bank.
+	cnop -Size_of_SEGA_sound, $8000
+
+; -------------------------------------------------------------------------------
+; Sega Intro Sound
+; 8-bit unsigned raw audio at 16Khz
+; -------------------------------------------------------------------------------
+; loc_F1E8C:
+Snd_Sega:	include	"sound/PCM/generated/SEGA.inc"
+
+	if Snd_Sega.size > $8000
+		fatal "Sega sound must fit within $8000 bytes, but you have a $\{Snd_Sega.size} byte Sega sound."
+	endif
+	if Snd_Sega.size > Size_of_SEGA_sound
+		fatal "Size_of_SEGA_sound = $\{Size_of_SEGA_sound}, but you have a $\{Snd_Sega.size} byte Sega sound."
+	endif
+
+; ------------------------------------------------------------------------------
+; Music pointers
+; ------------------------------------------------------------------------------
+; loc_F8000:
+MusicPoint2:	startBank
+		music_ptr	Mus_CNZ_2P
+		music_ptr	Mus_EHZ
+		music_ptr	Mus_MTZ
+		music_ptr	Mus_CNZ
+		music_ptr	Mus_MCZ
+		music_ptr	Mus_MCZ_2P
+		music_ptr	Mus_ARZ
+		music_ptr	Mus_DEZ
+		music_ptr	Mus_SpecStage
+		music_ptr	Mus_Options
+		music_ptr	Mus_Ending
+		music_ptr	Mus_EndBoss
+		music_ptr	Mus_CPZ
+		music_ptr	Mus_Boss
+		music_ptr	Mus_SCZ
+		music_ptr	Mus_OOZ
+		music_ptr	Mus_WFZ
+		music_ptr	Mus_EHZ_2P
+		music_ptr	Mus_2PResult
+		music_ptr	Mus_SuperSonic
+		music_ptr	Mus_HTZ
+		music_ptr	Mus_ExtraLife
+		music_ptr	Mus_Title
+		music_ptr	Mus_EndLevel
+		music_ptr	Mus_GameOver
+		music_ptr	Mus_Invincible
+		music_ptr	Mus_Emerald
+		music_ptr	Mus_HPZ
+		music_ptr	Mus_Drowning
+		music_ptr	Mus_Credits
+
+; loc_F803C:
+Mus_HPZ:	include	"sound/music/generated/90 - HPZ.inc"
+Mus_Drowning:	include	"sound/music/generated/9F - Drowning.inc"
+Mus_Invincible:	include	"sound/music/generated/97 - Invincible.inc"
+Mus_CNZ_2P:	include	"sound/music/generated/88 - CNZ 2P.inc"
+Mus_EHZ:	include	"sound/music/generated/82 - EHZ.inc"
+Mus_MTZ:	include	"sound/music/generated/85 - MTZ.inc"
+Mus_CNZ:	include	"sound/music/generated/89 - CNZ.inc"
+Mus_MCZ:	include	"sound/music/generated/8B - MCZ.inc"
+Mus_MCZ_2P:	include	"sound/music/generated/83 - MCZ 2P.inc"
+Mus_ARZ:	include	"sound/music/generated/87 - ARZ.inc"
+Mus_DEZ:	include	"sound/music/generated/8A - DEZ.inc"
+Mus_SpecStage:	include	"sound/music/generated/92 - Special Stage.inc"
+Mus_Options:	include	"sound/music/generated/91 - Options.inc"
+Mus_Ending:	include	"sound/music/generated/95 - Ending.inc"
+Mus_EndBoss:	include	"sound/music/generated/94 - Final Boss.inc"
+Mus_CPZ:	include	"sound/music/generated/8E - CPZ.inc"
+Mus_Boss:	include	"sound/music/generated/93 - Boss.inc"
+Mus_SCZ:	include	"sound/music/generated/8D - SCZ.inc"
+Mus_OOZ:	include	"sound/music/generated/84 - OOZ.inc"
+Mus_WFZ:	include	"sound/music/generated/8F - WFZ.inc"
+Mus_EHZ_2P:	include	"sound/music/generated/8C - EHZ 2P.inc"
+Mus_2PResult:	include	"sound/music/generated/81 - 2 Player Menu.inc"
+Mus_SuperSonic:	include	"sound/music/generated/96 - Super Sonic.inc"
+Mus_HTZ:	include	"sound/music/generated/86 - HTZ.inc"
+Mus_Title:	include	"sound/music/generated/99 - Title Screen.inc"
+Mus_EndLevel:	include	"sound/music/generated/9A - End of Act.inc"
+Mus_ExtraLife:	include	"sound/music/generated/98 - Extra Life.inc"
+Mus_GameOver:	include	"sound/music/generated/9B - Game Over.inc"
+Mus_Emerald:	include	"sound/music/generated/9D - Got Emerald.inc"
+Mus_Credits:	include	"sound/music/generated/9E - Credits.inc"
+
+; ------------------------------------------------------------------------------------------
+; Sound effect pointers
+; ------------------------------------------------------------------------------------------
+; WARNING the sound driver treats certain sounds specially
+; going by the ID of the sound.
+; SndID_Ring, SndID_RingLeft, SndID_Gloop, SndID_SpindashRev
+; are referenced by the sound driver directly.
+; If needed you can change this in s2.sounddriver.asm
+
+
+; NOTE: the exact order of this list determines the priority of each sound, since it determines the sound's SndID.
+;       a sound can get dropped if a higher-priority sound is already playing.
+;       see zSFXPriority for the priority allocation itself.
+; loc_FEE91: SoundPoint:
+SoundIndex:
+SndPtr_Jump:		rom_ptr_z80	Sound20	; jumping sound
+SndPtr_Checkpoint:	rom_ptr_z80	Sound21	; checkpoint ding-dong sound
+SndPtr_SpikeSwitch:	rom_ptr_z80	Sound22	; spike switch sound
+SndPtr_Hurt:		rom_ptr_z80	Sound23	; hurt sound
+SndPtr_Skidding:	rom_ptr_z80	Sound24	; skidding sound
+SndPtr_MissileDissolve:	rom_ptr_z80	Sound25	; missile dissolve sound from Sonic 1 (unused)
+SndPtr_HurtBySpikes:	rom_ptr_z80	Sound26	; spiky impalement sound
+SndPtr_Sparkle:		rom_ptr_z80	Sound27	; sparkling sound
+SndPtr_Beep:		rom_ptr_z80	Sound28	; short beep
+SndPtr_Bwoop:		rom_ptr_z80	Sound29	; bwoop (unused)
+SndPtr_Splash:		rom_ptr_z80	Sound2A	; splash sound
+SndPtr_Swish:		rom_ptr_z80	Sound2B	; swish
+SndPtr_BossHit:		rom_ptr_z80	Sound2C	; boss hit
+SndPtr_InhalingBubble:	rom_ptr_z80	Sound2D	; inhaling a bubble
+SndPtr_ArrowFiring:
+SndPtr_LavaBall:	rom_ptr_z80	Sound2E	; arrow firing
+SndPtr_Shield:		rom_ptr_z80	Sound2F	; shield sound
+SndPtr_LaserBeam:	rom_ptr_z80	Sound30	; laser beam
+SndPtr_Zap:		rom_ptr_z80	Sound31	; zap (unused)
+SndPtr_Drown:		rom_ptr_z80	Sound32	; drownage
+SndPtr_FireBurn:	rom_ptr_z80	Sound33	; fire + burn
+SndPtr_Bumper:		rom_ptr_z80	Sound34	; bumper bing
+SndPtr_Ring:
+SndPtr_RingRight:	rom_ptr_z80	Sound35	; ring sound
+SndPtr_SpikesMove:	rom_ptr_z80	Sound36
+SndPtr_Rumbling:	rom_ptr_z80	Sound37	; rumbling
+			rom_ptr_z80	Sound38	; (unused)
+SndPtr_Smash:		rom_ptr_z80	Sound39	; smash/breaking
+			rom_ptr_z80	Sound3A	; nondescript ding (unused)
+SndPtr_DoorSlam:	rom_ptr_z80	Sound3B	; door slamming shut
+SndPtr_SpindashRelease:	rom_ptr_z80	Sound3C	; spindash unleashed
+SndPtr_Hammer:		rom_ptr_z80	Sound3D	; slide-thunk
+SndPtr_Roll:		rom_ptr_z80	Sound3E	; rolling sound
+SndPtr_ContinueJingle:	rom_ptr_z80	Sound3F	; got continue
+SndPtr_CasinoBonus:	rom_ptr_z80	Sound40	; short bonus ding
+SndPtr_Explosion:	rom_ptr_z80	Sound41	; badnik bust
+SndPtr_WaterWarning:	rom_ptr_z80	Sound42	; warning ding-ding
+SndPtr_EnterGiantRing:	rom_ptr_z80	Sound43	; special stage ring flash (mostly unused)
+SndPtr_BossExplosion:	rom_ptr_z80	Sound44	; thunk
+SndPtr_TallyEnd:	rom_ptr_z80	Sound45	; cha-ching
+SndPtr_RingSpill:	rom_ptr_z80	Sound46	; losing rings
+			rom_ptr_z80	Sound47	; chain pull chink-chink (unused)
+SndPtr_Flamethrower:	rom_ptr_z80	Sound48	; flamethrower
+SndPtr_Bonus:		rom_ptr_z80	Sound49	; bonus pwoieeew (mostly unused)
+SndPtr_SpecStageEntry:	rom_ptr_z80	Sound4A	; special stage entry
+SndPtr_SlowSmash:	rom_ptr_z80	Sound4B	; slower smash/crumble
+SndPtr_Spring:		rom_ptr_z80	Sound4C	; spring boing
+SndPtr_Blip:		rom_ptr_z80	Sound4D	; selection blip
+SndPtr_RingLeft:	rom_ptr_z80	Sound4E	; another ring sound (only plays in the left speaker?)
+SndPtr_Signpost:	rom_ptr_z80	Sound4F	; signpost spin sound
+SndPtr_CNZBossZap:	rom_ptr_z80	Sound50	; mosquito zapper
+			rom_ptr_z80	Sound51	; (unused)
+			rom_ptr_z80	Sound52	; (unused)
+SndPtr_Signpost2P:	rom_ptr_z80	Sound53
+SndPtr_OOZLidPop:	rom_ptr_z80	Sound54	; OOZ lid pop sound
+SndPtr_SlidingSpike:	rom_ptr_z80	Sound55
+SndPtr_CNZElevator:	rom_ptr_z80	Sound56
+SndPtr_PlatformKnock:	rom_ptr_z80	Sound57
+SndPtr_BonusBumper:	rom_ptr_z80	Sound58	; CNZ bonusy bumper sound
+SndPtr_LargeBumper:	rom_ptr_z80	Sound59	; CNZ baaang bumper sound
+SndPtr_Gloop:		rom_ptr_z80	Sound5A	; CNZ gloop / water droplet sound
+SndPtr_PreArrowFiring:	rom_ptr_z80	Sound5B
+SndPtr_Fire:		rom_ptr_z80	Sound5C
+SndPtr_ArrowStick:	rom_ptr_z80	Sound5D	; chain clink
+SndPtr_Helicopter:
+SndPtr_WingFortress:	rom_ptr_z80	Sound5E	; helicopter
+SndPtr_SuperTransform:	rom_ptr_z80	Sound5F
+SndPtr_SpindashRev:	rom_ptr_z80	Sound60	; spindash charge
+SndPtr_Rumbling2:	rom_ptr_z80	Sound61	; rumbling
+SndPtr_CNZLaunch:	rom_ptr_z80	Sound62
+SndPtr_Flipper:		rom_ptr_z80	Sound63	; CNZ blooing bumper
+SndPtr_HTZLiftClick:	rom_ptr_z80	Sound64	; HTZ track click sound
+SndPtr_Leaves:		rom_ptr_z80	Sound65	; kicking up leaves sound
+SndPtr_MegaMackDrop:	rom_ptr_z80	Sound66	; leaf splash?
+SndPtr_DrawbridgeMove:	rom_ptr_z80	Sound67
+SndPtr_QuickDoorSlam:	rom_ptr_z80	Sound68	; door slamming quickly (unused)
+SndPtr_DrawbridgeDown:	rom_ptr_z80	Sound69
+SndPtr_LaserBurst:	rom_ptr_z80	Sound6A	; robotic laser burst
+SndPtr_Scatter:
+SndPtr_LaserFloor:	rom_ptr_z80	Sound6B	; scatter
+SndPtr_Teleport:	rom_ptr_z80	Sound6C
+SndPtr_Error:		rom_ptr_z80	Sound6D	; error sound
+SndPtr_MechaSonicBuzz:	rom_ptr_z80	Sound6E	; Silver Sonic buzz saw
+SndPtr_LargeLaser:	rom_ptr_z80	Sound6F
+SndPtr_OilSlide:	rom_ptr_z80	Sound70
+SndPtr__End:
+
+Sound20:	include "sound/sfx/A0 - Jump.asm"
+Sound21:	include "sound/sfx/A1 - Checkpoint.asm"
+Sound22:	include "sound/sfx/A2 - Spike Switch.asm"
+Sound23:	include "sound/sfx/A3 - Hurt.asm"
+Sound24:	include "sound/sfx/A4 - Skidding.asm"
+Sound25:	include "sound/sfx/A5 - Block Push.asm"
+Sound26:	include "sound/sfx/A6 - Hurt by Spikes.asm"
+Sound27:	include "sound/sfx/A7 - Sparkle.asm"
+Sound28:	include "sound/sfx/A8 - Beep.asm"
+Sound29:	include "sound/sfx/A9 - Special Stage Item (Unused).asm"
+Sound2A:	include "sound/sfx/AA - Splash.asm"
+Sound2B:	include "sound/sfx/AB - Swish.asm"
+Sound2C:	include "sound/sfx/AC - Boss Hit.asm"
+Sound2D:	include "sound/sfx/AD - Inhaling Bubble.asm"
+Sound2E:	include "sound/sfx/AE - Lava Ball.asm"
+Sound2F:	include "sound/sfx/AF - Shield.asm"
+Sound30:	include "sound/sfx/B0 - Laser Beam.asm"
+Sound31:	include "sound/sfx/B1 - Electricity (Unused).asm"
+Sound32:	include "sound/sfx/B2 - Drown.asm"
+Sound33:	include "sound/sfx/B3 - Fire Burn.asm"
+Sound34:	include "sound/sfx/B4 - Bumper.asm"
+Sound35:	include "sound/sfx/B5 - Ring.asm"
+Sound36:	include "sound/sfx/B6 - Spikes Move.asm"
+Sound37:	include "sound/sfx/B7 - Rumbling.asm"
+Sound38:	include "sound/sfx/B8 - Unknown (Unused).asm"
+Sound39:	include "sound/sfx/B9 - Smash.asm"
+Sound3A:	include "sound/sfx/BA - Special Stage Glass (Unused).asm"
+Sound3B:	include "sound/sfx/BB - Door Slam.asm"
+Sound3C:	include "sound/sfx/BC - Spin Dash Release.asm"
+Sound3D:	include "sound/sfx/BD - Hammer.asm"
+Sound3E:	include "sound/sfx/BE - Roll.asm"
+Sound3F:	include "sound/sfx/BF - Continue Jingle.asm"
+Sound40:	include "sound/sfx/C0 - Casino Bonus.asm"
+Sound41:	include "sound/sfx/C1 - Explosion.asm"
+Sound42:	include "sound/sfx/C2 - Water Warning.asm"
+Sound43:	include "sound/sfx/C3 - Enter Giant Ring (Unused).asm"
+Sound44:	include "sound/sfx/C4 - Boss Explosion.asm"
+Sound45:	include "sound/sfx/C5 - Tally End.asm"
+Sound46:	include "sound/sfx/C6 - Ring Spill.asm"
+Sound47:	include "sound/sfx/C7 - Chain Rise (Unused).asm"
+Sound48:	include "sound/sfx/C8 - Flamethrower.asm"
+Sound49:	include "sound/sfx/C9 - Hidden Bonus (Unused).asm"
+Sound4A:	include "sound/sfx/CA - Special Stage Entry.asm"
+Sound4B:	include "sound/sfx/CB - Slow Smash.asm"
+Sound4C:	include "sound/sfx/CC - Spring.asm"
+Sound4D:	include "sound/sfx/CD - Switch.asm"
+Sound4E:	include "sound/sfx/CE - Ring Left Speaker.asm"
+Sound4F:	include "sound/sfx/CF - Signpost.asm"
+Sound50:	include "sound/sfx/D0 - CNZ Boss Zap.asm"
+Sound51:	include "sound/sfx/D1 - Unknown (Unused).asm"
+Sound52:	include "sound/sfx/D2 - Unknown (Unused).asm"
+Sound53:	include "sound/sfx/D3 - Signpost 2P.asm"
+Sound54:	include "sound/sfx/D4 - OOZ Lid Pop.asm"
+Sound55:	include "sound/sfx/D5 - Sliding Spike.asm"
+Sound56:	include "sound/sfx/D6 - CNZ Elevator.asm"
+Sound57:	include "sound/sfx/D7 - Platform Knock.asm"
+Sound58:	include "sound/sfx/D8 - Bonus Bumper.asm"
+Sound59:	include "sound/sfx/D9 - Large Bumper.asm"
+Sound5A:	include "sound/sfx/DA - Gloop.asm"
+Sound5B:	include "sound/sfx/DB - Pre-Arrow Firing.asm"
+Sound5C:	include "sound/sfx/DC - Fire.asm"
+Sound5D:	include "sound/sfx/DD - Arrow Stick.asm"
+Sound5E:	include "sound/sfx/DE - Helicopter.asm"
+Sound5F:	include "sound/sfx/DF - Super Transform.asm"
+Sound60:	include "sound/sfx/E0 - Spin Dash Rev.asm"
+Sound61:	include "sound/sfx/E1 - Rumbling 2.asm"
+Sound62:	include "sound/sfx/E2 - CNZ Launch.asm"
+Sound63:	include "sound/sfx/E3 - Flipper.asm"
+Sound64:	include "sound/sfx/E4 - HTZ Lift Click.asm"
+Sound65:	include "sound/sfx/E5 - Leaves.asm"
+Sound66:	include "sound/sfx/E6 - Mega Mack Drop.asm"
+Sound67:	include "sound/sfx/E7 - Drawbridge Move.asm"
+Sound68:	include "sound/sfx/E8 - Quick Door Slam.asm"
+Sound69:	include "sound/sfx/E9 - Drawbridge Down.asm"
+Sound6A:	include "sound/sfx/EA - Laser Burst.asm"
+Sound6B:	include "sound/sfx/EB - Scatter.asm"
+Sound6C:	include "sound/sfx/EC - Teleport.asm"
+Sound6D:	include "sound/sfx/ED - Error.asm"
+Sound6E:	include "sound/sfx/EE - Mecha Sonic Buzz.asm"
+Sound6F:	include "sound/sfx/EF - Large Laser.asm"
+Sound70:	include "sound/sfx/F0 - Oil Slide.asm"
+
+	finishBank
+
+; end of 'ROM'
+	if padToPowerOfTwo && (*-StartOfRom)&(*-StartOfRom-1)
+		cnop	-1,2<<lastbit(*-StartOfRom-1)
+		dc.b	$00
+paddingSoFar	:= paddingSoFar+1
+	else
+		even
+	endif
+EndOfRom:
+	if MOMPASS=2
+		; "About" because it will be off by the same amount that Size_of_Snd_driver_guess is incorrect (if you changed it), and because I may have missed a small amount of internal padding somewhere
+		message "ROM size is $\{EndOfRom-StartOfRom} bytes (\{(EndOfRom-StartOfRom)/1024.0} KiB). About $\{paddingSoFar} bytes are padding. "
+	endif
+	; share these symbols externally (WARNING: don't rename, move or remove these labels!)
+	shared movewZ80CompSize
 	END
